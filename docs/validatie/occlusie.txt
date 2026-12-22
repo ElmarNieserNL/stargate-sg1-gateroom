@@ -1,0 +1,16 @@
+{
+  seconds: '176.83',
+  samples: 28,
+  rays: 30975196,
+  hits: 23346609,
+  batches: 171,
+  vertices: 1106257,
+  mean: 0.743344474849901,
+  minLum: 0.5,
+  maxLum: 1.0162288260493983,
+  rawBytes: 13275084,
+  base64Bytes: 2830420,
+  sourceBytes: 2835577,
+  gzipBytes: 1455121,
+  decodeMs: '52.99'
+}

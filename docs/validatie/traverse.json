@@ -1,0 +1,867 @@
+{
+  "status": "pass",
+  "node": "v24.24.0",
+  "sources": [
+    "clock",
+    "core",
+    "room",
+    "deck",
+    "ring",
+    "camera"
+  ],
+  "scope": "CPU camera and mesh tests with real room obstacles. Synthetic input, canvas painting stubbed. No GPU, pixels, audio or physical gamepad.",
+  "poses": [
+    {
+      "id": 1,
+      "position": [
+        0,
+        1.66,
+        11.6
+      ],
+      "fov": 38,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.662
+    },
+    {
+      "id": 2,
+      "position": [
+        -3.26,
+        1.64,
+        10.48
+      ],
+      "fov": 43,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.65016
+    },
+    {
+      "id": 3,
+      "position": [
+        0,
+        2.96,
+        0.59
+      ],
+      "fov": 45,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.2774
+    },
+    {
+      "id": 4,
+      "position": [
+        -2.81,
+        2.1,
+        5.58
+      ],
+      "fov": 62,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.15639
+    },
+    {
+      "id": 5,
+      "position": [
+        2.95,
+        3.45,
+        5.83
+      ],
+      "fov": 61,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.18754
+    },
+    {
+      "id": 6,
+      "position": [
+        0.15,
+        0.85,
+        6.52
+      ],
+      "fov": 51,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.44717
+    },
+    {
+      "id": 7,
+      "position": [
+        0.38,
+        5.26,
+        0.88
+      ],
+      "fov": 36,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.5674
+    },
+    {
+      "id": 8,
+      "position": [
+        -0.57,
+        5.59,
+        1.54
+      ],
+      "fov": 39,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.2274
+    },
+    {
+      "id": 9,
+      "position": [
+        1.73,
+        2.69,
+        7.77
+      ],
+      "fov": 65,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.58236
+    },
+    {
+      "id": 10,
+      "position": [
+        0,
+        2.79,
+        14.87
+      ],
+      "fov": 28,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.72
+    },
+    {
+      "id": 11,
+      "position": [
+        -1.6,
+        2.37,
+        8.52
+      ],
+      "fov": 46,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.8905
+    },
+    {
+      "id": 12,
+      "position": [
+        3.18,
+        3.43,
+        4.27
+      ],
+      "fov": 64,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.29466
+    },
+    {
+      "id": 13,
+      "position": [
+        0,
+        2.95,
+        8.21
+      ],
+      "fov": 53,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 2.32859
+    },
+    {
+      "id": 14,
+      "position": [
+        -3.74,
+        3.09,
+        3.11
+      ],
+      "fov": 69,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.61731
+    },
+    {
+      "id": 15,
+      "position": [
+        0.22,
+        0.97,
+        8.47
+      ],
+      "fov": 57,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.969
+    },
+    {
+      "id": 16,
+      "position": [
+        2.5,
+        6.85,
+        5.61
+      ],
+      "fov": 66,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.69625
+    },
+    {
+      "id": 17,
+      "position": [
+        0,
+        2.79,
+        14.87
+      ],
+      "fov": 29,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.72
+    },
+    {
+      "id": 18,
+      "position": [
+        2.28,
+        3.23,
+        -1.39
+      ],
+      "fov": 74,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.0774
+    },
+    {
+      "id": 19,
+      "position": [
+        1.17,
+        2.4,
+        10.24
+      ],
+      "fov": 43,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 2.40169
+    },
+    {
+      "id": 20,
+      "position": [
+        -2.67,
+        0.43,
+        6.77
+      ],
+      "fov": 48,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.432
+    },
+    {
+      "id": 21,
+      "position": [
+        1.27,
+        3.55,
+        1.23
+      ],
+      "fov": 45,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.9174
+    },
+    {
+      "id": 22,
+      "position": [
+        3.88,
+        3.2,
+        2.12
+      ],
+      "fov": 78,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.35538
+    },
+    {
+      "id": 23,
+      "position": [
+        1.768,
+        2.261,
+        13.5
+      ],
+      "fov": 34.242,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.56235
+    },
+    {
+      "id": 24,
+      "position": [
+        2.882,
+        1.986,
+        9.527
+      ],
+      "fov": 33.414,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.20829
+    },
+    {
+      "id": 25,
+      "position": [
+        0.64555,
+        0.8497,
+        10.51007
+      ],
+      "fov": 30.369,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.8517
+    },
+    {
+      "id": 26,
+      "position": [
+        -2.74,
+        2.86,
+        1.66
+      ],
+      "fov": 42,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.90642
+    },
+    {
+      "id": 27,
+      "position": [
+        0.01,
+        5.87,
+        4.5
+      ],
+      "fov": 15.8,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.8396
+    },
+    {
+      "id": 28,
+      "position": [
+        -0.285,
+        5.828,
+        1.35
+      ],
+      "fov": 35,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.0374
+    },
+    {
+      "id": 29,
+      "position": [
+        1.63,
+        0.93,
+        6.52
+      ],
+      "fov": 46,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.36419
+    },
+    {
+      "id": 30,
+      "position": [
+        -2.3,
+        1.63,
+        6.627
+      ],
+      "fov": 33,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.05307
+    },
+    {
+      "id": 31,
+      "position": [
+        -4.29,
+        6.727,
+        17.76
+      ],
+      "fov": 52.4,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.4285
+    },
+    {
+      "id": 32,
+      "position": [
+        1.99,
+        2.551,
+        15.116
+      ],
+      "fov": 40,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.22899
+    },
+    {
+      "id": 33,
+      "position": [
+        0.28,
+        2.876,
+        16.18
+      ],
+      "fov": 35,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.90899
+    },
+    {
+      "id": 34,
+      "position": [
+        0.05,
+        3.61,
+        -4.35
+      ],
+      "fov": 51.58,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.31144
+    },
+    {
+      "id": 35,
+      "position": [
+        0,
+        1.66,
+        11.6
+      ],
+      "fov": 38,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 1.662
+    },
+    {
+      "id": 36,
+      "position": [
+        2.28,
+        7.44,
+        2.55
+      ],
+      "fov": 78,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.379
+    },
+    {
+      "id": 37,
+      "position": [
+        3.01373,
+        2.38118,
+        3.39731
+      ],
+      "fov": 17.32827,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.44954
+    },
+    {
+      "id": 38,
+      "position": [
+        -1.193,
+        2.489,
+        15.293
+      ],
+      "fov": 24.5,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.20113
+    },
+    {
+      "id": 39,
+      "position": [
+        -0.832,
+        2.518,
+        15.147
+      ],
+      "fov": 47,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.20651
+    },
+    {
+      "id": 40,
+      "position": [
+        0.253,
+        5.866,
+        0.856
+      ],
+      "fov": 47,
+      "delta": 0,
+      "aimError": 0,
+      "boxClearanceM": 0.5434
+    }
+  ],
+  "routes": [
+    {
+      "label": "Ramp, rear steps, return through opening and active barrier",
+      "mode": "walk",
+      "hz": 60,
+      "samples": 855,
+      "points": [
+        [
+          0,
+          1.65,
+          11.2
+        ],
+        [
+          0,
+          1.65,
+          -4.425
+        ],
+        [
+          0,
+          2.98,
+          1.31747
+        ],
+        [
+          0,
+          2.98,
+          0.48
+        ]
+      ],
+      "maxDy": 0.02557,
+      "violations": 0
+    },
+    {
+      "label": "Left stairs and raised landing",
+      "mode": "walk",
+      "hz": 60,
+      "samples": 1169,
+      "points": [
+        [
+          0,
+          1.65,
+          11.2
+        ],
+        [
+          -1.95282,
+          1.65,
+          11.2
+        ],
+        [
+          -2.04711,
+          1.65,
+          11.2
+        ],
+        [
+          -2.04717,
+          2.98,
+          2.06768
+        ],
+        [
+          -2.04717,
+          2.98,
+          0.525
+        ],
+        [
+          -2.04717,
+          1.65,
+          12.948
+        ]
+      ],
+      "maxDy": 0.02557,
+      "violations": 0
+    },
+    {
+      "label": "Right stairs and raised landing",
+      "mode": "walk",
+      "hz": 60,
+      "samples": 1169,
+      "points": [
+        [
+          0,
+          1.65,
+          11.2
+        ],
+        [
+          1.95282,
+          1.65,
+          11.2
+        ],
+        [
+          2.04711,
+          1.65,
+          11.2
+        ],
+        [
+          2.04717,
+          2.98,
+          2.06768
+        ],
+        [
+          2.04717,
+          2.98,
+          0.525
+        ],
+        [
+          2.04717,
+          1.65,
+          12.948
+        ]
+      ],
+      "maxDy": 0.02557,
+      "violations": 0
+    },
+    {
+      "label": "Standard gamepad, sprint, active ring, analog look and disconnect",
+      "mode": "walk",
+      "hz": 60,
+      "samples": 296,
+      "points": [
+        [
+          0,
+          1.65,
+          11.2
+        ],
+        [
+          0,
+          1.65,
+          11.2
+        ],
+        [
+          0,
+          2.98,
+          0.48
+        ],
+        [
+          0,
+          2.98,
+          0.48
+        ],
+        [
+          0,
+          2.98,
+          0.48
+        ]
+      ],
+      "maxDy": 0.02983,
+      "violations": 0
+    },
+    {
+      "label": "Left equipment footprint and wall at low update rate",
+      "mode": "walk",
+      "hz": 15,
+      "samples": 106,
+      "points": [
+        [
+          0,
+          1.65,
+          11.2
+        ],
+        [
+          -3.575,
+          1.65,
+          11.2
+        ],
+        [
+          3.799,
+          1.65,
+          11.2
+        ]
+      ],
+      "maxDy": 0,
+      "violations": 0
+    },
+    {
+      "label": "Lower office window outward and inward",
+      "mode": "photo",
+      "hz": 60,
+      "samples": 1051,
+      "points": [
+        [
+          0,
+          2.79,
+          14.87
+        ],
+        [
+          0,
+          2.79,
+          14.87
+        ],
+        [
+          0,
+          2.79,
+          9.08932
+        ],
+        [
+          0,
+          2.79,
+          15.66402
+        ],
+        [
+          2.83402,
+          2.79,
+          15.77667
+        ],
+        [
+          2.94659,
+          2.79,
+          15.77667
+        ],
+        [
+          2.94667,
+          2.79,
+          14.23
+        ]
+      ],
+      "maxDy": 0,
+      "violations": 0
+    },
+    {
+      "label": "Upper office window outward and inward",
+      "mode": "photo",
+      "hz": 60,
+      "samples": 1283,
+      "points": [
+        [
+          -4.29,
+          6.727,
+          17.76
+        ],
+        [
+          -4.29,
+          6.727,
+          17.76
+        ],
+        [
+          -0.23198,
+          6.727,
+          17.76
+        ],
+        [
+          -0.11935,
+          6.727,
+          17.76
+        ],
+        [
+          -0.11933,
+          6.727,
+          11.97932
+        ],
+        [
+          -0.11933,
+          6.727,
+          18.55402
+        ],
+        [
+          2.71468,
+          6.727,
+          18.66667
+        ],
+        [
+          2.82726,
+          6.727,
+          18.66667
+        ],
+        [
+          2.82733,
+          6.727,
+          14.23
+        ]
+      ],
+      "maxDy": 0,
+      "violations": 0
+    },
+    {
+      "label": "Aircraft-height view at rear wall and ceiling",
+      "mode": "photo",
+      "hz": 60,
+      "samples": 200,
+      "points": [
+        [
+          0.05,
+          3.61,
+          -4.35
+        ],
+        [
+          0.23593,
+          5.15322,
+          -4.415
+        ],
+        [
+          0.24565,
+          8.03,
+          -4.415
+        ]
+      ],
+      "maxDy": 0.08659,
+      "violations": 0
+    },
+    {
+      "label": "Office floor separation 33",
+      "mode": "photo",
+      "hz": 15,
+      "samples": 30,
+      "points": [
+        [
+          0.28,
+          2.876,
+          16.18
+        ],
+        [
+          0.28,
+          4.93,
+          16.18
+        ]
+      ],
+      "maxDy": 0.34241,
+      "violations": 0
+    },
+    {
+      "label": "Office floor separation 31",
+      "mode": "photo",
+      "hz": 15,
+      "samples": 30,
+      "points": [
+        [
+          -4.29,
+          6.727,
+          17.76
+        ],
+        [
+          -4.29,
+          5.36,
+          17.76
+        ]
+      ],
+      "maxDy": 0.32822,
+      "violations": 0
+    },
+    {
+      "label": "Gamepad photo rise, descent and table-side wall",
+      "mode": "photo",
+      "hz": 60,
+      "samples": 307,
+      "points": [
+        [
+          0,
+          2.79,
+          14.87
+        ],
+        [
+          0,
+          3.17801,
+          14.87
+        ],
+        [
+          0,
+          2.38126,
+          14.87
+        ],
+        [
+          4.31,
+          2.26867,
+          14.87
+        ]
+      ],
+      "maxDy": 0.02265,
+      "violations": 0
+    }
+  ],
+  "failures": [],
+  "obstacleCount": 28,
+  "visibleMeshes": 9864,
+  "minBoxClearanceM": 0.20113,
+  "samples": 6496
+}

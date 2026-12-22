@@ -1,0 +1,74 @@
+{
+  "controls": [
+    "basic-q",
+    "basic-resolution",
+    "basic-scale",
+    "basic-dynamic",
+    "basic-volume",
+    "quality-shadow",
+    "quality-pcf",
+    "quality-ao",
+    "quality-reflect",
+    "quality-indirect",
+    "quality-vol",
+    "quality-glow",
+    "quality-fluid",
+    "quality-aniso",
+    "quality-aa",
+    "quality-tone",
+    "quality-limit",
+    "adjust-fov",
+    "adjust-exposure",
+    "adjust-setLight",
+    "adjust-temp",
+    "adjust-sensitivity",
+    "adjust-deadzone",
+    "adjust-bob"
+  ],
+  "log": [
+    [
+      "Compatibility",
+      755,
+      425,
+      4,
+      0
+    ],
+    [
+      "Performance",
+      947,
+      533,
+      6,
+      0
+    ],
+    [
+      "Balanced",
+      1101,
+      619,
+      6,
+      0
+    ],
+    [
+      "High",
+      1280,
+      720,
+      7,
+      0
+    ],
+    [
+      "Ultra",
+      1280,
+      720,
+      9,
+      0
+    ],
+    [
+      "Cinematic",
+      1472,
+      828,
+      9,
+      0
+    ]
+  ],
+  "shot": 61,
+  "errors": []
+}

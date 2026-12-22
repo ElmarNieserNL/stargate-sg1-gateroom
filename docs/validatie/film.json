@@ -1,0 +1,18 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "duration": 180,
+  "samples": [
+    41.77,
+    64.07,
+    92.06
+  ],
+  "frames": 4320,
+  "fps": 24,
+  "q": 3,
+  "start": 0,
+  "video": 4320,
+  "audio": 8438,
+  "wallSeconds": 431.744,
+  "bytes": 204554771
+}

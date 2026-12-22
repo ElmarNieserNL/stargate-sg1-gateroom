@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "node": "v24.24.0",
+  "scope": "Isolated CPU logic. Simulated DOM, inputs and time. No graphics, models, audio or physical gamepad.",
+  "passed": [
+    "64 home aborts, 64 immediate restarts, 64 full dials and shutdowns",
+    "Spin, lock instants, surge, shutdown, cinematic and benchmark cut boundaries",
+    "Wall, ramp, rear exit, active aperture, blur, pointer movement and drag",
+    "Constant right-stick yaw over full rotations at 60/120/144/240 Hz and capped output",
+    "Still detail and full-size post restored after controller, keyboard and mouse motion",
+    "Dynamic resolution responds to intermittent missed refreshes and respects the fixed-scale setting",
+    "Simulated standard pad, drift, sticks, deduplication, modal actions, frame step and disconnect"
+  ],
+  "aborted": 64,
+  "completed": 64,
+  "restarts": 64,
+  "locks": 448
+}

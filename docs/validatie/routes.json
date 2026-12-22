@@ -1,0 +1,149 @@
+{
+  "browser": "159.0.8154.108",
+  "hardware": {
+    "cores": 8,
+    "platform": "Win32"
+  },
+  "runs": [
+    {
+      "fps": 45.2,
+      "low": 27.7,
+      "ms": 22.11,
+      "frames": 1629,
+      "profile": "Balanced",
+      "scale": 0.86,
+      "output": [
+        1920,
+        1080
+      ],
+      "internal": [
+        1651,
+        929
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parts": [
+        {
+          "name": "Overzicht",
+          "fps": 29.6,
+          "low": 5,
+          "ms": 33.76,
+          "frames": 40
+        },
+        {
+          "name": "Lopen",
+          "fps": 36.5,
+          "low": 20,
+          "ms": 27.43,
+          "frames": 65
+        },
+        {
+          "name": "Detail",
+          "fps": 49.6,
+          "low": 29.2,
+          "ms": 20.15,
+          "frames": 43
+        },
+        {
+          "name": "Adres",
+          "fps": 47.8,
+          "low": 29.6,
+          "ms": 20.92,
+          "frames": 1263
+        },
+        {
+          "name": "Vortex",
+          "fps": 32.6,
+          "low": 19.9,
+          "ms": 30.71,
+          "frames": 70
+        },
+        {
+          "name": "Verbinding",
+          "fps": 40.7,
+          "low": 29.6,
+          "ms": 24.58,
+          "frames": 59
+        },
+        {
+          "name": "Sluiten",
+          "fps": 44.5,
+          "low": 29.6,
+          "ms": 22.47,
+          "frames": 89
+        }
+      ],
+      "suggested": "Balanced",
+      "wallMS": 36361
+    },
+    {
+      "fps": 49.6,
+      "low": 29.7,
+      "ms": 20.15,
+      "frames": 1787,
+      "profile": "Performance",
+      "scale": 0.74,
+      "output": [
+        1920,
+        1080
+      ],
+      "internal": [
+        1421,
+        799
+      ],
+      "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parts": [
+        {
+          "name": "Overzicht",
+          "fps": 0.3,
+          "low": 0.3,
+          "ms": 3166.8,
+          "frames": 1
+        },
+        {
+          "name": "Lopen",
+          "fps": 0,
+          "low": 0,
+          "frames": 0,
+          "ms": 0
+        },
+        {
+          "name": "Detail",
+          "fps": 1.9,
+          "low": 1,
+          "ms": 516.55,
+          "frames": 2
+        },
+        {
+          "name": "Adres",
+          "fps": 56.3,
+          "low": 29.8,
+          "ms": 17.77,
+          "frames": 1475
+        },
+        {
+          "name": "Vortex",
+          "fps": 52.6,
+          "low": 29.7,
+          "ms": 19.03,
+          "frames": 113
+        },
+        {
+          "name": "Verbinding",
+          "fps": 55.2,
+          "low": 29.9,
+          "ms": 18.13,
+          "frames": 80
+        },
+        {
+          "name": "Sluiten",
+          "fps": 58,
+          "low": 29.9,
+          "ms": 17.24,
+          "frames": 116
+        }
+      ],
+      "suggested": "Performance",
+      "wallMS": 36176
+    }
+  ]
+}
