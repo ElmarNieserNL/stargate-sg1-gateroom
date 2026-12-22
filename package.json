@@ -1,0 +1,14 @@
+{
+  "name": "stargate-sg1-gateroom",
+  "version": "4.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node tools/regression.cjs && node tools/traverse.cjs && node tools/prop-section.cjs live && node tools/route.cjs --grey && node tools/route.cjs && node tools/flight.cjs && node tools/iris-input.cjs && node tools/iris-test.cjs && node tools/stations4.cjs --check",
+    "test:gpu": "node tools/ui.cjs && node tools/options.cjs && node tools/cycles4.cjs && node tools/walkthrough.cjs 2"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.6"
+  }
+}

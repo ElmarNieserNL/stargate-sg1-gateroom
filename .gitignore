@@ -1,0 +1,16 @@
+/node_modules/
+/qa/
+/work/
+/refs/
+/snapshots/
+/outputs/*
+!/outputs/Gateroom-SG1-v2.html
+!/outputs/Stargate-Command-v3.0.html
+.env
+.env.*
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+!/outputs/Stargate-Command-v4.0.html
