@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SG-1 · Stargate Command 4.0 | Reference Accuracy &amp; Photorealism</title>
+<style>
+*{box-sizing:border-box}html{background:#050a0e;color:#eef6fa;font:15px/1.48 'Segoe UI',sans-serif;color-scheme:dark;--ice:#a6e2fc;--line:#c5e0f137;--muted:#a4b8c5}body{margin:0;overflow:hidden}canvas{display:block;position:fixed;inset:0;width:100%;height:100%;object-fit:contain;touch-action:none}button,select,input{font:inherit;accent-color:var(--ice);cursor:pointer}button,select{background:#101c25;color:#eff8ff;border:1px solid #b2d8ea48;border-radius:3px;padding:.63em 1em;text-align:left}button:hover,select:hover{border-color:var(--ice);color:var(--ice);background:#193343}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #f5bb7b}button.primary{background:#bbe7f8;color:#071521;border-color:#ceeffe;font-weight:650}button.primary:hover{background:white;color:#0b3145}button:disabled{opacity:.55}
+[hidden]{display:none!important}.mono,small,kbd,output,.eyebrow,#meter,#hud,#toast,#progress{font-family:Consolas,'Courier New',monospace;font-variant-numeric:tabular-nums}small{color:var(--muted);font-size:12px}kbd{padding:.12em .36em;border-radius:3px;border:1px solid #bbcbd763;color:#f0f8fc;background:#11202bd9;font-size:12px}p{color:#c6d3db;margin:.7em 0}
+#home,#load{position:fixed;inset:0;display:flex;align-items:center;padding:6vh 6.2vw;background:linear-gradient(90deg,#03090ef7 0%,#061019da 20%,#040c1455 46%,transparent 72%),linear-gradient(0deg,#0208129e,transparent 23%);overflow:auto}
+#home section{width:min(92vw,460px)}.eyebrow{font-size:12px;font-weight:500;letter-spacing:.18em;color:var(--ice);text-transform:uppercase;display:flex;align-items:center;gap:12px}.eyebrow:before{content:'';display:block;width:25px;height:1px;background:var(--ice)}
+h1{font-size:clamp(42px,5.25vw,96px);letter-spacing:-.043em;font-weight:650;line-height:.96;margin:.31em 0 .47em;text-transform:uppercase}h1 span{display:block;font-weight:300;font-size:.57em;line-height:1.55;letter-spacing:.14em;color:#e3edf3}h2{font-size:26px;font-weight:550;margin:.45em 0 1em;letter-spacing:-.03em}
+#home nav{display:grid;gap:9px;width:267px;margin-top:35px}#home button{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;font-size:16px;background-color:#07111bc9}
+#home button.primary{background-color:#b8e4f7}#home .primary small{color:#20445a}#home button:hover{border-color:white;filter:brightness(1.13)}
+#home footer{position:absolute;bottom:4.7vh;left:6.2vw;right:5.8vw;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c5d6e0;letter-spacing:.065em}#home footer i{display:inline-block;width:6px;height:6px;background:#a2e8cc;border-radius:50%;margin-right:9px;vertical-align:2px}
+#panel,#photo,#meter,.glass{background:#061019ed;box-shadow:0 10px 40px #0005;border:1px solid var(--line);border-radius:5px}
+#panel,#photo{position:fixed;right:2vw;top:3.5vh;max-height:93vh;overflow:auto;width:min(95vw,470px);padding:24px;scrollbar-color:#506876 transparent}
+#photo{width:min(96vw,325px);background:#06121cd9;padding:18px}
+#panel .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:7px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+#panel label,#photo label{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:.66em 0;font-size:14px}
+label span{flex:1}label input[type=range]{width:36%;min-width:40px;margin:0}output{text-align:right;font-size:12px;color:var(--ice);min-width:43px}select{font-size:14px;padding:.34em .5em;max-width:60%}details{border-top:1px solid var(--line);margin:14px 0}summary{cursor:pointer;color:var(--ice);padding-top:12px;font-weight:550}#panel p,#photo p{font-size:13px}#panel footer{position:sticky;bottom:-24px;background:#07121dfc;padding:12px 0 18px;margin-bottom:-23px}#report{padding:10px 0;font-size:13px}#report table{width:100%;text-align:right;font-size:12px}#report td:first-child,#report th:first-child{text-align:left}
+#hud{position:fixed;left:2.5vw;bottom:4.5vh;pointer-events:none;display:flex;align-items:center;gap:16px;font-size:13px;letter-spacing:.02em;text-shadow:0 2px 6px black}
+#hud>div,#toast,#tips,#progress{background:#040d16c7;color:#e3f3ff;border-radius:4px;padding:.73em 1em;backdrop-filter:blur(7px)}#hud b{color:var(--ice);font-weight:500}
+#tips{position:fixed;right:2.5vw;bottom:4.5vh;font-size:13px;pointer-events:none}#meter{position:fixed;left:2.5vw;top:4vh;padding:14px 18px;white-space:pre-line;font-size:12px;color:#d9ebf7;pointer-events:none;line-height:1.64}
+#toast,#progress{position:fixed;bottom:14%;left:50%;transform:translateX(-50%);pointer-events:none;font-size:13px;text-align:center}#progress{bottom:4%;min-width:300px}progress{width:100%;display:block;height:4px;accent-color:var(--ice);margin-top:7px}
+#load{z-index:10;background:#071019;justify-content:center;text-align:center}#load p{max-width:70vw;white-space:pre-wrap;max-height:50vh;overflow:auto;text-align:left}#load strong{font-size:23px}
+@media(max-height:570px){#home footer{display:none}#home nav{margin-top:15px}#home button{padding:8px 10px}#home{align-items:flex-start}}@media(max-width:850px){#tips{display:none}#home footer{font-size:10px}#home{background:linear-gradient(90deg,#03090eef,transparent 120%)}#hud{font-size:11px}}
+#station{position:fixed;bottom:4%;right:2.4%;padding:16px 19px;width:min(365px,94vw);background:linear-gradient(#081721f2,#050e14ed);border:1px solid #89e2fa65;color:#cae2e8;box-shadow:0 12px 40px #0006;font:13px/1.5 Consolas,monospace}
+#station small{letter-spacing:.13em;color:#94cee6}#station h3{margin:4px 0;font:500 24px/1.3 "Segoe UI",sans-serif}#station canvas{width:100%;height:auto;position:static}#station .row{margin-top:11px}#station button{text-align:center;padding:8px 4px}#station #dial{flex:3}#station #leave{flex:2.55}#station #leave,#station #dial{font-size:12px;white-space:nowrap}#station #prev,#station #next{flex:.75}#station progress{margin:9px 0}
+#station #note{font-size:11px;color:#a6bcc7;margin-top:8px}#station #codes{white-space:pre}
+@media(max-height:460px){#station{bottom:1%;padding:8px}#station small,#note{display:none}#home{overflow:auto}}
+</style></head>
+<body>
+<canvas id="screen" aria-label="Driedimensionale Gateroom"></canvas>
+<div id="load"><div><strong>STARGATE COMMAND</strong><p id="loadText">De ruimte wordt opgebouwd…</p></div></div>
+<div id="home" hidden><section>
+<div class="eyebrow">Stargate SG-1 &nbsp; / &nbsp; Level 28</div>
+<h1><span>Stargate</span>Command</h1>
+<p>The Iris &nbsp; / &nbsp; Volg de groene lijn vanaf deur C-1.</p>
+<nav><button class="primary" id="enter">Ga naar binnen <small>ENTER ↵</small></button>
+<button id="tour">Rondleiding <small>R1 / T · 03:00</small></button>
+<button id="film">Gateroom-film <small>02:24</small></button>
+<button id="options">Instellingen <small>ESC</small></button></nav>
+</section>
+<footer class="mono"><span><i></i><span id="profile"></span></span><span>WEBGL 2 &nbsp; / &nbsp; FANDEMO &nbsp; 4.0</span></footer></div>
+<div id="hud" hidden><div id="state"></div><div id="toggle"></div></div>
+<div id="tips" hidden><kbd>WASD</kbd> lopen &nbsp; <kbd id="irisKey">I</kbd> iris &nbsp; <kbd>F</kbd> licht &nbsp; <kbd>C</kbd> film &nbsp; <kbd>P</kbd> foto &nbsp; <kbd>Esc</kbd> menu</div>
+<section id="station" hidden>
+<small>SGC &nbsp; / &nbsp; DIALING COMPUTER &nbsp; 01</small>
+<h3 id="destination"></h3><canvas width="700" height="130" id="codes"></canvas>
+<progress id="dialTime" value="0" max="28.55"></progress>
+<div id="dialState"></div>
+<div class="row"><button id="prev" aria-label="Vorig adres">←</button><button id="next" aria-label="Volgend adres">→</button><button class="primary" id="dial"></button><button id="leave">Esc · Terug</button></div>
+<button id="irisToggle" style="width:100%;margin-top:7px"></button>
+<div id="note">D-pad kiest adres · kruis bevestigt · cirkel verlaat</div></section>
+<div id="progress" hidden></div><div id="meter" hidden></div><div id="toast" hidden></div>
+<div id="photo" hidden><div class="eyebrow">Fotomodus</div>
+<p>Sleep om te kijken. Beweeg met WASD en vlieg omhoog met spatie of omlaag met Q.</p>
+<div id="photofields"></div>
+<div class="row"><button id="still">Pauze</button><button id="frame">+1 beeld</button></div>
+<div class="row" style="margin-top:7px"><button id="peak">Kawoosh</button><button id="openPortal">Horizon</button></div><div id="photoextra"></div><div class="row"><button id="snap" class="primary">Bewaar PNG</button><button id="leavePhoto">Terug</button></div>
+<p><kbd>H</kbd> Verberg paneel &nbsp; <kbd>K</kbd> Foto</p></div>
+<aside id="panel" hidden>
+<div class="head"><div class="eyebrow">Instellingen</div><button id="close">Sluiten &nbsp; ×</button></div>
+<div id="basic"></div>
+<div class="row"><button id="full">Volledig scherm</button><button id="benchmark">Benchmark · 36 s</button></div>
+<div id="report" hidden></div>
+<details><summary>Beeldkwaliteit</summary><div id="quality"></div><p>De schaal bepaalt de interne renderresolutie. Alleen de hogere profielen berekenen een tweede camerabeeld voor de vloer.</p></details>
+<details><summary>Camera en geluid</summary><div id="adjust"></div></details>
+<details><summary>Bediening</summary>
+<p>WASD loopt, Shift versnelt en Z vertraagt. Klik in beeld voor muisbesturing. Slepen werkt ook. E bedient deuren en de computer voor het middelste raam. Loop vanuit de Gateroom naar C-1 aan de linkerwand, volg groen en neem de trap. Bij de computer kies je met ← → een adres. E start of annuleert. Esc verlaat de computer. De poort blijft werken. In de Gateroom bedient E ook direct de poort. F schakelt de noodverlichting.</p>
+<p>C start of stopt de film, P opent de fotomodus, H verbergt de interface, F1 toont prestaties en Esc opent het menu. Dubbelklik in beeld voor volledig scherm.</p>
+<p>DualSense via de standaard gamepadindeling. Linkerstick loopt, rechts kijkt. R2 versnelt, L2 vertraagt. Kruis bedient deuren, poort en computer. Op de computer kiest links of rechts een adres en gaat cirkel terug. Vierkant schakelt het licht, driehoek start de film en cirkel opent de fotomodus. R1 start de rondleiding in het hoofdmenu. L1 bedient de iris tijdens het lopen en aan de computer. In de fotomodus regelen L1 en R1 de vlieghoogte. De standaardtoets voor de iris is I. Open de iris om een adres te kiezen. Options opent en sluit dit menu.</p></details>
+<p id="adapter" class="mono"></p>
+<footer class="row"><button id="backHome">Hoofdmenu</button><button class="primary" id="continue">Verder</button></footer>
+</aside>
+<!--APP-->
+</body></html>
