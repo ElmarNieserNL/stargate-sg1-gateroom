@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stargate Command · 4.0 / Beeldonderzoek</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1214;--ink:#f2eee5;--grey:#adb7bd;--line:#344045;--accent:#f6bf7d;--teal:#9dded7;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 'Segoe UI',system-ui,sans-serif}
+html{scroll-padding-top:20px}main{max-width:1530px;margin:auto;padding:0 4vw 4rem}
+nav,.row,.tools,aside,.eyebrow,header,footer,.index,.pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav,footer{padding:21px 0;border-bottom:1px solid var(--line);font-size:14px;gap:24px}
+nav strong{margin-right:auto;display:inline-flex;align-items:center;gap:10px;font:600 14px var(--mono);letter-spacing:1px}
+svg{color:var(--accent)}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}nav a{color:var(--grey);text-decoration:none}a:hover{color:white}
+header{margin:29px 0 22px;justify-content:space-between;align-items:flex-end}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:550;letter-spacing:-.043em;line-height:1.04}
+h1{font-size:clamp(28px,4vw,63px)}h2{font-size:clamp(27px,3.3vw,46px);margin:7px 0 16px}
+h3{font-size:20px;font-weight:560;margin:0 0 8px;line-height:1.24}
+section{padding:3rem 0;border-top:1px solid var(--line)}.eyebrow,small,kbd,#no,.no{font:13px/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--accent)}.eyebrow{margin-bottom:10px}
+p{color:#c3cdd0;max-width:80ch}p+p{margin-top:.7rem}b{color:#edf3f4;font-weight:600}
+button,select,input{font:inherit;color:var(--ink);border:1px solid #425158;background:#182125;border-radius:4px;padding:8px 13px;cursor:pointer;min-height:39px}
+select{max-width:100%}button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true]{color:#091d20;border-color:var(--teal);background:var(--teal)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#plate{display:grid;grid-template-columns:minmax(0,3.5fr) minmax(270px,1fr);gap:clamp(16px,2.4vw,38px);align-items:start}
+#field,.diag{position:relative;aspect-ratio:16/9;min-width:0;background:#161c20;overflow:hidden;border-radius:3px;isolation:isolate}
+#field img,.diag img{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:contain;pointer-events:none}
+#field{--cut:33%;touch-action:pan-y}#new{clip-path:inset(0 0 0 var(--cut))}
+#split{position:absolute;height:100%;width:100%;inset:0;opacity:0;margin:0;cursor:ew-resize}
+#field:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+#rule{position:absolute;width:2px;background:#fff;box-shadow:0 0 4px #000;top:0;bottom:0;left:var(--cut);pointer-events:none}
+#rule:before{content:'‹ ›';position:absolute;white-space:nowrap;top:50%;left:50%;text-align:center;transform:translate(-50%,-50%);line-height:34px;width:34px;height:34px;background:#fff;color:#0c1416;border-radius:100%;font-size:24px;box-shadow:0 1px 5px #0005}
+.tag{position:absolute;left:14px;top:14px;background:#081012d6;color:#eee;padding:5px 10px;border-radius:3px;pointer-events:none;font:13px var(--mono)}.tag.r{left:auto;right:14px;color:var(--teal)}
+.tools{margin:12px 0 0;gap:7px;font-size:14px}.tools span{margin-right:auto;color:var(--grey)}
+aside{gap:14px;display:grid;min-width:0}aside h3{margin:0;font-size:clamp(19px,1.8vw,31px);letter-spacing:-.025em}
+aside p{font-size:clamp(15px,1.14vw,18px)}#info{font:13px var(--mono);color:var(--grey)}#source{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:6px}#source p{font-size:14px}
+#strip{display:flex;gap:9px;overflow-x:auto;margin:22px 0 14px;padding:3px 2px 12px;scrollbar-color:#506065 #161b1f}
+#strip button{flex:none;padding:0;width:clamp(108px,9vw,162px);border:2px solid transparent;position:relative;overflow:hidden}
+#strip img{width:100%;display:block;aspect-ratio:16/9;opacity:.73}#strip button[aria-pressed=true],#strip button:hover{border-color:var(--teal)}#strip button[aria-pressed=true] img,#strip button:hover img{opacity:1}#strip span{position:absolute;bottom:0;left:0;padding:2px 6px;background:#0a1014db;color:white;font:12px var(--mono)}
+.quiet,summary{font-size:14px;color:var(--grey)}summary{cursor:pointer;color:var(--teal)}details p{margin:8px 0 0;max-width:107ch}details{margin:12px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:24px}
+article{border-top:1px solid var(--line);padding-top:20px}article svg{margin:8px auto 16px;width:100%;max-height:160px}
+.area{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1fr);gap:28px;align-items:start}
+#channels{display:grid;gap:5px;grid-template-columns:1fr 1fr;margin:12px 0;color:var(--grey)}#channels button{text-align:left;font-size:14px;padding:6px 8px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin:12px 0}td,th{border-bottom:1px solid var(--line);text-align:left;padding:10px 12px 10px 0}th{font-weight:500;color:var(--grey)}
+td:last-child{padding-right:0}td.m{color:var(--teal);font-family:var(--mono)}.metric{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(22px,5vw,71px);margin-top:24px}.bar{height:5px;background:#29353a;min-width:50px;width:9vw}.bar div{height:5px;background:var(--teal)}
+kbd{font-size:14px;padding:2px 5px;color:var(--ink);border:1px solid #64747a;border-radius:3px}
+#refs td{vertical-align:top}#refs td:nth-child(2){min-width:150px;width:28%}
+#refs td:last-child{min-width:205px;color:var(--grey)}.pick{margin:24px 0 16px}#find{width:min(360px,100%);cursor:text}
+#viewer{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;position:fixed;inset:0;background:#090c0f;padding:0;border:none}
+#viewer img{display:block;width:100%;height:calc(100% - 65px);object-fit:contain;cursor:zoom-in}
+#viewer .row{justify-content:center;height:62px;gap:6px;font-size:14px;position:sticky;left:0;top:0;background:#090c0fe8;z-index:1}
+#viewer.bigger img{width:auto;height:auto;min-width:100%;cursor:zoom-out}
+footer{justify-content:space-between;border-top:1px solid var(--line);border-bottom:0;color:var(--grey)}
+@media(max-width:1050px){#plate,.area,.metric{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}#channels{grid-template-columns:repeat(5,1fr)}aside{gap:9px}#source{padding-top:9px}nav{gap:15px}}
+@media(max-width:680px){nav strong{width:100%}nav{gap:10px 15px}header{margin:22px 0 17px}.grid{grid-template-columns:1fr}.tools span{display:none}.tools button{padding:6px 10px}#channels{grid-template-columns:repeat(2,1fr)}.bar{display:none}section{padding:2rem 0}.pick{gap:8px}.tag{top:7px;left:7px}.tag.r{right:7px}#no{font-size:12px}.row{gap:6px}.quiet{font-size:13px}.index{gap:6px}.index button{padding:7px 10px}.index select{max-width:68vw}}
+</style>
+<body><main id="top">
+<nav><strong><svg width="29" height="29" viewBox="-16 -16 32 32" fill="none" stroke="currentColor"><circle r="14"/><circle r="10"/><path d="M-5-14L0-7L5-14M-12 8L-5 5L-6 13M12 8L5 5L6 13" stroke-width="2"/></svg>SGC &nbsp;/&nbsp; NIVEAU 28</strong><a href="#top">Vergelijken</a><a href="#bouw">Ontwerp</a><a href="#pass">Inspectie</a><a href="#fps">Metingen</a><a href="#bronnen">Bronnen</a></nav>
+<header><div><div class="eyebrow">4.0 &nbsp;/&nbsp; Reference Accuracy &amp; Photorealism Overhaul</div><h1>Stargate Command</h1></div>
+<div class="index"><button id="back" aria-label="Vorige opname">←</button><select id="choose" aria-label="Opname"></select><button id="next" aria-label="Volgende opname">→</button></div></header>
+<div id="plate"><div>
+<div id="field"><img id="old" alt="Versie 3"><img id="new" alt="Versie 4"><span id="tl" class="tag">B &nbsp;3.0</span><span id="tr" class="tag r">C &nbsp;4.0</span><div id="rule"></div><input id="split" type="range" min="0" max="100" value="33" aria-label="Aandeel van versie 3"></div>
+<div class="tools"><span>Sleep de lijn over het beeld</span><button id="prior">3.0</button><button id="both">Vergelijk</button><button id="now">4.0</button><button id="large">Vergroot ↗</button></div>
+</div><aside><small id="no"></small><h3 id="title"></h3><div id="info"></div><p id="note"></p><div id="source"></div></aside></div>
+<div id="strip" aria-label="Filmstrook"></div>
+<details><summary>Hoe de beelden zijn vergeleken</summary><p>Open A voor het bronbeeld op de oorspronkelijke website. Sleep tussen B en C of gebruik de pijltjestoetsen op de scheiding. De 26 paren gebruiken dezelfde verticale beeldhoek. Bij 03 en 04 volgt de camera het verplaatste onderdeel. Bij 19, 20 en 26 ligt de nieuwe camera drie meter verder naar het westen. Bij de overige paren is de oogpositie gelijk.</p><p>Versie 3 is opgenomen op High met drie samples bij 1600 × 900. Versie 4 gebruikt Ultra met vier samples bij 3840 × 2160. Hier zijn de beelden verkleind en gecomprimeerd. Gebruik de PNG’s voor pixelinspectie. De verschillen tonen het eindresultaat van model, materiaal, licht en profiel samen. De gekozen bron kan ook een detail of aanverwant voorwerp laten zien. Alleen de zes tunnelcamera’s A tot en met F zijn specifiek op de bronbeelden afgestemd.</p></details>
+<section id="bouw">
+<div class="eyebrow">01 &nbsp; / &nbsp; Constructie</div><h2>De route van de poort naar de regie</h2>
+<p>Ga vanuit de poortzaal door C-1 en volg de groene lijn naar de trap. Boven ligt R-1. Het middelste werkstation kijkt uit op de hellingbaan. Met <kbd>E</kbd> of <kbd>×</kbd> open je de adrescomputer. Kies links of rechts een bestemming en bevestig met dezelfde knop.</p>
+<div class="grid">
+<article><h3>Een lagere boog</h3><p>De hoge, ovale gang uit 3.0 bestond uit rechte segmenten. Na vier vormrondes liggen nu negen gebogen stalen profielen op een onderlinge hartafstand van 737,5 mm. De zichtbare binnenstraal is 1,62 m. De vloer snijdt de cirkel onder het middelpunt. Daardoor komen de voeten van de ribben naar binnen.</p>
+<p>Bij twee camerastanden is de binnenboog aan de hand van herkenningspunten vergeleken. De wortel van de gemiddelde kwadratische fout (RMS) was 15,1 pixels bij 720 pixels breed en 52,2 bij 1536. Vooral in het tweede beeld is de voorgrond deels afgedekt. De maten blijven schattingen.</p></article>
+<article><h3>Werken aan het raam</h3><p>De beeldbuizen hebben een eigen kast, glas, voet en ventilatie. Verzonken fronten omringen de schakelaars. Elke volledige toetsenrij volgt de helling van het toetsenbord. In het rek erachter wisselen meetinstrumenten, dichte platen en kabels elkaar af.</p>
+<p>Twee onafhankelijke beoordelingen leidden onder meer tot een onderbreking van de plint bij C-2 en een verhoging van de toetsplaat van de rode telefoon met 9 mm. Langs de bemonsterde looplijn blijft minimaal 374 mm tussen het middelpunt van de speler en de meubelgrens.</p></article>
+<article><h3>Metaal en werklicht</h3><p>De kunststof kappen hebben een fijnere korrel dan het beton. Op het staal volgt de glans de richting van de plaat. Met 36.308.580 stralen is de afscherming rond de vaste modellen vooraf berekend. Let op de schaduw aan de voet van een kast en achter een flens.</p>
+<p>De gang blijft lichter dan in de twee donkere afleveringsbeelden. De onderhoudstoestand van de lak varieert weinig. Een deel van de kleinste naden en opschriften zit in de oppervlakteshader of op een textuur.</p></article></div>
+</section>
+<section id="pass"><div class="eyebrow">02 &nbsp; / &nbsp; Materiaalcontrole</div><h2>Vijf objecten onder de loep</h2><div class="area">
+<div class="diag"><img id="passImage" alt="Materiaalproef"></div>
+<div><select id="object" aria-label="Object"><option>Tunnel</option><option>Werkstation</option><option>Handscanner</option><option>Gesloten Iris</option><option>Deurpaneel</option></select>
+<div id="channels"></div><p id="legend" class="quiet"></p></div></div>
+<p class="quiet" style="margin-top:14px">De proefbeelden komen uit een aparte inspectieversie van de renderer. Voor de lichtproeven zijn onderdelen van de shader uitgeschakeld. De twee proeven tellen niet op tot het eindbeeld.</p>
+</section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; Bediening en beweging</div><h2>Van de laatste vergrendeling tot de sluiting</h2>
+<div class="grid">
+<article><h3>24,70 s &nbsp;·&nbsp; Drukopbouw</h3><p>Een eerste korte pluim komt vrij. De hoofdontluchting begint omstreeks 26,31 seconden. Bij de vier klemmen stroomt de damp met een klein tijdverschil naar buiten. De drukgolf duwt de nevel opzij. De wolkjes nemen diepte en licht over van de ruimte.</p><p>De procedurele geluidsmix houdt kort in voor de uitbarsting. Bij de film kwam de piek vóór AAC-compressie uit op −2,44 dBFS. Het cameratrillen kun je uitzetten onder <b>Camera en geluid</b>.</p></article>
+<article><h3>28,55 s &nbsp;·&nbsp; Handscanner</h3><p>Bij een stabiele verbinding komt de bediening vrij. Sluit de computer met <kbd>Esc</kbd> of <kbd>○</kbd> en kijk naar de lezer rechts op het blad. Bedien hem met <kbd>E</kbd> of <kbd>×</kbd>. Tijdens het lopen en op de computer werken <kbd>I</kbd> en <kbd>L1</kbd> ook op afstand.</p><p>De eindstand blijft behouden na het verbreken van de verbinding. Een nieuwe kiesreeks kan pas starten wanneer de Iris helemaal open staat. Tijdens het kiezen en uitschakelen is de aandrijving vergrendeld.</p></article>
+<article><h3>2,16 s &nbsp;·&nbsp; Sluitbeweging</h3><p>Twintig afzonderlijke bladen zwenken elk 1,05 rad om een punt op 2,451 m van de as. Halverwege blijft 30,4% van de geprojecteerde opening vrij. In de eindstand vond de test geen lichtlek op 1.853.028 meetpunten.</p><p>Op de setfoto’s is het binnenwerk niet zichtbaar. De vorm, het aantal bladen en het mechaniek zijn ontwerpkeuzes. Het projectiemodel bewijst geen onderlinge mechanische speling. Vooral de dubbele ster in het midden verdient nog aandacht.</p></article>
+</div>
+<article style="margin-top:25px"><h3>Gericht terugkijken</h3>
+<p>Druk op <kbd>T</kbd> in het hoofdmenu voor de rondleiding van drie minuten. In de fotostand <kbd>P</kbd> tonen 74 tot 79 achtereenvolgens de lezer, open verbinding, gesloten Iris, beweging, damp en uitbarsting. <kbd>.</kbd> gaat 1/24 seconde vooruit. In deze stand regelen de schouderknoppen de hoogte.</p></article></section>
+<section id="fps"><div class="eyebrow">04 &nbsp; / &nbsp; Intel Iris Xe &nbsp;·&nbsp; Direct3D 11</div><h2>Hoe soepel loopt de demo?</h2>
+<p>Op deze laptop haalde de hele route gemiddeld <b>35,6 fps</b>. De gang bleef dicht bij 60 fps. De poortzaal en de regie kwamen gemiddeld onder 30 fps uit. Vooral rond de ring kan een draai daardoor nog onregelmatig aanvoelen. Kies Performance bij 1080p als je vooral soepel wilt rondkijken. Voor stilstaande details biedt Balanced een hogere interne resolutie.</p>
+<div class="metric">
+<div><h3>Vrij lopen met gesimuleerde controller</h3><p class="quiet">Chrome zonder zichtbaar venster · Balanced · 1920 × 1080 uitvoer · 5.798 beelden in 163 s</p><div class="scroll"><table><thead><tr><th>Ruimte</th><th>fps</th><th></th><th>p99</th><th>Breedte</th></tr></thead><tbody id="walk"></tbody></table></div>
+<p class="quiet">De breedte is die van het interne beeld vóór opschaling. Voor 99% van de gemeten intervallen was de tijd tussen twee beelden ten hoogste de vermelde p99. De route omvat ook wachten, kiezen en het maken van testbeelden.</p></div>
+<div><h3>Ingebouwde benchmark</h3><p class="quiet">Vaste route van 36 seconden · 1920 × 1080 uitvoer</p>
+<div class="scroll"><table><thead><tr><th>Profiel</th><th>Intern</th><th>fps</th><th>p99</th></tr></thead><tbody id="bench"></tbody></table></div>
+<p id="benchnote" class="quiet">Twee volledige metingen per profiel, elk profiel in een eigen browsersessie. De laatste kolom is de framerate bij het 99e percentiel van de frametijd. In een aparte proef met een profielwissel trad een pauze van 5,65 s op. Daarbij ontbraken twee fasen. Die proef is apart bewaard.</p></div>
+</div>
+<div class="grid">
+<article><h3>Wat is versneld?</h3><p>Bij de console op 42° daalde het aantal ingestuurde driehoeken voor de kleur- en dieptepassage samen van 828.559 naar 351.520. Buiten de gecontroleerde kijkrichtingen schakelt de renderer terug naar de gewone geometrie. Deze telling is geen meting van de framerate.</p></article>
+<article><h3>Wat is getest?</h3><p>Alle zes profielen en de menu’s zijn in Chrome beproefd. De vaste draaisnelheid van de rechterstick is met gesimuleerde invoer getest bij 60, 120, 144 en 240 Hz. Het herhaald schakelen van de Iris gaf in zeven reeksen geen groei van de getelde WebGL-objecten.</p></article>
+<article><h3>Wat blijft open?</h3><p>De fysieke DualSense, de uitvoer op een extern scherm en de RTX 5090 zijn niet gemeten. 60 fps op die kaart bij 4K blijft een doel. De 4K-foto’s zijn afzonderlijk gerenderd. Het Windows-programma opent dezelfde pagina met de aanwezige browser.</p></article>
+</div></section>
+<section id="bronnen"><div class="eyebrow">05 &nbsp; / &nbsp; Onderzoeksregister</div><h2>129 visuele referenties</h2>
+<p>De index combineert deze en eerdere onderzoeksrondes. Van de 129 afzonderlijke beelden zijn er 43 uit afleveringen, 36 van sets of producties en 17 van fysieke rekwisieten. Meerdere aanzichten van één object kunnen dus apart meetellen. De zekerheid geldt voor het beschreven detail. Een bronlink opent de externe website.</p>
+<div class="pick"><input type="search" id="find" placeholder="Zoek op nummer, object of detail" aria-label="Zoek in het register"><select id="type" aria-label="Soort bron"><option value="">Alle beeldsoorten</option></select><span class="quiet" id="count" aria-live="polite"></span></div>
+<div class="scroll"><table id="refs"><thead><tr><th>Nr.</th><th>Bron</th><th>Zekerheid</th><th>Waarneming</th></tr></thead><tbody id="list"></tbody></table></div>
+<button id="more">Meer bronnen</button></section>
+<footer>Stargate Command · 4.0 &nbsp; / &nbsp; 22 december 2026<a href="#top">Terug naar de vergelijking ↑</a></footer>
+</main>
+<dialog id="viewer"><div class="row"><button id="pv">←</button><button id="swap">Toon 3.0</button><button id="nv">→</button><button id="done">Sluiten</button></div><img id="larger" alt="Vergrote opname"></dialog>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),set=(id,s)=>$(id).textContent=s,fmt=x=>x.toFixed(1).replace('.',','),pad=x=>String(x).padStart(2,'0');
+function add(parent,tag,s){let el=document.createElement(tag);el.textContent=s;parent.appendChild(el);return el}
+function link(p,r){let a=add(p,'a',r.label+' ↗');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';return a}
+const kinds={A:'Aflevering',B:'Set of productie',C:'Rekwisiet',D:'Tekening',E:'Replica',F:'Fanreconstructie',G:'Digitale interpretatie','?':'Onzekere herkomst',P:'Vergelijkbaar apparaat'};
+const V=data.views;
+let k=0,largeV=4;
+function cut(n){$('split').value=n;$('field').style.setProperty('--cut',n+'%');$('tl').hidden=n<12;$('tr').hidden=n>88;$('rule').hidden=n==0||n==100;
+ for(let [i,t] of ['prior','both','now'].entries())$(t).setAttribute('aria-pressed',String((n==100?0:n==0?2:1)==i))}
+function show(i){
+ k=(i+V.length)%V.length;const v=V[k],r=data.refs[v.idx];
+ $('choose').selectedIndex=k;$('old').src=v.prior;$('new').src=v.now;
+ set('no',pad(k+1)+' / 26   ·   Fotostand '+(k+66));set('title',v.name);set('info',v.fov+'° verticaal   ·   16 ∶ 9');set('note',v.note);
+ const s=$('source');s.replaceChildren();add(s,'small','A   /   Bron '+r.id+'   ·   '+(kinds[r.kind]||'Vergelijking'));link(s,r);add(s,'p',r.what);
+ const list=$('strip');Array.from(list.children).forEach((el,j)=>el.setAttribute('aria-pressed',String(j===k)));
+ const btn=list.children[k];if(btn.offsetLeft-list.offsetLeft<list.scrollLeft||btn.offsetLeft-list.offsetLeft+btn.offsetWidth>list.scrollLeft+list.clientWidth)list.scrollLeft=btn.offsetLeft-list.offsetLeft-list.clientWidth/2+btn.offsetWidth/2;
+ if($('viewer').open)big()
+}
+for(let [i,v] of V.entries()){
+ $('choose').add(new Option(pad(i+1)+'   '+v.name,i));
+ const b=add($('strip'),'button','');b.title=v.name;b.setAttribute('aria-label',v.name);let m=add(b,'img','');m.alt='';m.src=v.tiny;add(b,'span',pad(i+1));b.onclick=()=>show(i)
+}
+$('choose').onchange=e=>show(+e.target.value);$('back').onclick=$('pv').onclick=()=>show(k-1);$('next').onclick=$('nv').onclick=()=>show(k+1);
+$('split').oninput=e=>cut(+e.target.value);$('prior').onclick=()=>cut(100);$('now').onclick=()=>cut(0);$('both').onclick=()=>cut(50);
+function big(){$('larger').src=largeV===4?V[k].now:V[k].prior;set('swap',largeV===4?'Toon 3.0':'Toon 4.0');$('viewer').classList.remove('bigger')}
+$('large').onclick=()=>{largeV=+$('split').value===100?3:4;big();$('viewer').showModal()};
+$('swap').onclick=()=>{largeV=7-largeV;big()};$('done').onclick=()=>$('viewer').close();
+$('larger').onclick=()=>$('viewer').classList.toggle('bigger');
+$('viewer').onkeydown=e=>{if(e.key==='ArrowRight')show(k+1);if(e.key==='ArrowLeft')show(k-1)};
+show(0);cut(33);
+const layers=['Kleimodel','Draadmodel','Normalen','Basiskleur','Ruwheid','Metaal','Occlusie','Direct licht','Indirect licht','Eindbeeld'];
+const help=['Neutraal grijs met strijklicht en lokale contactschaduw. Bekijk de dikte van de randen.','Zichtbare driehoeksranden van de ondoorzichtige geometrie na de diepteproef.','De kleuren coderen de richting van de geometrische normalen. Let op de overgangen in de boog.','Basiskleur vóór belichting, met de lokale verkleuring zo veel mogelijk verwijderd.','Lichter staat voor ruwer materiaal. Bekijk de verschillen tussen glas, lak en kunststof.','De metaalfactor van de shader. Wit gedraagt zich als metaal en zwart als isolator.','Helderheid van de vooraf berekende vertexkleuren. Deze proef bevat ook lokale tint en contactlicht.','Proef zonder de algemene lichtvulling. Omgevingsreflecties en plaatselijke bijdragen kunnen zichtbaar blijven.','Proef met de analytische directe lichtberekeningen uitgeschakeld. Plaatselijke bijdragen blijven deels aanwezig.','De normale belichting en nabewerking op High bij 1152 × 648.'];
+let layer=9;
+function inspect(n){layer=n;$('passImage').src=data.checks[10*$('object').selectedIndex+n];set('legend',help[n]);Array.from($('channels').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)))}
+layers.forEach((s,i)=>add($('channels'),'button',s).onclick=()=>inspect(i));$('object').onchange=()=>inspect(layer);inspect(9);
+for(let [z,t] of Object.entries({gate:'Poortzaal',hall:'Gang',stairs:'Trap',control:'Regie',all:'Totaal'})){
+ let d=data.run[z],tr=add($('walk'),'tr','');add(tr,'td',t);add(tr,'td',fmt(d.fps)).className='m';
+ let bar=add(add(tr,'td',''),'div','');bar.className='bar';add(bar,'div','').style.width=Math.min(100,d.fps/60*100)+'%';
+ add(tr,'td',fmt(d.p99)+' ms');add(tr,'td',d.minW+'–'+d.maxW)
+}
+for(let [n,b] of data.bench.entries()){let tr=add($('bench'),'tr','');add(tr,'td',b.profile+' '+(n%2+1));add(tr,'td',b.internal.join(' × '));add(tr,'td',fmt(b.fps)).className='m';add(tr,'td',fmt(b.low)+' fps')}
+if(data.benchnote)set('benchnote',data.benchnote);
+for(let [k,n] of Object.entries(kinds))$('type').add(new Option(n,k));
+let limit=12;
+function refs(reset=true){
+ if(reset)limit=12;
+ let s=$('find').value.trim().toLowerCase(),type=$('type').value,match=data.refs.filter(r=>(!type||r.kind===type)&&[r.label,r.id,r.what].join(' ').toLowerCase().includes(s));
+ $('list').replaceChildren();set('count',match.length+' van 129');$('more').hidden=match.length<=limit;
+ for(let r of match.slice(0,limit)){
+ let tr=add($('list'),'tr','');add(tr,'td',r.id).className='m';let name=add(tr,'td','');link(name,r);add(name,'div',kinds[r.kind]).className='quiet';add(tr,'td',r.confidence);add(tr,'td',r.what)
+ }
+}
+$('find').oninput=$('type').onchange=()=>refs();$('more').onclick=()=>{limit+=30;refs(false)};refs();
+</script></body></html>
