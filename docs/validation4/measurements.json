@@ -1,0 +1,136 @@
+{
+  "mixer": {
+    "emitters": 22,
+    "beds": 17,
+    "bankBytes": 9368320
+  },
+  "checks": [
+    {
+      "hz": 15,
+      "maxSimultaneous": 9,
+      "contacts": 40,
+      "purges": 8,
+      "latches": 2,
+      "locks": 7,
+      "bursts": 1
+    },
+    {
+      "hz": 24,
+      "maxSimultaneous": 9,
+      "contacts": 40,
+      "purges": 8,
+      "latches": 2,
+      "locks": 7,
+      "bursts": 1
+    },
+    {
+      "hz": 30,
+      "maxSimultaneous": 9,
+      "contacts": 40,
+      "purges": 8,
+      "latches": 2,
+      "locks": 7,
+      "bursts": 1
+    },
+    {
+      "hz": 60,
+      "maxSimultaneous": 9,
+      "contacts": 40,
+      "purges": 8,
+      "latches": 2,
+      "locks": 7,
+      "bursts": 1
+    },
+    {
+      "hz": 90,
+      "maxSimultaneous": 9,
+      "contacts": 40,
+      "purges": 8,
+      "latches": 2,
+      "locks": 7,
+      "bursts": 1
+    },
+    {
+      "hz": 120,
+      "maxSimultaneous": 9,
+      "contacts": 40,
+      "purges": 8,
+      "latches": 2,
+      "locks": 7,
+      "bursts": 1
+    },
+    {
+      "hz": 144,
+      "maxSimultaneous": 9,
+      "contacts": 40,
+      "purges": 8,
+      "latches": 2,
+      "locks": 7,
+      "bursts": 1
+    },
+    {
+      "hz": 240,
+      "maxSimultaneous": 9,
+      "contacts": 40,
+      "purges": 8,
+      "latches": 2,
+      "locks": 7,
+      "bursts": 1
+    },
+    {
+      "hz": "irregular",
+      "maxSimultaneous": 9,
+      "contacts": 40,
+      "purges": 8,
+      "latches": 2,
+      "locks": 7,
+      "bursts": 1
+    }
+  ],
+  "pcm": {
+    "gate": {
+      "peak": 22742,
+      "peakDb": -3.17,
+      "seconds": 10,
+      "idle": -37.74,
+      "mix": -18.13,
+      "lift": -15.73,
+      "glide": -18.51,
+      "seat": -14.23,
+      "park": -15.7
+    },
+    "control": {
+      "peak": 14471,
+      "peakDb": -7.1,
+      "seconds": 10,
+      "idle": -36.56,
+      "mix": -26.18,
+      "lift": -25.09,
+      "glide": -28.68,
+      "seat": -19.98,
+      "park": -22.31
+    },
+    "activation": {
+      "peak": 24680,
+      "peakDb": -2.46,
+      "seconds": 32,
+      "first": -22.07,
+      "last": -16.71,
+      "charge": -14.81,
+      "dip": -26.93,
+      "wave": -12.64,
+      "lake": -22.7
+    },
+    "tour": {
+      "peak": 24738,
+      "peakDb": -2.44,
+      "seconds": 180,
+      "intro": -37.84,
+      "hall": -30.43,
+      "dial": -28.81,
+      "burst": -15.7,
+      "seat": -25.56,
+      "park": -20.71
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "start": 156,
+  "duration": 180,
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "q": 3,
+  "bytes": 204590453,
+  "video": 4320,
+  "audio": 8438,
+  "originalGroupFrames": 47,
+  "replacementGroupFrames": 48,
+  "maxTimestampErrorUs": 0.3333333432674408
+}

@@ -1,0 +1,1075 @@
+[
+ {
+  "v": {
+   "name": "Tunnel, centrale as",
+   "position": [
+    -4.987,
+    1.417,
+    8.787
+   ],
+   "target": [
+    -8.98589738571009,
+    1.347190374250866,
+    8.849819700045257
+   ],
+   "fov": 54,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    1,
+    0
+   ],
+   "match": "G"
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 55,
+   "triangles": 113677,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Tunnel, laag standpunt",
+   "position": [
+    -5.06,
+    1.08,
+    9.755
+   ],
+   "target": [
+    -8.827959850563992,
+    1.2810469976814807,
+    8.42757442044345
+   ],
+   "fov": 51.51,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    1,
+    0
+   ],
+   "match": "A"
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 55,
+   "triangles": 113677,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Stalen lijfplaat",
+   "position": [
+    -6.046,
+    1.56,
+    8.906
+   ],
+   "target": [
+    -7.095,
+    1.775,
+    10.36
+   ],
+   "fov": 42,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 38,
+   "triangles": 95142,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Splitsing van de lijnen",
+   "position": [
+    -8.23,
+    1.45,
+    8.63
+   ],
+   "target": [
+    -11.536,
+    0.142,
+    8.86
+   ],
+   "fov": 39,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 38,
+   "triangles": 93835,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Plafond en buisklemmen",
+   "position": [
+    -5.825,
+    1.62,
+    8.688
+   ],
+   "target": [
+    -7.909,
+    2.77,
+    8.91
+   ],
+   "fov": 36,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 44,
+   "triangles": 112215,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Regie en loopruimte",
+   "position": [
+    -3.13,
+    2.576,
+    15.913
+   ],
+   "target": [
+    -0.2,
+    2.382,
+    16.56
+   ],
+   "fov": 68,
+   "age": 12,
+   "time": 66,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 357,
+   "triangles": 1304593,
+   "w": 3840,
+   "h": 2160,
+   "passes": 12,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Werkstation",
+   "position": [
+    -1.842,
+    2.399,
+    15.811
+   ],
+   "target": [
+    -1.213,
+    2.082,
+    14.971
+   ],
+   "fov": 39,
+   "age": 11,
+   "time": 65,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 347,
+   "triangles": 1615618,
+   "w": 3840,
+   "h": 2160,
+   "passes": 12,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Meetapparatuur",
+   "position": [
+    -2.8,
+    2.461,
+    17.832
+   ],
+   "target": [
+    -4.636,
+    2.351,
+    17.974
+   ],
+   "fov": 54,
+   "age": 15,
+   "time": 69,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 72,
+   "triangles": 239464,
+   "w": 3840,
+   "h": 2160,
+   "passes": 11,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Handscanner",
+   "position": [
+    0.698,
+    2.412,
+    15.66
+   ],
+   "target": [
+    0.617,
+    1.95,
+    15.23
+   ],
+   "fov": 35,
+   "age": 33,
+   "time": 87,
+   "iris": 1,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 301,
+   "triangles": 1235923,
+   "w": 3840,
+   "h": 2160,
+   "passes": 12,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Vrije opening",
+   "position": [
+    0.38,
+    1.815,
+    10.189
+   ],
+   "target": [
+    0.02,
+    3.126,
+    0.04
+   ],
+   "fov": 42,
+   "age": 32,
+   "time": 86,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 134,
+   "triangles": 1213164,
+   "w": 3840,
+   "h": 2160,
+   "passes": 11,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Gesloten lamellen",
+   "position": [
+    0.38,
+    1.815,
+    10.189
+   ],
+   "target": [
+    0.02,
+    3.126,
+    0.04
+   ],
+   "fov": 42,
+   "age": 32,
+   "time": 86,
+   "iris": 1,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 154,
+   "triangles": 1242644,
+   "w": 3840,
+   "h": 2160,
+   "passes": 11,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Sluiting in beweging",
+   "position": [
+    -0.327,
+    2.51,
+    7.919
+   ],
+   "target": [
+    0,
+    3.18,
+    0
+   ],
+   "fov": 43,
+   "age": 32,
+   "time": 86,
+   "iris": 0.557,
+   "dir": 1,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 126,
+   "triangles": 978797,
+   "w": 3840,
+   "h": 2160,
+   "passes": 11,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Ontluchting",
+   "position": [
+    -3.13,
+    5.794,
+    2.1
+   ],
+   "target": [
+    -2.52,
+    5.68,
+    0.21
+   ],
+   "fov": 51,
+   "age": 26.813,
+   "time": 80.813,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 62,
+   "triangles": 595953,
+   "w": 3840,
+   "h": 2160,
+   "passes": 11,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Vortex vanuit de regie",
+   "position": [
+    0.133,
+    2.781,
+    16.742
+   ],
+   "target": [
+    0,
+    2.155,
+    0
+   ],
+   "fov": 35.7,
+   "age": 27.1,
+   "time": 81.1,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 361,
+   "triangles": 1674214,
+   "w": 3840,
+   "h": 2160,
+   "passes": 12,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Plotbord en wenteltrap",
+   "position": [
+    -0.564,
+    2.674,
+    16.189
+   ],
+   "target": [
+    2.256,
+    2.74,
+    18.649
+   ],
+   "fov": 49,
+   "age": 10,
+   "time": 64,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 78,
+   "triangles": 340500,
+   "w": 3840,
+   "h": 2160,
+   "passes": 11,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Toetsenbord",
+   "position": [
+    0.093,
+    2.291,
+    15.663
+   ],
+   "target": [
+    0.018,
+    1.916,
+    15.391
+   ],
+   "fov": 29,
+   "age": 5,
+   "time": 59,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 274,
+   "triangles": 944410,
+   "w": 3840,
+   "h": 2160,
+   "passes": 12,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Telefoon",
+   "position": [
+    -0.483,
+    2.27,
+    15.387
+   ],
+   "target": [
+    -0.707,
+    2.019,
+    14.886
+   ],
+   "fov": 35,
+   "age": 5,
+   "time": 59,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 375,
+   "triangles": 1625612,
+   "w": 3840,
+   "h": 2160,
+   "passes": 12,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Twee consoles",
+   "position": [
+    -2.8,
+    1.61,
+    6.12
+   ],
+   "target": [
+    -4,
+    1.134,
+    6.09
+   ],
+   "fov": 47,
+   "age": 12,
+   "time": 66,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 110,
+   "triangles": 500960,
+   "w": 3840,
+   "h": 2160,
+   "passes": 11,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Lift 28",
+   "position": [
+    -13.04,
+    1.23,
+    8.53
+   ],
+   "target": [
+    -13.01,
+    1.143,
+    4.55
+   ],
+   "fov": 46,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ],
+   "match": "D"
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 36,
+   "triangles": 94239,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Blik terug naar C-1",
+   "position": [
+    -16.101,
+    1.34,
+    9.544
+   ],
+   "target": [
+    -12.67441944983036,
+    1.2004020131899962,
+    7.485102689477273
+   ],
+   "fov": 68,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ],
+   "match": "C"
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 66,
+   "triangles": 113627,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "C-1",
+   "position": [
+    -0.88,
+    1.63,
+    10.22
+   ],
+   "target": [
+    -4.4,
+    1.48,
+    8.72
+   ],
+   "fov": 50,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 166,
+   "triangles": 672864,
+   "w": 3840,
+   "h": 2160,
+   "passes": 11,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Regieconsole",
+   "position": [
+    -0.27,
+    2.435,
+    15.89
+   ],
+   "target": [
+    0.06,
+    2.062,
+    15.17
+   ],
+   "fov": 42,
+   "age": 18,
+   "time": 72,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 360,
+   "triangles": 1609888,
+   "w": 3840,
+   "h": 2160,
+   "passes": 12,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Iris door het glas",
+   "position": [
+    0.11,
+    2.85,
+    15.9
+   ],
+   "target": [
+    0,
+    3.16,
+    0
+   ],
+   "fov": 33,
+   "age": 32,
+   "time": 86,
+   "iris": 1,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ]
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 295,
+   "triangles": 1646594,
+   "w": 3840,
+   "h": 2160,
+   "passes": 12,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Point of View",
+   "position": [
+    -5.438,
+    1.08,
+    8.99
+   ],
+   "target": [
+    -9.425111530886365,
+    0.9422858359484014,
+    9.27978690324538
+   ],
+   "fov": 37.183,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    1,
+    0
+   ],
+   "match": "B"
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 50,
+   "triangles": 111989,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Afslag naar R-1",
+   "position": [
+    -5.233,
+    2.486,
+    16.345
+   ],
+   "target": [
+    -9.222648465692638,
+    2.416190374250866,
+    16.623983397981203
+   ],
+   "fov": 59,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    1
+   ],
+   "match": "E"
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 44,
+   "triangles": 103254,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ },
+ {
+  "v": {
+   "name": "Doorkijk naar de poortzaal",
+   "position": [
+    -11.71,
+    1.51,
+    8.67
+   ],
+   "target": [
+    -7.722174555225263,
+    1.370402013189996,
+    8.391144080059691
+   ],
+   "fov": 28,
+   "age": -1,
+   "time": 0,
+   "iris": 0,
+   "dir": 0,
+   "doors": [
+    0,
+    0
+   ],
+   "match": "F"
+  },
+  "stats": {
+   "gpu": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "hdr": true,
+   "objects": 16561,
+   "geoBytes": 85562882,
+   "draws": 63,
+   "triangles": 113489,
+   "w": 3840,
+   "h": 2160,
+   "passes": 9,
+   "shadows": 0,
+   "targetBytes": 463894208,
+   "bounceBytes": 165888,
+   "probeSize": 64,
+   "textureBytes": 125645671.25,
+   "textureCount": 85
+  }
+ }
+]

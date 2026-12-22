@@ -1,0 +1,12 @@
+batches 285 mem 82202882 objects 16561
+oldBytes 75431804 { tested: 2426515, omitted: 1485544 }
+[ 0, 2.72, 15.92 ] desk triangles 687591 141030 => 331479 19877 draws 275 => 241
+[ 0, 2.72, 16.62 ] desk triangles 689541 141146 => 332665 19913 draws 285 => 251
+[ -3.73, 1.65, 8.8 ] null triangles 475967 133728 => 475967 18507 draws 191 => 170
+[ 0, 1.65, 11.2 ] approach triangles 466977 131138 => 305311 17917 draws 160 => 141
+[ 0, 1.65, 11.2, true ] approach triangles 510439 150126 => 310211 22143 draws 194 => 172
+[ 0, 2.5, 4 ] near triangles 438193 128103 => 306761 17291 draws 102 => 92
+[ 0, 2.7, 1.9 ] near triangles 554839 127107 => 297119 17199 draws 88 => 82
+[ 0.03, 2.72, 15.92, false, -0.062, 42 ] desk triangles 687563 140996 => 331633 19887 draws 271 => 240
+[ 0, 2.72, 16.62, false, -0.062, 51 ] desk triangles 701525 142265 => 342624 19971 draws 319 => 280
+Accepted random camera poses 1076

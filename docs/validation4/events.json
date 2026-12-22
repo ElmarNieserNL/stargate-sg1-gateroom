@@ -1,0 +1,632 @@
+[
+ {
+  "t": 1.0000000000000013,
+  "key": "relay",
+  "emitter": "motor",
+  "level": 0.68
+ },
+ {
+  "t": 1.0000000000000013,
+  "key": "seek",
+  "emitter": "terminal",
+  "level": 0.3
+ },
+ {
+  "t": 3.7833333333333248,
+  "key": "release",
+  "emitter": "top",
+  "level": 0.63
+ },
+ {
+  "t": 4.099999999999991,
+  "key": "spark",
+  "emitter": "east",
+  "level": 0.36
+ },
+ {
+  "t": 4.099999999999991,
+  "key": "contact",
+  "emitter": "terminal",
+  "level": 0.36
+ },
+ {
+  "t": 4.216666666666657,
+  "key": "slam",
+  "emitter": "top",
+  "level": 0.87
+ },
+ {
+  "t": 4.649999999999989,
+  "key": "contact",
+  "emitter": "motor",
+  "level": 0.53
+ },
+ {
+  "t": 7.383333333333312,
+  "key": "release",
+  "emitter": "top",
+  "level": 0.63
+ },
+ {
+  "t": 7.699999999999978,
+  "key": "spark",
+  "emitter": "east",
+  "level": 0.387
+ },
+ {
+  "t": 7.699999999999978,
+  "key": "contact",
+  "emitter": "terminal",
+  "level": 0.36
+ },
+ {
+  "t": 7.816666666666644,
+  "key": "slam",
+  "emitter": "top",
+  "level": 0.918
+ },
+ {
+  "t": 8.24999999999999,
+  "key": "contact",
+  "emitter": "motor",
+  "level": 0.53
+ },
+ {
+  "t": 10.983333333333459,
+  "key": "release",
+  "emitter": "top",
+  "level": 0.63
+ },
+ {
+  "t": 11.300000000000141,
+  "key": "spark",
+  "emitter": "east",
+  "level": 0.414
+ },
+ {
+  "t": 11.300000000000141,
+  "key": "contact",
+  "emitter": "terminal",
+  "level": 0.36
+ },
+ {
+  "t": 11.416666666666814,
+  "key": "slam",
+  "emitter": "top",
+  "level": 0.966
+ },
+ {
+  "t": 11.850000000000168,
+  "key": "contact",
+  "emitter": "motor",
+  "level": 0.53
+ },
+ {
+  "t": 13.733333333333595,
+  "key": "seek",
+  "emitter": "server",
+  "level": 0.17
+ },
+ {
+  "t": 14.583333333333638,
+  "key": "release",
+  "emitter": "top",
+  "level": 0.63
+ },
+ {
+  "t": 14.90000000000032,
+  "key": "spark",
+  "emitter": "west",
+  "level": 0.441
+ },
+ {
+  "t": 14.90000000000032,
+  "key": "contact",
+  "emitter": "terminal",
+  "level": 0.36
+ },
+ {
+  "t": 15.016666666666993,
+  "key": "slam",
+  "emitter": "top",
+  "level": 1.014
+ },
+ {
+  "t": 15.450000000000347,
+  "key": "contact",
+  "emitter": "motor",
+  "level": 0.53
+ },
+ {
+  "t": 18.183333333333582,
+  "key": "release",
+  "emitter": "top",
+  "level": 0.63
+ },
+ {
+  "t": 18.50000000000023,
+  "key": "spark",
+  "emitter": "west",
+  "level": 0.46799999999999997
+ },
+ {
+  "t": 18.50000000000023,
+  "key": "contact",
+  "emitter": "terminal",
+  "level": 0.36
+ },
+ {
+  "t": 18.61666666666689,
+  "key": "slam",
+  "emitter": "top",
+  "level": 1.062
+ },
+ {
+  "t": 18.61666666666689,
+  "key": "frameRing",
+  "emitter": "east",
+  "level": 0.14
+ },
+ {
+  "t": 19.0500000000002,
+  "key": "contact",
+  "emitter": "motor",
+  "level": 0.53
+ },
+ {
+  "t": 21.783333333333378,
+  "key": "release",
+  "emitter": "top",
+  "level": 0.63
+ },
+ {
+  "t": 22.100000000000026,
+  "key": "spark",
+  "emitter": "west",
+  "level": 0.495
+ },
+ {
+  "t": 22.100000000000026,
+  "key": "contact",
+  "emitter": "terminal",
+  "level": 0.36
+ },
+ {
+  "t": 22.216666666666686,
+  "key": "slam",
+  "emitter": "top",
+  "level": 1.1099999999999999
+ },
+ {
+  "t": 22.216666666666686,
+  "key": "frameRing",
+  "emitter": "west",
+  "level": 0.21500000000000002
+ },
+ {
+  "t": 22.649999999999995,
+  "key": "contact",
+  "emitter": "motor",
+  "level": 0.53
+ },
+ {
+  "t": 25.383333333333173,
+  "key": "release",
+  "emitter": "top",
+  "level": 0.63
+ },
+ {
+  "t": 25.69999999999982,
+  "key": "spark",
+  "emitter": "top",
+  "level": 0.522
+ },
+ {
+  "t": 25.69999999999982,
+  "key": "contact",
+  "emitter": "terminal",
+  "level": 0.36
+ },
+ {
+  "t": 25.716666666666487,
+  "key": "purgeL",
+  "emitter": "upperL",
+  "level": 0.141
+ },
+ {
+  "t": 25.716666666666487,
+  "key": "purgeR",
+  "emitter": "upperR",
+  "level": 0.13818
+ },
+ {
+  "t": 25.733333333333153,
+  "key": "purgeR",
+  "emitter": "lowerL",
+  "level": 0.10293
+ },
+ {
+  "t": 25.74999999999982,
+  "key": "purgeL",
+  "emitter": "lowerR",
+  "level": 0.10715999999999999
+ },
+ {
+  "t": 25.81666666666648,
+  "key": "slam",
+  "emitter": "top",
+  "level": 1.29
+ },
+ {
+  "t": 25.81666666666648,
+  "key": "frameRing",
+  "emitter": "motor",
+  "level": 0.29000000000000004
+ },
+ {
+  "t": 26.21666666666646,
+  "key": "build",
+  "emitter": "core",
+  "level": 0.87
+ },
+ {
+  "t": 27.316666666666396,
+  "key": "purgeL",
+  "emitter": "upperL",
+  "level": 0.325
+ },
+ {
+  "t": 27.333333333333062,
+  "key": "purgeR",
+  "emitter": "upperR",
+  "level": 0.3185
+ },
+ {
+  "t": 27.349999999999728,
+  "key": "purgeR",
+  "emitter": "lowerL",
+  "level": 0.23725
+ },
+ {
+  "t": 27.366666666666394,
+  "key": "purgeL",
+  "emitter": "lowerR",
+  "level": 0.24700000000000003
+ },
+ {
+  "t": 27.41666666666639,
+  "key": "breach",
+  "emitter": "jet",
+  "level": 1.72
+ },
+ {
+  "t": 27.466666666666388,
+  "key": "pressure",
+  "emitter": "motor",
+  "level": 1.23
+ },
+ {
+  "t": 27.466666666666388,
+  "key": "seek",
+  "emitter": "server",
+  "level": 0.17
+ },
+ {
+  "t": 27.783333333333037,
+  "key": "brace",
+  "emitter": "east",
+  "level": 0.73
+ },
+ {
+  "t": 27.8499999999997,
+  "key": "brace",
+  "emitter": "west",
+  "level": 0.58
+ },
+ {
+  "t": 28.283333333333008,
+  "key": "return",
+  "emitter": "core",
+  "level": 0.92
+ },
+ {
+  "t": 31.016666666666186,
+  "key": "irisLift",
+  "emitter": "motor",
+  "level": 0.78
+ },
+ {
+  "t": 31.016666666666186,
+  "key": "contact",
+  "emitter": "scanner",
+  "level": 0.41
+ },
+ {
+  "t": 31.216666666666175,
+  "key": "guide0",
+  "emitter": "west",
+  "level": 0.6058073273889646
+ },
+ {
+  "t": 31.366666666666166,
+  "key": "guide1",
+  "emitter": "west",
+  "level": 0.648387059899277
+ },
+ {
+  "t": 31.483333333332826,
+  "key": "guide2",
+  "emitter": "west",
+  "level": 0.6759033493368825
+ },
+ {
+  "t": 31.58333333333282,
+  "key": "guide0",
+  "emitter": "west",
+  "level": 0.6955878486510285
+ },
+ {
+  "t": 31.66666666666615,
+  "key": "guide1",
+  "emitter": "west",
+  "level": 0.7092409693643491
+ },
+ {
+  "t": 31.749999999999478,
+  "key": "guide2",
+  "emitter": "east",
+  "level": 0.7203935185184565
+ },
+ {
+  "t": 31.833333333332806,
+  "key": "guide0",
+  "emitter": "east",
+  "level": 0.7290454961133506
+ },
+ {
+  "t": 31.89999999999947,
+  "key": "guide1",
+  "emitter": "east",
+  "level": 0.7341666666666323
+ },
+ {
+  "t": 31.983333333332798,
+  "key": "guide2",
+  "emitter": "east",
+  "level": 0.7383176154549425
+ },
+ {
+  "t": 32.049999999999464,
+  "key": "guide0",
+  "emitter": "east",
+  "level": 0.7398379629629572
+ },
+ {
+  "t": 32.11666666666613,
+  "key": "guide1",
+  "emitter": "east",
+  "level": 0.7397579446730753
+ },
+ {
+  "t": 32.199999999999456,
+  "key": "guide2",
+  "emitter": "east",
+  "level": 0.7374074074074309
+ },
+ {
+  "t": 32.26666666666612,
+  "key": "guide0",
+  "emitter": "east",
+  "level": 0.7337265660722819
+ },
+ {
+  "t": 32.34999999999945,
+  "key": "guide1",
+  "emitter": "east",
+  "level": 0.7268750000000538
+ },
+ {
+  "t": 32.41666666666611,
+  "key": "guide2",
+  "emitter": "east",
+  "level": 0.7195933356196377
+ },
+ {
+  "t": 32.49999999999944,
+  "key": "guide0",
+  "emitter": "west",
+  "level": 0.7082407407408257
+ },
+ {
+  "t": 32.59999999999943,
+  "key": "guide1",
+  "emitter": "west",
+  "level": 0.6913168724280898
+ },
+ {
+  "t": 32.68333333333276,
+  "key": "guide2",
+  "emitter": "west",
+  "level": 0.6744630201190086
+ },
+ {
+  "t": 32.79999999999942,
+  "key": "guide0",
+  "emitter": "west",
+  "level": 0.6466666666668167
+ },
+ {
+  "t": 32.96666666666608,
+  "key": "guide1",
+  "emitter": "west",
+  "level": 0.5984556470052175
+ },
+ {
+  "t": 33.16666666666607,
+  "key": "irisSeat",
+  "emitter": "core",
+  "level": 1.27
+ },
+ {
+  "t": 33.16666666666607,
+  "key": "frameRing",
+  "emitter": "motor",
+  "level": 0.37
+ },
+ {
+  "t": 33.16666666666607,
+  "key": "contact",
+  "emitter": "scanner",
+  "level": 0.34
+ },
+ {
+  "t": 36.016666666665905,
+  "key": "irisLift",
+  "emitter": "motor",
+  "level": 0.87
+ },
+ {
+  "t": 36.016666666665905,
+  "key": "contact",
+  "emitter": "scanner",
+  "level": 0.41
+ },
+ {
+  "t": 36.216666666665894,
+  "key": "guide1",
+  "emitter": "west",
+  "level": 0.6058073273888773
+ },
+ {
+  "t": 36.366666666665886,
+  "key": "guide0",
+  "emitter": "west",
+  "level": 0.648387059899205
+ },
+ {
+  "t": 36.483333333332546,
+  "key": "guide2",
+  "emitter": "west",
+  "level": 0.6759033493368221
+ },
+ {
+  "t": 36.58333333333254,
+  "key": "guide1",
+  "emitter": "west",
+  "level": 0.6955878486509783
+ },
+ {
+  "t": 36.66666666666587,
+  "key": "guide0",
+  "emitter": "west",
+  "level": 0.7092409693643074
+ },
+ {
+  "t": 36.7499999999992,
+  "key": "guide2",
+  "emitter": "east",
+  "level": 0.7203935185184231
+ },
+ {
+  "t": 36.833333333332526,
+  "key": "guide1",
+  "emitter": "east",
+  "level": 0.7290454961133256
+ },
+ {
+  "t": 36.89999999999919,
+  "key": "guide0",
+  "emitter": "east",
+  "level": 0.7341666666666141
+ },
+ {
+  "t": 36.98333333333252,
+  "key": "guide2",
+  "emitter": "east",
+  "level": 0.7383176154549327
+ },
+ {
+  "t": 37.04999999999918,
+  "key": "guide1",
+  "emitter": "east",
+  "level": 0.7398379629629541
+ },
+ {
+  "t": 37.11666666666584,
+  "key": "guide0",
+  "emitter": "east",
+  "level": 0.7397579446730791
+ },
+ {
+  "t": 37.19999999999917,
+  "key": "guide2",
+  "emitter": "east",
+  "level": 0.7374074074074433
+ },
+ {
+  "t": 37.266666666665834,
+  "key": "guide1",
+  "emitter": "east",
+  "level": 0.733726566072301
+ },
+ {
+  "t": 37.34999999999916,
+  "key": "guide0",
+  "emitter": "east",
+  "level": 0.7268750000000814
+ },
+ {
+  "t": 37.416666666665826,
+  "key": "guide2",
+  "emitter": "east",
+  "level": 0.7195933356196722
+ },
+ {
+  "t": 37.499999999999154,
+  "key": "guide1",
+  "emitter": "west",
+  "level": 0.7082407407408686
+ },
+ {
+  "t": 37.59999999999915,
+  "key": "guide0",
+  "emitter": "west",
+  "level": 0.691316872428143
+ },
+ {
+  "t": 37.68333333333248,
+  "key": "guide2",
+  "emitter": "west",
+  "level": 0.6744630201190703
+ },
+ {
+  "t": 37.79999999999914,
+  "key": "guide1",
+  "emitter": "west",
+  "level": 0.6466666666668903
+ },
+ {
+  "t": 37.966666666665795,
+  "key": "guide0",
+  "emitter": "west",
+  "level": 0.5984556470053083
+ },
+ {
+  "t": 38.16666666666578,
+  "key": "irisPark",
+  "emitter": "top",
+  "level": 0.95
+ },
+ {
+  "t": 38.16666666666578,
+  "key": "frameRing",
+  "emitter": "motor",
+  "level": 0.32
+ },
+ {
+  "t": 38.16666666666578,
+  "key": "contact",
+  "emitter": "scanner",
+  "level": 0.34
+ }
+]

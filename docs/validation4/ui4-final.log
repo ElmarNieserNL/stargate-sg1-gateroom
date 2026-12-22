@@ -1,0 +1,9 @@
+walk [ 0, 1.65, 11.2 ]
+walk [ 0, 1.6613186624987433, 10.280056898765732 ]
+photo photo 8
+frame step 0.04166666666666674
+camera 12 1
+photo bytes 3793436
+menu menu
+end walk Performance true
+persisted Performance
