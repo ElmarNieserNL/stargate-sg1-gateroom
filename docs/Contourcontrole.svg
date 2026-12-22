@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1180" viewBox="0 0 1620 1180" role="img" aria-labelledby="heading summary">
+<title id="heading">Vormvergelijking van het bovenste slot in SG-1</title>
+<desc id="summary">Twee zelf gemeten omtrekken, van het televisiebeeld en van de vijfde modelronde. De V en driehoek komen goed overeen. De geschatte vleugelpunten liggen in het digitale model lager en verder naar binnen.</desc>
+<defs><style>
+text{font-family:"Segoe UI",Arial,sans-serif;fill:#213742} .over{font-size:17px;font-weight:650;letter-spacing:2.6px;fill:#526973}
+.big{font-size:45px;font-weight:650;letter-spacing:-1px} .head{font-size:22px;font-weight:650} .body{font-size:20px}
+.num{font-family:Consolas,"Courier New",monospace;font-size:23px;font-weight:bold}
+.small{font-size:18px;fill:#4c6169}
+.ref,.mod{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.ref{stroke:#116571}.mod{stroke:#c44b23;stroke-dasharray:13 8}
+.r{fill:#116571}.m{fill:#b23c18}
+.hair{stroke:#b2c2c2;stroke-width:1;fill:none} .guide{stroke:#89a7a5;stroke-width:1.5;stroke-dasharray:5 6;fill:none}
+</style></defs>
+<rect width="1620" height="1180" fill="#f3f5f2"/>
+<rect width="1620" height="10" fill="#213f51"/>
+<text class="over" x="55" y="58">SG-1   /   ONDERDELENSTUDIE 02</text>
+<text class="over" text-anchor="end" x="1565" y="58">BOVENSTE SLOT    /    VOORAANZICHT</text>
+<text class="big" x="55" y="129">Welke contouren vallen samen?</text>
+<path class="ref" d="M985 115 H1052"/><text class="head r" x="1067" y="122">SG-1  ·  C02</text>
+<path class="mod" d="M1247 115 H1314"/><text class="head m" x="1329" y="122">Model  ·  ronde 5</text>
+<path class="hair" d="M55 160 H1565"/>
+<rect x="55" y="180" width="1510" height="576" fill="#ffffff"/>
+<path class="guide" d="M810 189 V745 M64 325 H1556 M530 211 V726 M1090 211 V726"/>
+<text class="small" x="83" y="290">Punt van de linkervleugel</text>
+<text class="small" text-anchor="end" x="1536" y="290">Punt van de rechtervleugel</text>
+<g class="ref"><path d="M87 336 L235 308 L428 271 L617 251 L643 305 L662 308 L649 325 L530 327 L87 336"/>
+<path d="M1007 255 L1166 273 L1364 310 L1541 349 L1094 331 L944 329 L953 306 L982 308 L1007 255"/>
+<path d="M530 325 L662 310 L771 620 L849 620 L956 310 L1090 325 L871 705 L749 705 L530 325"/>
+<path d="M658 225 L675 225 L691 240 L932 240 L945 227 L966 227 L851 560 L769 560 L658 225"/>
+<path d="M719 299 L901 299 L834 481 L812 523 L788 481 L719 299"/>
+<path d="M753 640 L867 640"/></g>
+<g class="mod"><path d="M90 401 L225 347 L421 285 L646 256 L623 316 L664 307 L642 325 L530 325 L90 405 L90 401"/>
+<path d="M974 256 L1199 285 L1395 347 L1530 401 L1530 405 L1090 325 L978 325 L956 307 L997 316 L974 256"/>
+<path d="M530 325 L664 307 L771 622 L849 622 L956 307 L1090 325 L865 700 L755 700 L530 325"/>
+<path d="M658 232 L677 232 L694 243 L926 243 L941 232 L961 232 L852 571 L768 571 L658 232"/>
+<path d="M714 307 L906 307 L843 487 L810 539 L777 487 L714 307"/>
+<path d="M725 648 L895 648"/></g>
+<path class="hair" d="M846 579 H1015 L1133 542 H1193 M775 674 L600 674 L445 599 H399"/>
+<text class="head" x="1208" y="547">Onderkant lamp</text>
+<text class="small" x="1208" y="576">De donkere spleet eronder</text><text class="small" x="1208" y="603">blijft ook in rust zichtbaar.</text>
+<text class="head" x="384" y="605" text-anchor="end">Vlakke voet</text>
+<text class="small" x="384" y="634" text-anchor="end">De twee schuine armen komen</text><text class="small" x="384" y="661" text-anchor="end">samen boven de onderrand.</text>
+<path d="M530 704 V728 M1090 704 V728 M530 716 H1090" stroke="#60767a" stroke-width="1.5"/>
+<rect x="678" y="703" width="264" height="25" fill="#fff"/><text class="small" text-anchor="middle" x="810" y="722">Plaatbreedte = 1,00</text>
+<text class="over" x="55" y="807">VERHOUDING TOT DE PLAAT</text><text class="over r" x="458" y="807">C02</text><text class="over m" x="590" y="807">MODEL</text><text class="over" x="738" y="807">WAARNEMING</text>
+<g transform="translate(0 855)"><path class="hair" d="M55 -30 H1565"/><text class="body" x="55" y="5">Buitenste schouder tot onderrand</text><text class="num r" x="458" y="5">0,68</text><text class="num m" x="590" y="5">0,67</text><text class="body" x="738" y="5">Het verschil is kleiner dan de dikte van één rib.</text></g>
+<g transform="translate(0 909)"><path class="hair" d="M55 -30 H1565"/><text class="body" x="55" y="5">Hoogte compleet slot</text><text class="num r" x="458" y="5">0,86</text><text class="num m" x="590" y="5">0,84</text><text class="body" x="738" y="5">De kop en beide geleiders liggen dicht bij elkaar.</text></g>
+<g transform="translate(0 963)"><path class="hair" d="M55 -30 H1565"/><text class="body" x="55" y="5">Totale vleugelbreedte</text><text class="num r" x="458" y="5">2,60</text><text class="num m" x="590" y="5">2,57</text><text class="body" x="738" y="5">De spanwijdte komt vrijwel overeen. De punten liggen iets lager.</text></g>
+<g transform="translate(0 1017)"><path class="hair" d="M55 -30 H1565"/><text class="body" x="55" y="5">Hoogte opening onder de lamp</text><text class="num r" x="458" y="5">0,10</text><text class="num m" x="590" y="5">0,09</text><text class="body" x="738" y="5">De opening is in het model een fractie lager en meer rechthoekig.</text></g>
+<path class="hair" d="M55 1050 H1565"/>
+<text class="small" x="55" y="1093">Meetmethode   /   De schouders van de V zijn uitgelijnd op gelijke breedte. De lijnen verbinden handmatig gekozen punten in beide beelden.</text>
+<text class="small" x="55" y="1126">Bronnen   /   C02 op 1024 × 576 pixels en de vijfde modelcontrole op 1440 × 810 pixels. Het verschil in camerahoek en perspectief blijft zichtbaar.</text>
+</svg>

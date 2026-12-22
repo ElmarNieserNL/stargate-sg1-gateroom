@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-labelledby="heading summary">
+<title id="heading">V-plaat van de bovenste SG-1-klem</title>
+<desc id="summary">Vooraanzicht met maatlijnen. Twee uitwaaierende armen met zes oranje stroken per zijde eindigen in een vlakke voet. Daarnaast staan het geschatte profiel en kleuren uit de veilingfoto en de setfoto.</desc>
+<defs>
+ <style>
+ text{font-family:"Segoe UI",Arial,sans-serif;fill:#213742} .over{font-size:15px;font-weight:650;letter-spacing:2.6px;fill:#526973}
+ .big{font-size:42px;font-weight:650;letter-spacing:-1px} .head{font-size:22px;font-weight:650} .body{font-size:18px}
+ .num{font-family:Consolas,"Courier New",monospace;font-size:19px;font-weight:bold;fill:#194b5b}
+ .small{font-size:16px;fill:#4c6169} .hair{stroke:#99aaab;stroke-width:1;fill:none} .rule{stroke:#7d9599;stroke-width:1.35;fill:none}
+ .dim{stroke:#194b5b;stroke-width:1.65;marker-start:url(#tick);marker-end:url(#tick);fill:none}
+ </style>
+ <marker id="tick" viewBox="-4 -7 8 14" refX="0" refY="0" markerWidth="8" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M-3 6 3 -6" stroke="#194b5b" stroke-width="2"/></marker>
+ <g id="arm">
+ <path d="M305.0 10.0 L184.0 0.0 L176.1 18.6 L293.5 28.0 Z" fill="#58636a" stroke="#30414a" stroke-width="1"/><path d="M184.0 0.0 L153.0 2.0 L146.0 20.6 L176.1 18.6 Z" fill="#7f8a8c" stroke="#43555c" stroke-width="1"/>
+ <path d="M290.5 28.0 L176.1 18.6 L168.1 37.3 L279.0 46.1 Z" fill="#bf583e" stroke="#30414a" stroke-width="1"/><path d="M176.1 18.6 L144.0 20.6 L137.0 39.3 L168.1 37.3 Z" fill="#c27961" stroke="#43555c" stroke-width="1"/>
+ <path d="M282.0 46.1 L168.1 37.3 L160.2 55.9 L270.5 64.1 Z" fill="#58636a" stroke="#30414a" stroke-width="1"/><path d="M168.1 37.3 L139.0 39.3 L132.1 57.9 L160.2 55.9 Z" fill="#7f8a8c" stroke="#43555c" stroke-width="1"/>
+ <path d="M267.5 64.1 L160.2 55.9 L152.2 74.6 L256.0 82.1 Z" fill="#bf583e" stroke="#30414a" stroke-width="1"/><path d="M160.2 55.9 L130.1 57.9 L123.1 76.6 L152.2 74.6 Z" fill="#c27961" stroke="#43555c" stroke-width="1"/>
+ <path d="M259.0 82.1 L152.2 74.6 L144.3 93.3 L247.5 100.2 Z" fill="#58636a" stroke="#30414a" stroke-width="1"/><path d="M152.2 74.6 L125.1 76.6 L118.1 95.3 L144.3 93.3 Z" fill="#7f8a8c" stroke="#43555c" stroke-width="1"/>
+ <path d="M244.5 100.2 L144.3 93.3 L136.3 111.9 L233.0 118.2 Z" fill="#bf583e" stroke="#30414a" stroke-width="1"/><path d="M144.3 93.3 L116.1 95.3 L109.1 113.9 L136.3 111.9 Z" fill="#c27961" stroke="#43555c" stroke-width="1"/>
+ <path d="M236.0 118.2 L136.3 111.9 L128.4 130.5 L224.5 136.2 Z" fill="#58636a" stroke="#30414a" stroke-width="1"/><path d="M136.3 111.9 L111.1 113.9 L104.2 132.5 L128.4 130.5 Z" fill="#7f8a8c" stroke="#43555c" stroke-width="1"/>
+ <path d="M221.5 136.2 L128.4 130.5 L120.4 149.2 L209.9 154.3 Z" fill="#bf583e" stroke="#30414a" stroke-width="1"/><path d="M128.4 130.5 L102.2 132.5 L95.2 151.2 L120.4 149.2 Z" fill="#c27961" stroke="#43555c" stroke-width="1"/>
+ <path d="M212.9 154.3 L120.4 149.2 L112.5 167.8 L201.4 172.3 Z" fill="#58636a" stroke="#30414a" stroke-width="1"/><path d="M120.4 149.2 L97.2 151.2 L90.2 169.8 L112.5 167.8 Z" fill="#7f8a8c" stroke="#43555c" stroke-width="1"/>
+ <path d="M198.4 172.3 L112.5 167.8 L104.6 186.5 L186.9 190.3 Z" fill="#bf583e" stroke="#30414a" stroke-width="1"/><path d="M112.5 167.8 L88.2 169.8 L81.2 188.5 L104.6 186.5 Z" fill="#c27961" stroke="#43555c" stroke-width="1"/>
+ <path d="M189.9 190.3 L104.6 186.5 L96.6 205.1 L178.4 208.4 Z" fill="#58636a" stroke="#30414a" stroke-width="1"/><path d="M104.6 186.5 L83.2 188.5 L76.3 207.1 L96.6 205.1 Z" fill="#7f8a8c" stroke="#43555c" stroke-width="1"/>
+ <path d="M175.4 208.4 L96.6 205.1 L88.7 223.8 L163.9 226.4 Z" fill="#bf583e" stroke="#30414a" stroke-width="1"/><path d="M96.6 205.1 L74.3 207.1 L67.3 225.8 L88.7 223.8 Z" fill="#c27961" stroke="#43555c" stroke-width="1"/>
+ </g>
+</defs>
+<rect width="1440" height="960" fill="#f3f5f2"/>
+<path d="M0 0 H1440 V10 H0Z" fill="#214557"/>
+<text x="54" y="52" class="over">SG-1    /    ONDERDELENSTUDIE    01</text>
+<text x="54" y="107" class="big">De losse V-plaat van het bovenste slot</text>
+<text x="1386" y="52" text-anchor="end" class="over">HERKOMST    /    PROPSTORE  202204</text>
+<text x="1386" y="99" text-anchor="end" class="body">Alle maten in mm</text>
+<path d="M54 132 H1386 M800 160 V682 M54 710 H1386" class="hair"/>
+<g transform="translate(431 225)">
+ <path class="hair" d="M-305 1 V-43 M305 1 V-43 M-166 0 H-349 M-66 410 H-349 M-61 416 V454 M61 416 V454"/>
+ <path class="dim" d="M-305 -35 H305"/>
+ <path class="dim" d="M-341 0 V410"/>
+ <path class="dim" d="M-61 445 H61"/>
+ <text text-anchor="middle" class="num" y="-47">610</text>
+ <text text-anchor="middle" class="num" transform="translate(-354 205) rotate(-90)">410</text>
+ <text text-anchor="middle" class="num" y="439">≈ 120</text>
+ <path d="M-305 10 L-61 410 H61 L305 10 L153 2 L37 319 H-37 L-153 2 Z" stroke="#30414a" stroke-width="2" fill="#b9ada1"/>
+ <path d="M-89 222 L-58 344 H58 L89 222 L69 224 L37 319 H-37 L-69 224 Z" fill="#d2cabc" stroke="#7b756c" stroke-width="1"/>
+ <path class="rule" d="M0 345 V408 M-37 318 L-58 344 M37 318 L58 344"/>
+ <use xlink:href="#arm"/><use xlink:href="#arm" transform="scale(-1 1)"/>
+ <path d="M-154 0 H154" class="dim"/>
+ <text text-anchor="middle" class="num" y="26">≈ 305</text>
+ <path class="rule" d="M-213 157 L-265 229 H-298 M-91 163 L-55 124 H-30 M-162 227 L-204 326 H-287 M51 378 H136 L201 324 H296"/>
+ <text class="num" x="-302" y="253">31°</text>
+ <text class="small" x="-302" y="275">buiten</text>
+ <text class="num" x="-20" y="131">21°</text>
+ <text class="small" x="-20" y="153">binnen</text>
+ <text class="small" x="-291" y="348">Einde ribben</text>
+ <text class="num" x="-291" y="373">≈ 230</text>
+ <text text-anchor="end" class="small" x="296" y="347">Vlakke voet</text>
+ <text text-anchor="end" class="num" x="296" y="372">≈ 90 hoog</text>
+</g>
+<text class="over" x="844" y="181">01    /    VOORAANZICHT</text>
+<text class="head" x="844" y="222">Zes vensters per arm</text>
+<text class="body" x="844" y="257">De oranje stroken lopen dwars over de vouw.</text>
+<text class="body" x="844" y="285">De onderrand van de plaat is vlak. De losse</text>
+<text class="body" x="844" y="313">driehoekige lamp past in de opening erboven.</text>
+<path d="M844 341 H1385" class="hair"/>
+<text class="over" x="844" y="382">02    /    PROFIEL VAN ÉÉN ARM</text>
+<text class="head" x="844" y="423">Doorsnede bij een venster</text>
+<g transform="translate(865 472)">
+ <path d="M0 25 L65 0 H368 V63 H0Z" fill="#bc523d" stroke="#354d57" stroke-width="2"/>
+ <path d="M0 25 L65 0 V63 H0Z" fill="#d58465" stroke="#354d57" stroke-width="1.5"/>
+ <path d="M375 0 H424 M375 63 H424" class="hair"/>
+ <path class="dim" d="M411 0 V63"/>
+ <text x="431" y="38" class="num">25</text>
+ <text x="0" y="91" class="small">binnenrand</text>
+ <text text-anchor="end" x="368" y="91" class="small">buitenzijde</text>
+</g>
+<text class="body" x="844" y="607">De catalogus geeft de dikte van de plaat.</text>
+<text class="body" x="844" y="635">De hoek van de vouw en het profiel van de</text>
+<text class="body" x="844" y="663">achterkant zijn schematisch weergegeven.</text>
+<text class="over" x="54" y="751">03    /    GEMETEN BEELDKLEUREN</text>
+<text class="small" x="1385" text-anchor="end" y="751">Afhankelijk van belichting, witbalans en opname</text>
+<g transform="translate(54 777)"><rect width="203" height="35" fill="#636c6f"/><text class="small" y="61">Rib</text><text class="num" y="86">#636C6F</text></g>
+<g transform="translate(278 777)"><rect width="203" height="35" fill="#c75d3e"/><text class="small" y="61">Venster uit</text><text class="num" y="86">#C75D3E</text></g>
+<g transform="translate(502 777)"><rect width="203" height="35" fill="#b6a593"/><text class="small" y="61">Voet</text><text class="num" y="86">#B6A593</text></g>
+<g transform="translate(726 777)"><rect width="203" height="35" fill="#fff749"/><text class="small" y="61">Lichtkern</text><text class="num" y="86">#FFF749</text></g>
+<g transform="translate(950 777)"><rect width="203" height="35" fill="#fb6303"/><text class="small" y="61">Oranje ring</text><text class="num" y="86">#FB6303</text></g>
+<g transform="translate(1174 777)"><rect width="203" height="35" fill="#972819"/><text class="small" y="61">Onderste deel</text><text class="num" y="86">#972819</text></g>
+<path d="M54 890 H1386" class="hair"/>
+<text x="54" y="923" class="small">Eigen meetschets op basis van de veilingfoto en twee SGC-setfoto’s van het RDA-archief. De hoeken zijn schattingen ten opzichte van de verticale as.</text>
+</svg>

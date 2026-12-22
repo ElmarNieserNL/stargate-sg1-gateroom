@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1300" viewBox="0 0 1720 1300" role="img" aria-labelledby="tit desc" xml:lang="nl">
+<title id="tit">Niveau 28 · Plattegrond en doorsneden van de reconstructie</title>
+<desc id="desc">De poorthal is 8,80 meter breed, 18,95 meter diep en 8,60 meter hoog. Het blad toont de plattegrond, de langsdoorsnede en twee aanzichten van het model. De rode delen zijn de klemmen van de ring.</desc>
+<defs>
+ <style>
+ text{font:500 17px 'Segoe UI',sans-serif;fill:#d7e6ea}
+ .label{font-size:14px;letter-spacing:2px;font-weight:650;fill:#86d3da}
+ .title{font-size:34px;font-weight:650;fill:#fff}
+ .section{font-size:21px;font-weight:650;fill:#edf6fb}
+ .m,.mEnd,.axis{font:16px Consolas,monospace;text-anchor:middle;fill:#8fdbe2}
+ .axis{font-size:15px;fill:#acbfc8}
+ .sm{font:14px 'Segoe UI',sans-serif;fill:#baccd5}
+ .mid{text-anchor:middle}
+ .end{text-anchor:end}
+ .rule,.wall,.fine,.lead,.dim,.line,.flow,.door,.win,.guide{fill:none}
+ .rule{stroke:#2e495d;stroke-width:1}
+ .lead,.line{stroke:#7592a6;stroke-width:1.15}
+ .wall{stroke:#dae9ee;stroke-width:4;stroke-linejoin:miter}
+ .win{stroke:#8decf2;stroke-width:3}
+ .door{stroke:#ffc177;stroke-width:6}
+ .fine{stroke:#849fb4;stroke-width:1}
+ .fill,.metal{fill:#27465a;stroke:#abc3ce;stroke-width:1.15;stroke-linejoin:round}
+ .metal{fill:#1e3444}
+ .floor{fill:#162c3e;stroke:#8baabe;stroke-width:1.15}
+ .rail{stroke:#dbe6e7;stroke-width:2;fill:none}
+ .jaw{fill:#963928;stroke:#ff9983;stroke-width:1.3}
+ .ring{fill:#304961;stroke:#c4dae3;stroke-width:1.6}
+ .guide{stroke:#9cb4c5;stroke-width:1;stroke-dasharray:10 3 2 3}
+ .dim{stroke:#83c1cd;stroke-width:1;marker-start:url(#a);marker-end:url(#b)}
+ .flow{stroke:#bf975e;stroke-width:1;stroke-dasharray:4 4}
+ </style>
+ <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="#1b3648" stroke-width="1"/></pattern>
+ <pattern id="mesh" width="5" height="9" patternUnits="userSpaceOnUse"><rect width="5" height="9" fill="#284358"/><path d="M0 9V0H5" stroke="#49738a" fill="none" stroke-width="1.25"/></pattern>
+ <marker id="a" markerWidth="12" markerHeight="8" refX="5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M10 1L0 4 10 7" fill="none" stroke="#8fdbe2" stroke-width="1.3"/></marker>
+ <marker id="b" markerWidth="12" markerHeight="8" refX="5" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1L10 4 0 7" fill="none" stroke="#8fdbe2" stroke-width="1.3"/></marker>
+</defs>
+<rect width="1720" height="1300" fill="#0c1b29"/>
+<path d="M55 114H1665M565 143V1194M612 670H1665M1139 708V1194M55 1210H1665" class="rule"/>
+<path d="M55 114H205" stroke="#7ad7de" stroke-width="3"/>
+<text class="label" x="55" y="46">NIVEAU 28   /   SGC</text>
+<text class="title" x="53" y="92">De poorthal</text>
+<text x="311" y="87">Reconstructie van de televisieset</text>
+<text class="end label" x="1665" y="46">MAATVOERING MODEL   ·   VERSIE 2</text>
+<text class="end" x="1665" y="88">Maten in meters  /  raster van 1 × 1 m</text>
+<text class="section" x="55" y="159">01   Plattegrond</text>
+<text class="section" x="612" y="159">02   Langsdoorsnede door het hart van de ring</text>
+<text class="section" x="612" y="719">03   Aanzicht vanuit de regie</text>
+<text class="section" x="1172" y="719">04   Aanzicht vanuit de poort</text>
+
+<!-- 36 px per metre. Plan centre X 300, Z 398. -->
+<g transform="translate(300 398)">
+ <rect x="-158.4" y="-172.8" width="316.8" height="682.2" fill="url(#grid)"/>
+ <path class="floor" d="M-175 471H-116L-77.4 509.4H77.4L116 471H175V758H-175Z"/>
+ <path class="wall" d="M-158.4 284V-172.8H158.4V348.6M158.4 414.6V471H175V758H-175V471H-158.4V350"/>
+ <path class="wall" d="M-158 471H-116M158 471H116"/>
+ <path class="win" d="M-116 471L-77.4 509.4H77.4L116 471"/>
+ <path class="door" d="M-158.4 284V350M158.4 348.6V414.6"/>
+ <path class="lead" d="M-158.4-180V-209M158.4-180V-209M-165-172.8H-232M-181 509.4H-232M-180 758H-232M165-172.8H222M164 0H222M181 509.4H222"/>
+ <path class="dim" d="M-153.4-198H153.4M-218-167.8V504.4M205-167.8V-5M205 5V504.4M-218 514.4V753"/>
+ <text class="m" y="-207">8,80</text>
+ <text class="m" transform="translate(-228 168.3)rotate(-90)">18,95</text>
+ <text class="m" transform="translate(-228 634)rotate(-90)">6,90</text>
+ <text class="m" transform="translate(195 -86.4)rotate(-90)">4,80</text>
+ <text class="m" transform="translate(195 254.7)rotate(-90)">14,15</text>
+ <path class="fill" d="M-158 120L-125 145V165L-158 189ZM158 120L125 145V165L158 189Z"/>
+ <path class="metal" d="M-158 191H-136V247H-158ZM158 199H138V254H158ZM-158 380H-138V435H-158Z"/>
+ <g class="fill" transform="translate(-71 497)rotate(-16)"><rect x="-13" y="-21" width="26" height="20"/></g>
+ <g class="fill" transform="translate(71 497)rotate(16)"><rect x="-13" y="-21" width="26" height="20"/></g>
+ <path d="M-104-90H104V90H43V250H-43V90H-104Z" fill="url(#mesh)" stroke="#82a2b9" stroke-width="1.5"/>
+ <rect class="fill" x="-43" y="250" width="86" height="21"/>
+ <rect class="fill" x="-21" y="-98.3" width="42" height="54.1"/>
+ <rect class="fill" x="-101" y="90" width="31" height="48"/>
+ <rect class="fill" x="70" y="90" width="31" height="48"/>
+ <path class="rail" d="M-43 92V248M43 92V248M-43 261H43"/>
+ <path class="line" d="M-104 90H104M-43 130H43M-43 170H43M-43 210H43"/>
+ <g transform="scale(-1 1)">
+ <path class="metal" d="M129-147H158V-72H129Z"/>
+ <ellipse cx="145" cy="-130" rx="10.5" ry="13" class="fill"/><ellipse cx="145" cy="-91" rx="10.5" ry="13" class="fill"/>
+ <path class="fine" d="M70 96h31M70 102h31M70 108h31M70 114h31M70 120h31M70 126h31M70 132h31"/>
+ <path class="fine" d="M-21 -91.4h42M-21 -84.65h42M-21 -77.9h42M-21 -71.15h42M-21 -64.4h42M-21 -57.650000000000006h42M-21 -50.900000000000006h42"/>
+ <path class="metal" d="M155-22H158V22H155ZM121-9H155V9H121Z"/>
+ <rect class="jaw" x="109" y="-9" width="13" height="18"/>
+ <rect class="jaw" x="88" y="-13" width="15" height="26"/>
+ <path class="line" d="M92-11H154M92 11H154"/>
+ <rect class="fill" x="90" y="620" width="11" height="11"/>
+ </g><g transform="scale(1 1)">
+ <path class="metal" d="M129-147H158V-72H129Z"/>
+ <ellipse cx="145" cy="-130" rx="10.5" ry="13" class="fill"/><ellipse cx="145" cy="-91" rx="10.5" ry="13" class="fill"/>
+ <path class="fine" d="M70 96h31M70 102h31M70 108h31M70 114h31M70 120h31M70 126h31M70 132h31"/>
+ <path class="fine" d="M-21 -91.4h42M-21 -84.65h42M-21 -77.9h42M-21 -71.15h42M-21 -64.4h42M-21 -57.650000000000006h42M-21 -50.900000000000006h42"/>
+ <path class="metal" d="M155-22H158V22H155ZM121-9H155V9H121Z"/>
+ <rect class="jaw" x="109" y="-9" width="13" height="18"/>
+ <rect class="jaw" x="88" y="-13" width="15" height="26"/>
+ <path class="line" d="M92-11H154M92 11H154"/>
+ <rect class="fill" x="90" y="620" width="11" height="11"/>
+ </g>
+ <rect class="ring" x="-109.73" y="-7" width="219.46" height="14"/>
+ <path class="guide" d="M-171 0H171M0-163V467"/>
+ <path class="flow" d="M-134 305H134M-134 443.5H134"/>
+ <text class="m" x="-111" y="323">C-1</text>
+ <text class="m" x="111" y="388">C-2</text>
+ <text class="axis" x="80" y="-111">Bordes</text><path class="lead" d="M80-105V-92"/>
+ <text class="axis" x="-85" y="218">Helling</text>
+ <text class="axis" x="65" y="362">Hal</text>
+ <text class="axis" x="0" y="486">Regieglas</text>
+ <path class="fill" d="M-135 535H-111V520H111V535H135V586H105V555H-105V586H-135Z"/>
+ <rect x="-94" y="530" width="16" height="13" class="metal"/><rect x="-52" y="530" width="16" height="13" class="metal"/><rect x="36" y="530" width="16" height="13" class="metal"/><rect x="78" y="530" width="16" height="13" class="metal"/>
+ <path class="metal" d="M-167 541H-143V639H-167ZM-122 660H-74V685H-122ZM-29 654H13V676H-29ZM22 668H137V690H22Z"/>
+ <path class="win" d="M27 668H134"/>
+ <circle class="metal" cx="139" cy="628" r="26"/>
+ <path class="fine" transform="rotate(0 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(30 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(60 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(90 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(120 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(150 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(180 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(210 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(240 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(270 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(300 139 628)" d="M139 628h25"/><path class="fine" transform="rotate(330 139 628)" d="M139 628h25"/>
+ <rect class="fill" x="-124" y="686" width="140" height="68"/>
+ <path class="line" d="M-124 720H-16V686M-16 720V754M-114 686V754M-104.5 686V754M-95 686V754M-85.5 686V754M-76 686V754M-66.5 686V754M-57 686V754M-47.5 686V754M-38 686V754M-28.5 686V754"/>
+ <text class="axis" x="0" y="611">Regiekamer</text>
+ <text class="sm mid" x="86" y="721">Kaartwand</text>
+ <path class="lead" d="M86 701V695"/>
+</g>
+
+<!-- 36 px per metre. Longitudinal section. Ring centre on Z 0. -->
+<g transform="translate(832 554)">
+ <rect x="-172.8" y="-309.6" width="682.2" height="309.6" fill="url(#grid)"/>
+ <rect class="floor" x="509.4" y="-306.4" width="248.6" height="267.9"/>
+ <path class="wall" d="M-173 0H509.4V-72M-173 0V-309.6H509.4V-288M509.4-151.2V-228.6M509.4-306.4H757.8V-38.4H509.4M509.4-188.1H757.8"/>
+ <path class="win" d="M509.4-72V-151.2M509.4-228.6V-288"/>
+ <path class="fill" d="M-55-306H70V-294H-55Z"/>
+ <path class="metal" d="M-55-294H70M-55-291H70M-48-290H60"/>
+ <path class="metal" d="M102-280H485V-276H102Z"/>
+ <rect class="fill" x="334" y="-275" width="72" height="22"/>
+ <path class="metal" d="M104-309v33h8v-33Z"/><rect class="win" x="100" y="-272" width="16" height="2"/><path class="metal" d="M282-309v33h8v-33Z"/><rect class="win" x="278" y="-272" width="16" height="2"/><path class="metal" d="M428-309v33h8v-33Z"/><rect class="win" x="424" y="-272" width="16" height="2"/>
+ <path class="lead" d="M-174-315V-347M0-315V-347M509.4-315V-347M758-315V-347M-180-309H-207M-180 0H-207"/>
+ <path class="dim" d="M-168-332H-5M5-332H504.4M514.4-332H753M-201-304V-5"/>
+ <text class="m" x="-86" y="-342">4,80</text>
+ <text class="m" x="254" y="-342">14,15</text>
+ <text class="m" x="634" y="-342">6,90</text>
+ <text class="m" transform="translate(-211 -155)rotate(-90)">8,60</text>
+ <path class="guide" d="M0-318V12M-180-113.76H500"/>
+ <rect class="ring" x="-7" y="-223.5" width="14" height="219.46"/>
+ <path class="fine" d="M-3-222V-5M4-222V-5"/>
+ <path class="jaw" d="M4-193H17V-177H4ZM4-100H17V-84H4Z"/>
+ <path class="fill" d="M-90-47.88H90L249.48-10.62H260.28V-5.31H271V0H247L89-39H-90Z"/>
+ <path class="rail" d="M89-47V-70L249-32V-10M89-59L249-22M139-36V-58M198-23V-44M-47-48V-69H-26V-48"/>
+ <path class="metal" d="M-72-40V0H-66V-40ZM-11-40V0H-5V-40ZM54-40V0H60V-40ZM88-40V0H94V-39ZM140-26V0H146V-25ZM194-13V0H200V-12Z"/>
+ <path class="line" d="M-74-38L-6 0M-6 0L55-38M60-38L88 0M94 0L139-26M146-26L195 0"/>
+ <path class="dim" d="M-114-43V-5M48-109V-5M-85 29H85M95 29H265.9"/>
+ <path class="lead" d="M-96-48H-123M-90 5V38M90 5V38M271 5V38"/>
+ <text class="m" transform="translate(-124 -25)rotate(-90)">1,33</text>
+ <text class="m" x="27" y="-69">3,16</text>
+ <text class="m" x="0" y="52">5,00</text>
+ <text class="m" x="180.5" y="52">5,03</text><text class="sm mid" x="180.5" y="77">Helling met twee treden</text>
+ <text class="axis" x="170" y="-74">13,15°</text>
+ <text class="sm mid" x="-86" y="-194">Achterwand</text><path class="lead" d="M-131-198H-169"/>
+ <text class="sm" x="23" y="-212">Buitendiameter 6,096</text>
+ <text class="axis" x="376" y="-215">Poorthal</text>
+ <text class="sm mid" x="628" y="-262">Vergaderzaal</text>
+ <text class="sm mid" x="628" y="-124">Regiekamer</text>
+ <path class="metal" d="M524-68H562V-64H524ZM529-64H539V-39H529ZM532-83H546V-68H532ZM599-218H648V-213H599ZM607-213H640V-188H607ZM601-245H646V-241H601Z"/>
+ <path class="fine" d="M607-245V-304M641-245V-304M573-39V-61H590V-81M581-60V-39M579-188V-211H594V-188M570-228V-211H594M652-188V-211H668V-188M652-211H670V-228"/>
+ <rect class="fill" x="680" y="-105" width="12" height="67"/>
+ <path class="win" d="M678-71V-103"/>
+ <path class="lead" d="M766-188.1H807M766-38.4H807M516 0H807"/>
+ <path class="dim" d="M783-183V-43M783-33V-5"/>
+ <text class="m" transform="translate(804 -113)rotate(-90)">4,158</text>
+ <text class="m" x="781" y="26">1,068</text>
+</g>
+
+<g transform="translate(884 1101)">
+ <rect x="-158.4" y="-309.6" width="316.8" height="309.6" fill="url(#grid)"/>
+ <rect class="wall" x="-158.4" y="-309.6" width="316.8" height="309.6"/>
+ <path class="lead" d="M-158.4-317V-343M158.4-317V-343M-165-309.6H-224M-165 0H-224"/>
+ <path class="dim" d="M-153.4-333H153.4M-208-304V-5"/>
+ <text class="m" y="-342">8,80</text>
+ <text class="m" transform="translate(-218 -154.8)rotate(-90)">8,60</text>
+ <path class="fill" d="M-127-303H127V-290H-127Z"/>
+ <path class="line" d="M-121-296H121M-108-302V-292M-72-302V-292M-36-302V-292M0-302V-292M36-302V-292M72-302V-292M108-302V-292"/>
+ <g transform="scale(-1 1)">
+  <path class="metal" d="M158-276H132V-265H158M158-214H97V-204L158-188ZM158-113H111V-102L158-94ZM158-136H152V-78H158M158-239H152V-178H158Z"/>
+  <path class="fine" d="M102-216L154-249M122-114L154-137"/>
+  <circle cx="128" cy="-204" r="4" class="floor"/><circle cx="141" cy="-202" r="4" class="floor"/>
+  <path class="rail" d="M134-189L90-166M130-104L112-96"/>
+ </g><g transform="scale(1 1)">
+  <path class="metal" d="M158-276H132V-265H158M158-214H97V-204L158-188ZM158-113H111V-102L158-94ZM158-136H152V-78H158M158-239H152V-178H158Z"/>
+  <path class="fine" d="M102-216L154-249M122-114L154-137"/>
+  <circle cx="128" cy="-204" r="4" class="floor"/><circle cx="141" cy="-202" r="4" class="floor"/>
+  <path class="rail" d="M134-189L90-166M130-104L112-96"/>
+ </g>
+ <g transform="translate(-92.88 0)">
+ <path class="line" d="M-7-39V-266M-3.5-39V-266M0-39V-266M3.5-39V-266M7-39V-266"/>
+ <rect x="-15" y="-210" width="30" height="7.5" class="metal"/><rect x="-15" y="-102" width="30" height="7.5" class="metal"/></g><g transform="translate(-33.48 0)">
+ <path class="line" d="M-7-39V-266M-3.5-39V-266M0-39V-266M3.5-39V-266M7-39V-266"/>
+ <rect x="-15" y="-210" width="30" height="7.5" class="metal"/><rect x="-15" y="-102" width="30" height="7.5" class="metal"/></g><g transform="translate(63.36 0)">
+ <path class="line" d="M-7-39V-266M-3.5-39V-266M0-39V-266M3.5-39V-266M7-39V-266"/>
+ <rect x="-15" y="-210" width="30" height="7.5" class="metal"/><rect x="-15" y="-102" width="30" height="7.5" class="metal"/></g>
+ <g transform="translate(0 -113.76)">
+ <path class="ring" fill-rule="evenodd" d="M-109.73 0A109.73 109.73 0 1 1 109.73 0A109.73 109.73 0 1 1-109.73 0M-82.3 0A82.3 82.3 0 1 1 82.3 0A82.3 82.3 0 1 1-82.3 0"/>
+ <circle r="104" class="line"/><circle r="91" class="line"/>
+ <path class="guide" d="M-173 0H180M0-159V114"/>
+ <g transform="rotate(0)"><path class="fill" d="M-12-110L-8-94L0-87L8-94L12-110L0-104Z"/><path class="fine" d="M-6-102L0-95L6-102"/></g><g transform="rotate(40)"><path class="fill" d="M-12-110L-8-94L0-87L8-94L12-110L0-104Z"/><path class="fine" d="M-6-102L0-95L6-102"/></g><g transform="rotate(80)"><path class="fill" d="M-12-110L-8-94L0-87L8-94L12-110L0-104Z"/><path class="fine" d="M-6-102L0-95L6-102"/></g><g transform="rotate(120)"><path class="fill" d="M-12-110L-8-94L0-87L8-94L12-110L0-104Z"/><path class="fine" d="M-6-102L0-95L6-102"/></g><g transform="rotate(160)"><path class="fill" d="M-12-110L-8-94L0-87L8-94L12-110L0-104Z"/><path class="fine" d="M-6-102L0-95L6-102"/></g><g transform="rotate(200)"><path class="fill" d="M-12-110L-8-94L0-87L8-94L12-110L0-104Z"/><path class="fine" d="M-6-102L0-95L6-102"/></g><g transform="rotate(240)"><path class="fill" d="M-12-110L-8-94L0-87L8-94L12-110L0-104Z"/><path class="fine" d="M-6-102L0-95L6-102"/></g><g transform="rotate(280)"><path class="fill" d="M-12-110L-8-94L0-87L8-94L12-110L0-104Z"/><path class="fine" d="M-6-102L0-95L6-102"/></g><g transform="rotate(320)"><path class="fill" d="M-12-110L-8-94L0-87L8-94L12-110L0-104Z"/><path class="fine" d="M-6-102L0-95L6-102"/></g>
+ <g transform="rotate(-80)"><path class="jaw" d="M-9-112H9V-129H-9Z"/><path class="fine" d="M-5-112V-129M0-112V-129M5-112V-129"/></g><g transform="rotate(-40)"><path class="jaw" d="M-9-112H9V-129H-9Z"/><path class="fine" d="M-5-112V-129M0-112V-129M5-112V-129"/></g><g transform="rotate(40)"><path class="jaw" d="M-9-112H9V-129H-9Z"/><path class="fine" d="M-5-112V-129M0-112V-129M5-112V-129"/></g><g transform="rotate(80)"><path class="jaw" d="M-9-112H9V-129H-9Z"/><path class="fine" d="M-5-112V-129M0-112V-129M5-112V-129"/></g>
+ </g>
+ <path class="metal" d="M-104-48H104V-38H-104Z"/>
+ <path d="M-43-48H43V0H-43Z" fill="url(#mesh)" stroke="#aac3d0"/>
+ <g transform="scale(-1 1)"><path class="rail" d="M43 0V-71M101 0V-47M71 0V-47"/><path class="fine" d="M71 -6H101M71 -12H101M71 -18H101M71 -24H101M71 -30H101M71 -36H101M71 -42H101M71 -48H101"/></g><g transform="scale(1 1)"><path class="rail" d="M43 0V-71M101 0V-47M71 0V-47"/><path class="fine" d="M71 -6H101M71 -12H101M71 -18H101M71 -24H101M71 -30H101M71 -36H101M71 -42H101M71 -48H101"/></g>
+ <path class="lead" d="M-104 5V38M104 5V38"/>
+ <path class="dim" d="M-99 25H99"/>
+ <text class="m" y="49">5,79</text>
+</g>
+<g transform="translate(1415 1101)">
+ <rect x="-158.4" y="-309.6" width="316.8" height="309.6" fill="url(#grid)"/>
+ <rect class="wall" x="-158.4" y="-309.6" width="316.8" height="309.6"/>
+ <path class="lead" d="M-91.6-293V-341M91.6-293V-341M-118-158V-185M118-158V-185M166-288H213M166-228.6H213M166-151.2H213M166-72H213"/>
+ <path class="dim" d="M-86.6-331H86.6M-111-175H111M202-283V-234M202-146V-77"/>
+ <text class="m" y="-342">5,09</text>
+ <text class="m" y="-184">6,44</text>
+ <text class="m" transform="translate(221 -258)rotate(-90)">1,65</text>
+ <text class="m" transform="translate(221 -112)rotate(-90)">2,20</text>
+ <rect x="-116" y="-151.2" width="232" height="79.2" fill="#204554" stroke="#92e5e8" stroke-width="2.5"/>
+ <rect x="-91.6" y="-288" width="183.2" height="59.4" fill="#204554" stroke="#92e5e8" stroke-width="2.5"/>
+ <path class="fine" d="M-77-288V-229M77-288V-229M-77-151V-72M77-151V-72M-116-309V-151M116-309V-151M-116-72V0M116-72V0"/>
+ <path class="metal" d="M-77-267H77V-258H-77ZM-80-244H80V-241H-80ZM-65-110H-20V-82H-65ZM-18-97H19V-94H-18Z"/>
+ <path class="rail" d="M0-132L41-100M-4-115L38-82M-36-277V-268M36-277V-268"/>
+ <circle class="line" cx="-42" cy="-96" r="11"/>
+ <g transform="scale(-1 1)"><rect x="57" y="-56" width="26" height="55" class="fill"/><rect x="60" y="-53" width="20" height="12" class="metal"/><path class="fine" d="M62-35H78M62-31H78"/><rect x="57" y="-203" width="22" height="11" class="fill"/><rect x="84" y="-138" width="12" height="65" class="metal"/><rect x="15" y="-88" width="17" height="13" class="metal"/></g><g transform="scale(1 1)"><rect x="57" y="-56" width="26" height="55" class="fill"/><rect x="60" y="-53" width="20" height="12" class="metal"/><path class="fine" d="M62-35H78M62-31H78"/><rect x="57" y="-203" width="22" height="11" class="fill"/><rect x="84" y="-138" width="12" height="65" class="metal"/><rect x="15" y="-88" width="17" height="13" class="metal"/></g>
+ <path class="lead" d="M-165 0H-213M-165-72H-213M-165-229H-213"/>
+ <path class="dim" d="M-203-5V-67M-203-224V-77"/>
+ <text class="m" transform="translate(-213 -36)rotate(-90)">2,00</text>
+ <text class="m" transform="translate(-213 -150)rotate(-90)">4,35</text>
+ <text class="axis" y="48">Ramen in vooraanzicht</text>
+</g>
+<path class="door" d="M58 1241h26"/><text class="sm" x="96" y="1246">Deur</text>
+<path class="win" d="M171 1241h26"/><text class="sm" x="208" y="1246">Glas</text>
+<rect class="jaw" x="277" y="1235" width="20" height="11"/><text class="sm" x="310" y="1246">Poortklem</text>
+<text class="sm end" x="1665" y="1246">Geometrie volgens het digitale model   ·   De afgebeelde details zijn schematisch.</text>
+<text class="sm" x="55" y="1277">Afgeleid van de setfoto’s uit het locatiearchief van Richard Dean Anderson en productieblad 07A van Bridge Stage 5 (2007).</text>
+</svg>

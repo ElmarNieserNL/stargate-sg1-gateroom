@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1230" viewBox="0 0 1880 1230" role="img" aria-labelledby="tit desc" xml:lang="nl">
+<title id="tit">Niveau 28 · Van de poorthal naar de regiekamer</title>
+<desc id="desc">Een plattegrond volgt de route vanuit de poorthal via C-1 naar de westgang en over zes treden naar R-1. Het venster van de regie geeft op 2,74 meter hoogte een horizontale zichtlijn naar de poort. Een langsdoorsnede en een trapdetail tonen de hoogtes.</desc>
+<defs>
+ <style>
+ text{font-family:"Segoe UI",Arial,sans-serif;font-size:21px;fill:#dce8ee}
+ .heading{font-weight:bold;font-size:35px;fill:#fff}
+ .section{font-size:24px;font-weight:bold;fill:#fff}
+ .small{font-size:18px;fill:#b5c8d6}
+ .tag{font-weight:bold;font-size:17px;letter-spacing:2px;fill:#80dadc}
+ .value{font-family:Consolas,monospace;font-size:20px;fill:#90ece6}
+ .obj{fill:#324d62;stroke:#718da2;stroke-width:1.6}
+ .floor{fill:#172e40;stroke:#c3d6e0;stroke-width:4;stroke-linejoin:round}
+ .elev{fill:#1e4550;stroke:#b3cae0;stroke-width:2}
+ .hair{fill:none;stroke:#6f90a7;stroke-width:1.8}
+ .thin{fill:none;stroke:#435b6c;stroke-width:1.5}
+ .outline{fill:none;stroke:#cfdee6;stroke-width:4}
+ .wire{fill:none;stroke:#69d9d4;stroke-width:2}
+ .window{fill:none;stroke:#71dcd6;stroke-width:6}
+ .view{fill:none;stroke:#86f4ec;stroke-width:3;stroke-dasharray:12 8}
+ .walk{fill:none;stroke:#ffb756;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+ .warm{fill:#ffc477;font-weight:bold}
+ .step{fill:#ffb756;stroke:#0b1c29;stroke-width:3}
+ .index{fill:#0a1a28;font-weight:700;font-size:17px}
+ .camera{fill:#8ef3e9;stroke:#0c1d2c;stroke-width:2}
+ .lens{fill:#122538}
+ .cut{fill:url(#metal);stroke:#b6cbd6;stroke-width:2}
+ .dim{fill:none;stroke:#9bb8c9;stroke-width:1.5;marker-start:url(#tick);marker-end:url(#tick)}
+ </style>
+ <pattern id="grid" width="33" height="33" x="23" y="8" patternUnits="userSpaceOnUse"><path d="M33 0H0V33" fill="none" stroke="#1b3648" stroke-width="1"/></pattern>
+ <pattern id="metal" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#243f52"/><path d="M0 10L10 0" stroke="#60849b" stroke-width="1.6"/></pattern>
+ <marker id="tick" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#a9c2ce" stroke-width="2"/></marker>
+</defs>
+<rect width="1880" height="1230" fill="#0b1a27"/>
+<rect x="40" y="153" width="774" height="921" fill="url(#grid)"/>
+<text class="tag" x="52" y="56" text-anchor="start">NIVEAU 28</text>
+<text class="heading" x="254" y="63" text-anchor="start">Van de poorthal naar de regiekamer</text>
+<text class="tag" x="1828" y="57" text-anchor="end">STARGATE COMMAND   /   03</text>
+<path d="M52 93H1828 M842 122V1169 M880 645H1828 M52 1082H797" class="thin"/>
+<text class="tag" x="52" y="138" text-anchor="start">A</text>
+<text class="section" x="97" y="139" text-anchor="start">Plattegrond</text>
+<text class="small" x="795" y="137" text-anchor="end">1 vak = 1 m</text>
+<polygon points="440.12,179.6 440.12,600.68 424.94,600.68 424.94,582.2 320,582.2 320,483.2 214.4,483.2 214.4,582.2 138.5,582.2 138.5,674.6 214.4,674.6 214.4,918.8 420.98,918.8 420.98,900.32 429.89,900.32 429.89,1032.32 738.11,1032.32 738.11,810.23 429.89,810.23 429.89,844.88 420.98,844.88 420.98,826.4 320,826.4 320,674.6 424.94,674.6 424.94,656.12 440.12,656.12 440.12,802.31 729.2,802.31 729.2,179.6" class="floor"/>
+<polygon points="216.05,783.5 216.05,917.15 419.66,917.15 419.66,899 431.54,899 431.54,1030.34 736.13,1030.34 736.13,811.88 431.54,811.88 431.54,846.2 419.66,846.2 419.66,828.05 318.35,828.05 318.35,783.5" class="elev"/>
+<polygon points="489.62,255.5 678.38,255.5 678.38,470 623.43,470 623.43,586.49 544.57,586.49 544.57,470 489.62,470" class="obj"/>
+<path d="M490 420.5h54m80 0h54" class="hair"/>
+<path d="M490 428.75h54m80 0h54" class="hair"/>
+<path d="M490 437h54m80 0h54" class="hair"/>
+<path d="M490 445.25h54m80 0h54" class="hair"/>
+<path d="M490 453.5h54m80 0h54" class="hair"/>
+<path d="M490 461.75h54m80 0h54" class="hair"/>
+<path d="M490 470h54m80 0h54" class="hair"/>
+<path d="M544 421V586M624 421V586M490 421H678" class="hair"/>
+<rect x="483.42" y="331.07" width="201.17" height="13.86" class="cut"/>
+<text class="tag" x="584" y="222" text-anchor="middle">POORTHAL</text>
+<text class="" x="584" y="304" text-anchor="middle">Poort</text>
+<text class="value" x="518" y="755" text-anchor="middle">± 0,00 m</text>
+<text class="" x="518" y="720" text-anchor="middle">Halvloer</text>
+<text class="small" x="478" y="550" text-anchor="start">Helling</text>
+<path d="M537 557l10 12" class="hair"/>
+<rect x="224.33" y="724.1" width="85.73" height="9.9" class="obj"/>
+<rect x="224.33" y="734" width="85.73" height="9.9" class="obj"/>
+<rect x="224.33" y="743.9" width="85.73" height="9.9" class="obj"/>
+<rect x="224.33" y="753.8" width="85.73" height="9.9" class="obj"/>
+<rect x="224.33" y="763.7" width="85.73" height="9.9" class="obj"/>
+<rect x="224.33" y="773.6" width="85.73" height="9.9" class="obj"/>
+<path d="M224 721V787M310 721V787" class="outline"/>
+<text class="warm" x="53" y="762" text-anchor="start">6 treden</text>
+<path d="M148 756H213" class="hair"/>
+<text class="tag" x="52" y="392" text-anchor="start">WESTGANG</text>
+<text class="small" x="52" y="429" text-anchor="start">Naar de kruising</text>
+<path d="M180 445H199L250 535" class="hair"/>
+<text class="small" x="51" y="235" text-anchor="start">−Z</text>
+<path d="M65 298V248l-7 11m7 -11l7 11M65 298H115l-11 -7m11 7l-11 7" class="wire"/>
+<text class="small" x="127" y="304" text-anchor="start">+X</text>
+<rect x="481.83" y="814.98" width="204.34" height="35.05" class="obj"/>
+<rect x="680.03" y="829.04" width="27.85" height="48.61" class="obj"/>
+<rect x="532.19" y="849.14" width="22.11" height="16" class="obj"/>
+<rect x="611.98" y="849.67" width="22.51" height="19.73" class="obj"/>
+<rect x="652.21" y="850.09" width="24.98" height="22.37" class="obj"/>
+<rect x="489.75" y="903.62" width="14.09" height="11.88" class="obj"/>
+<rect x="665.51" y="903.62" width="12.74" height="11.88" class="obj"/>
+<rect x="432.56" y="905.34" width="24.12" height="88.31" class="obj"/>
+<rect x="458.83" y="905.57" width="22.57" height="23.23" class="obj"/>
+<rect x="472.72" y="935.23" width="43.43" height="25.74" class="obj"/>
+<rect x="506.52" y="913.45" width="20.53" height="21.25" class="obj"/>
+<rect x="529.32" y="930.12" width="25.74" height="22.9" class="obj"/>
+<rect x="558.03" y="935.73" width="38.35" height="22.64" class="obj"/>
+<rect x="600.27" y="949" width="114.02" height="24.68" class="obj"/>
+<rect x="606.47" y="942.82" width="102.89" height="6.14" class="obj"/>
+<rect x="682.31" y="885.27" width="57.35" height="57.75" class="obj"/>
+<rect x="428.31" y="964.93" width="311.39" height="66.53" class="obj"/>
+<rect x="713.62" y="942.16" width="26.07" height="22.41" class="obj"/>
+<path d="M477.74 769.64L513.05 804.95H654.95L690.26 769.64" class="window"/>
+<text class="tag" x="584" y="1008" text-anchor="middle">REGIEKAMER</text>
+<text class="value" x="260" y="975" text-anchor="start">+1,068 m</text>
+<path d="M377 970H411L449 921" class="hair"/>
+<path d="M438.8 581.4v20m0 54v20" class="outline"/>
+<path d="M430.8 600.4h16m-16 56h16" class="walk"/>
+<text class="warm" x="402.8" y="570.4" text-anchor="middle">C-1</text>
+<path d="M425.93 825.6v20m0 54v20" class="outline"/>
+<path d="M417.93 844.6h16m-16 56h16" class="walk"/>
+<text class="warm" x="389.93" y="814.6" text-anchor="middle">R-1</text>
+<path d="M555 675L523 632 439 628H267V873H565" class="walk"/>
+<path d="M349 621l-9 7 9 7M260 706l7 9 7 -9M330 866l9 7 -9 7M493 866l9 7 -9 7" class="walk"/>
+<circle cx="555" cy="675" r="15" class="step"/>
+<text class="index" x="555" y="681" text-anchor="middle">1</text>
+<circle cx="439" cy="628" r="15" class="step"/>
+<text class="index" x="439" y="634" text-anchor="middle">2</text>
+<circle cx="267" cy="753" r="15" class="step"/>
+<text class="index" x="267" y="759" text-anchor="middle">3</text>
+<circle cx="426" cy="873" r="15" class="step"/>
+<text class="index" x="426" y="879" text-anchor="middle">4</text>
+<circle cx="565" cy="873" r="15" class="step"/>
+<text class="index" x="565" y="879" text-anchor="middle">5</text>
+<rect x="576.91" y="834.65" width="14" height="11" class="camera"/>
+<path d="M595.88 877.88L578.06 404L575.58 338" class="view"/>
+<circle cx="595.88" cy="877.88" r="7" class="camera"/>
+<circle cx="595.88" cy="877.88" r="3" class="lens"/>
+<circle cx="578.06" cy="404" r="7" class="camera"/>
+<circle cx="578.06" cy="404" r="3" class="lens"/>
+<text class="small" x="607" y="388" text-anchor="start">Doelpunt</text>
+<text class="small" x="625" y="713" text-anchor="start">Camera</text>
+<path d="M616 722L597 860" class="wire"/>
+<circle cx="68" cy="1127" r="15" class="step"/>
+<text class="index" x="68" y="1133" text-anchor="middle">1</text>
+<text class="" x="91" y="1134" text-anchor="start">Poorthal</text>
+<circle cx="213" cy="1127" r="15" class="step"/>
+<text class="index" x="213" y="1133" text-anchor="middle">2</text>
+<text class="" x="236" y="1134" text-anchor="start">C-1</text>
+<circle cx="358" cy="1127" r="15" class="step"/>
+<text class="index" x="358" y="1133" text-anchor="middle">3</text>
+<text class="" x="381" y="1134" text-anchor="start">Trap</text>
+<circle cx="503" cy="1127" r="15" class="step"/>
+<text class="index" x="503" y="1133" text-anchor="middle">4</text>
+<text class="" x="526" y="1134" text-anchor="start">R-1</text>
+<circle cx="648" cy="1127" r="15" class="step"/>
+<text class="index" x="648" y="1133" text-anchor="middle">5</text>
+<text class="" x="671" y="1134" text-anchor="start">Terminal</text>
+<path d="M52 1174H112" class="walk"/>
+<text class="small" x="130" y="1181" text-anchor="start">Looproute</text>
+<path d="M270 1174H330" class="view"/>
+<text class="small" x="344" y="1181" text-anchor="start">Zichtlijn</text>
+<path d="M481 1174H646" class="outline"/>
+<path d="M481 1164V1184M646 1164V1184" class="hair"/>
+<text class="small" x="663" y="1181" text-anchor="start">5 m</text>
+<text class="tag" x="880" y="138" text-anchor="start">B</text>
+<text class="section" x="925" y="139" text-anchor="start">Langsdoorsnede door het venster</text>
+<text class="small" x="1828" y="138" text-anchor="end">Projectie op het vlak X = 0</text>
+<rect x="906.8" y="207.6" width="644.3" height="292.4" class="floor"/>
+<rect x="1551.1" y="207.6" width="234.26" height="256.09" class="elev"/>
+<rect x="1551.1" y="322.32" width="234.26" height="6" class="cut"/>
+<rect x="906.8" y="500" width="644.3" height="11" class="cut"/>
+<rect x="1551.1" y="463.69" width="234.26" height="47.31" class="cut"/>
+<polygon points="977.18,500 1028.18,454.78 1155,454.78 1305.62,489.97 1326.02,500" class="obj"/>
+<rect x="1062" y="288.93" width="16" height="165.85" class="cut"/>
+<path d="M1551.1 228V284M1551.1 357V432" class="window"/>
+<text class="" x="1669" y="264" text-anchor="middle">Briefing</text>
+<text class="value" x="1669" y="295" text-anchor="middle">+5,226 m</text>
+<text class="" x="1669" y="357" text-anchor="middle">Regie</text>
+<text class="section" x="1230" y="271" text-anchor="start">Poorthal</text>
+<text class="small" x="1230" y="305" text-anchor="start">8,60 m hoog</text>
+<text class="small" x="934" y="313" text-anchor="start">Poort</text>
+<path d="M987 307H1053" class="hair"/>
+<rect x="1562" y="440" width="36" height="23" class="obj"/>
+<rect x="1577" y="416" width="17" height="22" class="obj"/>
+<path d="M1626.24 406.84H1070" class="view"/>
+<circle cx="1626.24" cy="406.84" r="7" class="camera"/>
+<circle cx="1626.24" cy="406.84" r="3" class="lens"/>
+<circle cx="1138" cy="406.84" r="7" class="camera"/>
+<circle cx="1138" cy="406.84" r="3" class="lens"/>
+<text class="value" x="1230" y="386" text-anchor="start">Zichtlijn op +2,740 m</text>
+<text class="value" x="1668" y="448" text-anchor="start">+1,068 m</text>
+<path d="M1070 519V556M1626.24 519V556M1138 519V556" class="hair"/>
+<path d="M1138 540H1626.24" class="dim"/>
+<text class="value" x="1382" y="571" text-anchor="middle">14,36 m van camera tot doel langs Z</text>
+<text class="small" x="880" y="613" text-anchor="start">De camera kijkt vanaf de terminal door de onderste ruit, tussen +2,00 en +4,20 m.</text>
+<text class="tag" x="880" y="693" text-anchor="start">C</text>
+<text class="section" x="925" y="694" text-anchor="start">Trap in de westgang</text>
+<text class="small" x="1828" y="693" text-anchor="end">Zijaanzicht   /   X = −9,60 m</text>
+<text class="small" x="880" y="748" text-anchor="start">Zes gelijke treden overbruggen het hoogteverschil tussen C-1 en R-1.</text>
+<path d="M945 1050H1140v-33.82h57v-33.82h57v-33.82h57v-33.82h57v-33.82h57v-33.82h57H1707v20H1482L1140 1070H945Z" class="cut"/>
+<path d="M945 1050H1140v-33.82h57v-33.82h57v-33.82h57v-33.82h57v-33.82h57v-33.82h57H1707" class="outline"/>
+<path d="M945 1050H1768M1707 847H1768 M1140 1082V1135 M1482 878V1135" class="hair"/>
+<path d="M1750 847V1050 M1140 1118H1482" class="dim"/>
+<text class="value" x="945" y="1028" text-anchor="start">± 0,00 m</text>
+<text class="value" x="1524" y="826" text-anchor="start">+1,068 m</text>
+<text class="value" x="1710" y="965" text-anchor="end">1,068 m</text>
+<text class="value" x="1311" y="1154" text-anchor="middle">6 × 0,300 m = 1,80 m</text>
+<text class="small" x="944" y="870" text-anchor="start">Optrede</text>
+<text class="value" x="944" y="904" text-anchor="start">0,178 m</text>
+<path d="M1044 896H1150L1245 960" class="hair"/>
+<text class="small" x="1828" y="1192" text-anchor="end">Maten uit het 3D-model</text>
+</svg>

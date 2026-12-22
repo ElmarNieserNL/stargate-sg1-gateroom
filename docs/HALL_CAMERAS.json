@@ -1,0 +1,322 @@
+[
+  {
+    "id": "A",
+    "source": "https://rdanderson.com/stargate/locations/images/215-hall4.jpg",
+    "image": "https://rdanderson.com/stargate/locations/images/215-hall4.jpg",
+    "reference": [
+      720,
+      486
+    ],
+    "eye": [
+      -5.06,
+      1.08,
+      9.755
+    ],
+    "target": [
+      -8.827959850563992,
+      1.2810469976814807,
+      8.42757442044345
+    ],
+    "fov": 51.51,
+    "position": [
+      -5.06,
+      1.08,
+      9.755
+    ],
+    "doors": [
+      1,
+      0
+    ],
+    "age": -1,
+    "previous": {
+      "eye": [
+        -5.06,
+        1.08,
+        9.755
+      ],
+      "target": [
+        -8.827959850563992,
+        1.2810469976814807,
+        8.42757442044345
+      ]
+    },
+    "vp": [
+      182.33296440047025,
+      268.34781571660307
+    ],
+    "rms": 15.076559472605489
+  },
+  {
+    "id": "B",
+    "source": "https://www.imdb.com/title/tt0709141/",
+    "image": "https://m.media-amazon.com/images/M/MV5BZTkzNDkxN2QtYTBkZi00NDFjLWJjMGYtZGNiYmJiMDY0MjMzXkEyXkFqcGc%40._V1_.jpg",
+    "reference": [
+      1536,
+      864
+    ],
+    "eye": [
+      -5.438,
+      1.08,
+      8.99
+    ],
+    "target": [
+      -9.425111530886365,
+      0.9422858359484014,
+      9.27978690324538
+    ],
+    "fov": 37.183,
+    "position": [
+      -5.438,
+      1.08,
+      8.99
+    ],
+    "doors": [
+      1,
+      0
+    ],
+    "age": -1,
+    "previous": {
+      "eye": [
+        -5.438,
+        1.08,
+        8.99
+      ],
+      "target": [
+        -9.425111530886365,
+        0.9422858359484014,
+        9.27978690324538
+      ]
+    },
+    "vp": [
+      861.3989033418029,
+      387.7574626486561
+    ],
+    "rms": 52.15093478529853
+  },
+  {
+    "id": "C",
+    "source": "https://rdanderson.com/stargate/locations/images/215-hall3.jpg",
+    "image": "https://rdanderson.com/stargate/locations/images/215-hall3.jpg",
+    "reference": [
+      720,
+      486
+    ],
+    "eye": [
+      -16.101,
+      1.34,
+      9.544
+    ],
+    "target": [
+      -12.67441944983036,
+      1.2004020131899962,
+      7.485102689477273
+    ],
+    "fov": 68,
+    "position": [
+      -16.101,
+      1.34,
+      9.544
+    ],
+    "doors": [
+      1,
+      0
+    ],
+    "age": -1,
+    "previous": {
+      "eye": [
+        -13.100999999999999,
+        1.34,
+        9.544
+      ],
+      "target": [
+        -9.67441944983036,
+        1.2004020131899962,
+        7.485102689477273
+      ]
+    },
+    "vp": [
+      576.5993843052587,
+      230.41936272914836
+    ]
+  },
+  {
+    "id": "D",
+    "source": "https://rdanderson.com/stargate/locations/images/215-hall2.jpg",
+    "image": "https://rdanderson.com/stargate/locations/images/215-hall2.jpg",
+    "reference": [
+      720,
+      486
+    ],
+    "eye": [
+      -13.04,
+      1.23,
+      8.53
+    ],
+    "target": [
+      -13.01,
+      1.143,
+      4.55
+    ],
+    "fov": 46,
+    "position": [
+      -13.04,
+      1.23,
+      8.53
+    ],
+    "doors": [
+      1,
+      0
+    ],
+    "age": -1,
+    "previous": {
+      "eye": [
+        -10.04,
+        1.23,
+        8.53
+      ],
+      "target": [
+        -10.01,
+        1.143,
+        4.55
+      ]
+    }
+  },
+  {
+    "id": "E",
+    "source": "https://rdanderson.com/stargate/locations/images/215-hall1.jpg",
+    "image": "https://rdanderson.com/stargate/locations/images/215-hall1.jpg",
+    "reference": [
+      720,
+      486
+    ],
+    "eye": [
+      -5.233,
+      2.486,
+      16.345
+    ],
+    "target": [
+      -9.222648465692638,
+      2.416190374250866,
+      16.623983397981203
+    ],
+    "fov": 59,
+    "position": [
+      -5.233,
+      2.486,
+      16.345
+    ],
+    "doors": [
+      1,
+      0
+    ],
+    "age": -1,
+    "previous": {
+      "eye": [
+        -5.233,
+        2.486,
+        16.345
+      ],
+      "target": [
+        -9.222648465692638,
+        2.416190374250866,
+        16.623983397981203
+      ]
+    },
+    "vp": [
+      390.03821383493886,
+      235.50303135625737
+    ]
+  },
+  {
+    "id": "F",
+    "source": "https://www.imdb.com/title/tt0709172/",
+    "image": "https://m.media-amazon.com/images/M/MV5BOWE1OTUyYTMtOThlNy00MjQzLTgxNTgtN2QxZmY0N2I2NzYwXkEyXkFqcGc%40._V1_.jpg",
+    "reference": [
+      720,
+      405
+    ],
+    "eye": [
+      -11.71,
+      1.51,
+      8.67
+    ],
+    "target": [
+      -7.722174555225263,
+      1.370402013189996,
+      8.391144080059691
+    ],
+    "fov": 28,
+    "position": [
+      -11.71,
+      1.51,
+      8.67
+    ],
+    "doors": [
+      0,
+      0
+    ],
+    "age": -1,
+    "previous": {
+      "eye": [
+        -8.71,
+        1.51,
+        8.67
+      ],
+      "target": [
+        -4.722174555225263,
+        1.370402013189996,
+        8.391144080059691
+      ]
+    },
+    "vp": [
+      416.8279957069542,
+      174.13793981646484
+    ]
+  },
+  {
+    "id": "G",
+    "source": null,
+    "image": null,
+    "reference": [
+      1280,
+      832
+    ],
+    "eye": [
+      -4.987,
+      1.417,
+      8.787
+    ],
+    "target": [
+      -8.98589738571009,
+      1.347190374250866,
+      8.849819700045257
+    ],
+    "fov": 54,
+    "position": [
+      -4.987,
+      1.417,
+      8.787
+    ],
+    "doors": [
+      1,
+      0
+    ],
+    "age": -1,
+    "previous": {
+      "eye": [
+        -4.987,
+        1.417,
+        8.787
+      ],
+      "target": [
+        -8.98589738571009,
+        1.347190374250866,
+        8.849819700045257
+      ]
+    },
+    "vp": [
+      652.8277119279243,
+      401.74888257820396
+    ]
+  }
+]

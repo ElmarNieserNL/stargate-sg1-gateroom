@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="heading summary">
+<title id="heading">Beweegbaar slot van de SGC-poort</title>
+<desc id="summary">Vooraanzicht, bovenaanzicht en doorsnede langs het midden. De V-plaat, donkere houder en oranje lens zijn afzonderlijke delen. De lens heeft een schuine bovenzijde en een lip met drie gaten.</desc>
+<defs>
+<style>
+text{font-family:"Segoe UI",Arial,sans-serif;fill:#213742} .over{font-size:16px;font-weight:650;letter-spacing:2.5px;fill:#526973}
+.big{font-size:43px;font-weight:650;letter-spacing:-1px} .head{font-size:22px;font-weight:650} .body{font-size:19px}
+.num{font-family:Consolas,"Courier New",monospace;font-size:21px;font-weight:bold;fill:#194b5b}
+.small{font-size:17px;fill:#4c6169}
+.guide{stroke:#94a9a9;stroke-width:1.2;fill:none} .arrow{stroke:#357383;stroke-width:1.6;fill:none}
+.measure{fill:none;stroke:#194b5b;stroke-width:1.6;marker-start:url(#tick);marker-end:url(#tick)}
+</style>
+<marker id="tick" viewBox="-4 -7 8 14" refX="0" refY="0" markerWidth="8" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M-3 6 3 -6" stroke="#194b5b" stroke-width="2"/></marker>
+<linearGradient id="glass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b74722"/><stop offset=".39" stop-color="#d65b10"/><stop offset=".78" stop-color="#bd3a14"/><stop offset="1" stop-color="#51100e"/></linearGradient>
+<radialGradient id="stain"><stop offset="0" stop-color="#765856"/><stop offset="1" stop-color="#765856" stop-opacity="0"/></radialGradient>
+<g id="arm" stroke="#34464c" stroke-width=".8">
+<path d="M285 0 55 381 0 381 0 301 40 301 139 0Z" fill="#52595e"/>
+<path d="M139 0 169 0 61 327 0 327 0 301 40 301Z" fill="#424a4f"/>
+<path d="M40 301 61 327 0 327 0 301Z" fill="#767e81"/>
+<path d="M0 318 3.5 328 3.5 381 0 381Z" fill="#293033"/>
+<path d="M274.1 18.1 H162 L156.1 36.1 H263.2Z" fill="#e79639"/><path d="M162 18.1 H133 L127.1 36.1 H156.1Z" fill="#be642d"/>
+<path d="M252.2 54.4 H150 L144.1 72.4 H241.3Z" fill="#e79639"/><path d="M150 54.4 H121 L115.1 72.4 H144.1Z" fill="#be642d"/>
+<path d="M230.3 90.8 H138.1 L132.1 108.8 H219.4Z" fill="#e79639"/><path d="M138.1 90.8 H109.1 L103.1 108.8 H132.1Z" fill="#be642d"/>
+<path d="M208.4 127 H126.1 L120.1 145 H197.5Z" fill="#e79639"/><path d="M126.1 127 H97.1 L91.1 145 H120.1Z" fill="#be642d"/>
+<path d="M186.5 163.3 H114.1 L108.2 181.3 H175.6Z" fill="#e79639"/><path d="M114.1 163.3 H85.1 L79.2 181.3 H108.2Z" fill="#be642d"/>
+<path d="M164.6 199.7 H102.1 L96.2 217.7 H153.8Z" fill="#e79639"/><path d="M102.1 199.7 H73.1 L67.2 217.7 H96.2Z" fill="#be642d"/>
+<circle cx="76.5" cy="230" r="6.5" fill="#d79c5e"/><circle cx="76.5" cy="230" r="3" fill="#f3f5f2"/>
+</g></defs>
+<rect width="1600" height="1120" fill="#f3f5f2"/><rect width="1600" height="10" fill="#213f51"/>
+<text class="over" x="55" y="52">SG-1    /    ONDERDELENSTUDIE 03</text><text class="over" x="1545" y="52" text-anchor="end">PROPSTORE    /    LONDEN 2020    /    KAVEL 782</text>
+<text class="big" x="55" y="113">V-plaat, drager en lichtkast</text>
+<text class="body" x="1545" y="106" text-anchor="end">Maten in millimeters     ·     schematische doorsneden</text>
+<path d="M55 146 H1545 M865 170 V850" class="guide"/>
+<text class="over" x="55" y="192">01    /    VOORAANZICHT VAN HET LOSSE SLOT</text>
+<text class="small" x="816" y="192" text-anchor="end">C12, C15, C19, B01</text>
+<g transform="translate(466 325) scale(1.16)">
+<path class="guide" d="M-285 -7 V-77 M285 -7 V-77 M-165 -49 H-335 M-64 381 H-335"/>
+<path class="measure" d="M-285 -70 H285 M-326 -49 V381"/>
+<text class="num" text-anchor="middle" y="-81">570</text><text class="num" text-anchor="middle" transform="translate(-336 166) rotate(-90)">440</text>
+<use href="#arm"/><use href="#arm" transform="scale(-1 1)"/>
+<path d="M-156 -49 H-136 L-120 -39 H120 L136 -49 H156 L123 35 34 299 H-34 L-123 35Z" fill="#252d32" stroke="#14232a" stroke-width="1.5"/>
+<path d="M-156 -49 -123 35 -95 35 -134 -49Z M156 -49 123 35 95 35 134 -49Z" fill="#474e53"/>
+<path d="M-121 35 -36 299 -22 269 -98 35Z M121 35 36 299 22 269 98 35Z" fill="#394146"/>
+<path d="M-120 -39 H120 L98 35 34 216 H-34 L-98 35Z" fill="url(#glass)" stroke="#542f29" stroke-width="1.5"/>
+<path d="M-120 -39 H120 L98 35 H-98Z" fill="#c2410b" fill-opacity=".72"/>
+<path d="M-98 35 H98" stroke="#8f3823" stroke-width="2"/>
+<path d="M-23 222 H23 V232 L0 270 -23 232Z" fill="#101819"/><path d="M-23 232 0 234 V270Z" fill="#54595b"/><path d="M-23 224 0 221 23 224 V232 L0 234 -23 232Z" fill="#3c4448" stroke="#70787a"/>
+<path d="M-76.5 242 V401 M76.5 242 V401" stroke="#8fa9ac" stroke-width="1" stroke-dasharray="4 5"/>
+<path d="M-76.5 395 H76.5" class="measure"/><text class="num" y="419" text-anchor="middle">≈ 154</text>
+</g>
+<path class="arrow" d="M349 365 218 482 H104 M468 594 617 692 H683 M556 592 661 521 H723"/>
+<text class="body" x="104" y="508">Knik in de lens</text>
+<text class="body" x="686" y="699">Nok</text>
+<text class="body" x="724" y="527">Oog</text>
+<text class="small" x="55" y="850">De hoogte van 440 mm is de afgeronde catalogusmaat, inclusief de uitstekende drager.</text>
+<text class="over" x="910" y="192">02    /    BOVENAANZICHT</text><text class="small" text-anchor="end" x="1545" y="192">C16, C18</text>
+<g transform="translate(1130 231)">
+<path d="M-155 14 -132 14 -121 170 -104 215 -132 215 -156 174Z M155 14 132 14 121 170 104 215 132 215 156 174Z" fill="#3d484b"/>
+<path d="M-119 0 H119 V181 H-119Z" fill="#bc6b5c" stroke="#743c32" stroke-width="1.5"/>
+<path d="M-119 0 H119 V32 H-119Z" fill="#b6523d" stroke="#743c32"/>
+<path d="M-119 181 H119 L98 221 H-98Z" fill="#d78968" stroke="#743c32" stroke-width="1.5"/>
+<ellipse cx="0" cy="109" rx="50" ry="43" fill="url(#stain)"/>
+<g fill="#f3f5f2" stroke="#6b392f" stroke-width="1.7"><circle cx="-106" cy="21" r="3"/><circle cy="10" r="4.3"/><circle cx="106" cy="21" r="3"/></g>
+<path class="arrow" d="M110 21 H195 M35 110 H195 M107 200 H195"/>
+<text class="body" x="205" y="28">Lip met drie gaten</text><text class="body" x="205" y="116">Schroeiplek</text><text class="body" x="205" y="207">Schuin bovenvlak</text>
+</g>
+<path class="guide" d="M910 489 H1545"/>
+<text class="over" x="910" y="531">03    /    DOORSNEDE DOOR DE LENS</text><text class="small" text-anchor="end" x="1545" y="531">C14, C16, C17</text>
+<g transform="translate(974 611) scale(.83)">
+<path class="guide" d="M0 -7 V-37 M240 189 V-37"/>
+<path class="measure" d="M0 -32 H240"/><text class="num" x="120" y="-44" text-anchor="middle">240</text>
+<path d="M0 0 H181 L221 74 V255 H188 V79 L155 7 H0Z" fill="#c3542e" stroke="#813620" stroke-width="1.8"/>
+<path d="M32 0 V7 M181 0 L155 7 M221 74 L188 79" fill="none" stroke="#7b3924" stroke-width="1.7"/>
+<path d="M165 255 H226 V264 L240 266 226 308 H165Z" fill="#2b363b"/>
+<path d="M226 264 240 266 226 308Z" fill="#586365"/>
+<path d="M165 308 H216 L230 337 H165Z" fill="#464f54"/>
+<path d="M164 341 H188 L209 368 H185Z" fill="#6d777b" stroke="#3b4143"/>
+<path class="arrow" d="M224 76 H314 M236 280 H314"/>
+</g>
+<text class="body" x="1248" y="680">Omgezette oranje lens</text><text class="small" x="1248" y="707">De wanddikte en de plaats</text><text class="small" x="1248" y="731">van de knik zijn benaderd.</text>
+<text class="body" x="1248" y="849">Donkere drager met nok</text>
+<path d="M55 935 H1545" class="guide"/>
+<text class="over" x="55" y="972">KLEURVERLOOP BIJ VEILINGLICHT    /    C12</text>
+<g transform="translate(55 998)"><rect width="238" height="28" fill="#c2410b"/><text class="small" y="54">Bovenvlak</text><text class="num" y="83">#C2410B</text></g>
+<g transform="translate(305 998)"><rect width="238" height="28" fill="#d65b10"/><text class="small" y="54">Midden van lens</text><text class="num" y="83">#D65B10</text></g>
+<g transform="translate(555 998)"><rect width="238" height="28" fill="#51100e"/><text class="small" y="54">Onderzijde lens</text><text class="num" y="83">#51100E</text></g>
+<g transform="translate(805 998)"><rect width="238" height="28" fill="#ea932d"/><text class="small" y="54">Venster</text><text class="num" y="83">#EA932D</text></g>
+<g transform="translate(1055 998)"><rect width="238" height="28" fill="#4f5356"/><text class="small" y="54">Rib</text><text class="num" y="83">#4F5356</text></g>
+<g transform="translate(1305 998)"><rect width="238" height="28" fill="#55585d"/><text class="small" y="54">Voet</text><text class="num" y="83">#55585D</text></g>
+</svg>
