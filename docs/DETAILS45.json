@@ -1,0 +1,560 @@
+[
+ {
+  "name": "Iris · gesloten",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Iris · gesloten",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Iris · gesloten",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 2
+ },
+ {
+  "name": "Iris · 45°",
+  "position": [
+   3.6,
+   3.16,
+   3.72
+  ],
+  "target": [
+   0,
+   3.16,
+   0.12
+  ],
+  "fov": 57,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Regiekamer",
+  "position": [
+   -3.13,
+   2.576,
+   15.913
+  ],
+  "target": [
+   -0.2,
+   2.382,
+   16.56
+  ],
+  "fov": 68,
+  "age": 12,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Regiekamer",
+  "position": [
+   -3.13,
+   2.576,
+   15.913
+  ],
+  "target": [
+   -0.2,
+   2.382,
+   16.56
+  ],
+  "fov": 68,
+  "age": 12,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Poortzaal",
+  "position": [
+   3.41,
+   4.7,
+   11.31
+  ],
+  "target": [
+   -0.34,
+   2.48,
+   2.29
+  ],
+  "fov": 53,
+  "age": 20,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Hoofdgang",
+  "position": [
+   -4.987,
+   1.417,
+   8.787
+  ],
+  "target": [
+   -8.986,
+   1.347,
+   8.85
+  ],
+  "fov": 54,
+  "age": -1,
+  "iris": 0,
+  "doors": [
+   1,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Iris · profiel",
+  "position": [
+   2.21,
+   3.64,
+   0.52
+  ],
+  "target": [
+   0.27,
+   3.34,
+   0.12
+  ],
+  "fov": 42,
+  "age": -1,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Iris · halve slag",
+  "position": [
+   -0.27,
+   3,
+   5.65
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 48,
+  "age": 32,
+  "iris": 0.5,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Iris · open",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Macro 1",
+  "position": [
+   0.52,
+   4.05,
+   0.41
+  ],
+  "target": [
+   0.38,
+   3.892,
+   0.111
+  ],
+  "fov": 40,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Macro 7",
+  "position": [
+   1.12,
+   3.15,
+   0.22
+  ],
+  "target": [
+   0.6,
+   3.204,
+   0.11
+  ],
+  "fov": 23,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Schoen",
+  "position": [
+   0.44,
+   5.08,
+   0.72
+  ],
+  "target": [
+   0.29,
+   5.45,
+   0.09
+  ],
+  "fov": 36,
+  "age": 19,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Lamellen · strijkhoek",
+  "position": [
+   1.28,
+   3.44,
+   0.52
+  ],
+  "target": [
+   0.56,
+   3.24,
+   0.112
+  ],
+  "fov": 38,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Lamellen · strijkhoek",
+  "position": [
+   1.28,
+   3.44,
+   0.52
+  ],
+  "target": [
+   0.56,
+   3.24,
+   0.112
+  ],
+  "fov": 38,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 2
+ },
+ {
+  "name": "Lamellen · strijkhoek",
+  "position": [
+   1.28,
+   3.44,
+   0.52
+  ],
+  "target": [
+   0.56,
+   3.24,
+   0.112
+  ],
+  "fov": 38,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Werkstation",
+  "position": [
+   -1.842,
+   2.399,
+   15.811
+  ],
+  "target": [
+   -1.213,
+   2.082,
+   14.971
+  ],
+  "fov": 39,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Bovenste chevron",
+  "position": [
+   -0.53,
+   5.91,
+   1.56
+  ],
+  "target": [
+   0,
+   5.97,
+   0
+  ],
+  "fov": 45,
+  "age": 26.4,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Bedieningspaneel",
+  "position": [
+   -2.8,
+   1.61,
+   6.12
+  ],
+  "target": [
+   -4,
+   1.134,
+   6.09
+  ],
+  "fov": 47,
+  "age": 12,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 0
+ },
+ {
+  "name": "Iris 0%",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 1,
+  "doors": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Iris 10%",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 0.9,
+  "doors": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Iris 25%",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 0.75,
+  "doors": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Iris 50%",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 0.5,
+  "doors": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Iris 75%",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 0.25,
+  "doors": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Iris 90%",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 0.09999999999999998,
+  "doors": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "Iris 100%",
+  "position": [
+   0,
+   3.16,
+   5.82
+  ],
+  "target": [
+   0,
+   3.16,
+   0
+  ],
+  "fov": 46,
+  "age": 32,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ]
+ }
+]

@@ -7,7 +7,7 @@ const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('n
  try{
  const p=await browser.newPage();let failed=false;
  p.on('pageerror',e=>{failed=true;console.error(String(e.stack).slice(0,800))});p.on('console',m=>{if(m.type()==='error')console.error(m.text().slice(0,600))});
- await p.goto(pathToFileURL(path.resolve(process.env.SGC_VIEW||'outputs/Stargate-Command-v4.0.html')).href+'?tourCapture=1');
+ await p.goto(pathToFileURL(path.resolve(process.env.SGC_VIEW||'outputs/Stargate-Command-v4.6.html')).href+'?tourCapture=1');
  await p.waitForFunction(()=>window.studyViews||document.getElementById('loadText').textContent.length>80,null,{timeout:60000});
  const data=await p.evaluate(()=>({views:window.studyViews,adapter:document.getElementById('adapter').textContent,error:document.getElementById('loadText').textContent.slice(0,500)}));
  if(!data.views)throw Error(data.error);

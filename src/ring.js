@@ -104,9 +104,8 @@ function makeRing(scene) {
   // Section derived from the radial bands of the SGC prop. Recess z=.10
   // accommodates the rotating glyph rail. The return is a conduit, no glyphs.
   shell.arc([
-    [2.302,-.021,.28],[2.302,.021,.46],[aperture,.023,1.05],
-    [aperture,.029,1.32],[2.293,.036,1.06],[2.301,.038,.68],
-    [2.304,.036,.34],[2.306,.035,.24],[2.415,.140,.54],
+    // Two lips leave the sweep volume of the travelling cassette free.
+    [2.304,.118,.25],[2.304,.124,.46],[2.415,.123,.54],
     [2.417,.157,1.77],[2.424,.168,1.48],[2.440,.168,1.01],
     [2.447,.161,.32],[2.447,.103,.13],[2.724,.103,.081],
     [2.724,.164,.035],[2.702,.164,.048],[2.702,.169,.069],
@@ -122,13 +121,60 @@ function makeRing(scene) {
     [2.945,-.151,.66],[2.84,-.151,.45],[2.835,-.168,.8],
     [2.81,-.165,.96],[2.73,-.148,.3],[2.718,-.127,.37],
     [2.443,-.127,.79],[2.436,-.152,1.03],[2.426,-.156,1.19],
-    [2.416,-.146,.23],[2.414,-.139,.34],[2.306,-.035,.93],[2.304,-.036,.76],
-    [2.301,-.038,1.35],[2.293,-.036,.92],[aperture,-.029,.73],
-    [aperture,-.023,.58],[2.302,-.021]
+    [2.416,-.146,.23],[2.414,-.133,.34],[2.306,-.063,.93],[2.304,-.069,.76],
+    [2.301,-.071,1.35],[2.293,-.069,.92],[aperture,-.062,.73],
+    [aperture,-.056,.58],[2.302,-.054,.29],[2.417,-.061,.16]
   ],333);
-  engraving.arc([[2.304,.0381,1.12],[2.416,.1445]],333,0,tau,9,true);
-  engraving.arc([[2.416,-.1445,.99],[2.304,-.0381]],333,0,tau,-9,true);
-  for(let i=1;i<engraving.u.length;i+=2)if(engraving.n[(i-1)*1.5+2]<0)engraving.u[i]=1-engraving.u[i];
+  // Lathed collar. Each angular cell has one real blind recess in the rake
+  // (4.1 mm normal depth). The rear is turned over rather than mirrored.
+  // A hard shoulder separates the cylindrical wall from the planar land.
+  const dots=new Set([4,24,26,40,43,55,56,71]), stations=9*74;
+  for(const side of [1,-1]){
+    const spanLip=side>0?.028:.112,step=side>0?.006:.075,zero=side>0?.153:.071;
+    const slope=Math.atan2(step,spanLip), ca=cos(slope),sa=sin(slope);
+    const E=engraving;
+    let prior;
+    for(let i=0;i<stations;i++){
+      const small=dots.has(i%74),mid=small?.585:.697;
+      const cap=small?0:(side>0?.079:.133), radius=small?.0045:.00565;
+      const shape=[];
+      for(let j=0;j<10;j++){
+        const theta=[-3,-2,-1,0,0,1,2,3,4,4][j]*tau/8;
+        const sgn=(j<4||j===9)?-1:1;
+        // Two tangent points on either side of the slot. The small round
+        // variant uses all ten points, evenly spaced around its perimeter.
+        const a=small?(j-3.5)*tau/10:theta;
+        shape.push([cos(a),sin(a),sgn]);
+      }
+      const put=(u,v,d,dx,dy,shade)=>{
+        const t=(i+u+.5)/stations,th=t*tau,r=2.304+spanLip*v+d*sa;
+        const s=sin(th),c=cos(th),wall=(dx||dy);
+        const nr=wall?-dy*ca:-sa,nz=wall?-dy*sa:ca;
+        E.point(side*r*s,r*c,side*(zero+step*v-d*ca),
+                side*(nr*s-dx*c),nr*c+dx*s,side*nz,t*9,v,shade*(side>0?1.12:.99));
+      };
+      // Share all four vertices on each cell boundary. This also keeps
+      // the two-face collar inside the 16-bit index range on small GPUs.
+      const land=[],previous=[2,-1,-1,-1,-1,-1,-1,5,4,3];
+      for(const [j,[x,y]] of [[-.5,0],[0,0],[.5,0],[.5,.4],[.5,.8],[.5,1],[0,1],[-.5,1],[-.5,.8],[-.5,.4]].entries()){
+        if(i&&previous[j]>=0)land.push(prior[previous[j]]);
+        else {land.push(E.p.length/3);put(x,y,0,0,0,1)}
+      }
+      prior=land;
+      const ring=E.p.length/3;
+      for(let pass=0;pass<4;pass++)for(const [x,y,sgn] of shape){
+        const wall=pass===1||pass===2,r=radius-(pass>=2?.0011:0);
+        const v=mid+cap*sgn+r*y*ca/spanLip;
+        put(x*r*stations/(tau*(2.304+spanLip*v)),v,pass>=2?.0041:0,wall?x:0,wall?y:0,
+          [1.035,.72,.24,.135][pass]);
+      }
+      for(let j=0;j<10;j++){
+        const k=(j+1)%10,a=ring+j,b=ring+k;
+        E.i.push(land[j],land[k],b,land[j],b,a,a+10,b+10,b+20,a+10,b+20,a+20);
+        if(j>0&&j<9)E.i.push(ring+30,a+30,b+30);
+      }
+    }
+  }
 
   rotor.arc([[2.448,.11,.44],[2.448,.127,.53],[2.716,.127,.47],[2.716,.11]],312);
   for(let n=0;n<39;n++){
@@ -143,8 +189,14 @@ function makeRing(scene) {
     plate(rotor,P,rect(-gap-.004,2.453,gap+.004,2.711),.124,.1367,join?.12:.17,.0008);
     for(let s of [-1,0,1]){
       const centre=s*gap;
-      plate(rotor,P,rect(centre-.0022,2.457,centre+.0022,2.707),.135,.140,join?.69:.96,.0014);
+      plate(rotor,P,rect(centre-.0022,2.457,centre+.0022,2.707),.135,s===0?.139:.1415,join?.69:.96,.00072);
     }
+    // Rolled edges on each removable address cassette. These follow the
+    // curved carrier rather than slicing through it like a straight chord.
+    rotor.arc([[2.461,.134,.22],[2.461,.138,1.22],[2.462,.139,1.06],[2.466,.139,.69],
+               [2.468,.137,.24],[2.468,.134]],6,start+.006,end-.006);
+    rotor.arc([[2.687,.134,.23],[2.687,.137,1.29],[2.688,.138,1.05],[2.692,.138,.28],
+               [2.694,.134]],6,start+.006,end-.006);
   }
   for(let k=0;k<9;k++){
     const a=k*sector;
@@ -164,8 +216,12 @@ function makeRing(scene) {
         const Q=plane(x+span*d,-1);
         const rib=(x0,x1,z0,z1,t)=>shell.face([
           Q(x0,2.486,z0),Q(x1,2.486,z1),Q(x1,2.672,z1),Q(x0,2.672,z0)],t);
-        rib(-.005,.004,.171,.171,.42);
-        rib(.004,.007,.174,.171,1.14);
+        // The channel sits on the crowned rear cover. Two folded legs
+        // now reach the actual panel instead of floating above its slope.
+        rib(-.007,-.005,.163,.173,.27);
+        rib(-.005,.004,.173,.173,.57);
+        rib(.004,.006,.173,.172,1.31);
+        rib(.006,.007,.172,.163,.44);
       }
       if(j===6){
         const Q=plane(x,-1);
@@ -173,6 +229,14 @@ function makeRing(scene) {
         plate(shell,Q,[[-.091,2.485],[.091,2.485],[.055,2.676],[-.055,2.676]],.18,.189,1.04,.003);
         plate(shell,Q,[[-.077,2.495],[.077,2.495],[.044,2.664],[-.044,2.664]],.186,.191,.72,.002);
         plate(shell,Q,[[-.039,2.654],[.039,2.654],[.032,2.678],[-.032,2.678]],.19,.194,.22,.0016);
+        for(let sign of [-1,1]){
+          const right=(x,y)=>[sign*x,y];
+          plate(shell,Q,[right(.072,2.498),right(.046,2.649),right(.041,2.649),right(.067,2.498)],.190,.197,.91,.0012);
+          for(let [x,y] of [[.046,2.518],[.027,2.626]]){
+            plate(shell,Q,disk(sign*x,y,.0105),.190,.194,.23,.0012);
+            plate(shell,Q,disk(sign*x,y,.0072,6),.193,.197,1.08,.0009);
+          }
+        }
       }
     }
   }
@@ -180,7 +244,7 @@ function makeRing(scene) {
   // sector. A raised mosaic on the opposite rim wraps around the outside.
   for(let i=0;i<171;i++){
     const theta=(i+.5)*tau/171, c=cos(theta),s=sin(theta);
-    const inside=(x,y,z)=>[x*c+(2.302-z)*s,-x*s+(2.302-z)*c,y];
+    const inside=(x,y,z)=>[x*c+(2.302-z)*s,-x*s+(2.302-z)*c,y-.082];
     const outer=(x,y,z)=>[x*c+(outside-.009+z)*s,-x*s+(outside-.009+z)*c,-y];
     for(let n=-1;n<=1;n++){
       const x=n*.018,h=n===0?.019:.0155;
@@ -419,16 +483,16 @@ function makeRing(scene) {
               (scale/.0076)*allowance.get(station(v))/Math.max(.01,Math.hypot(nm[0]+m[0],nm[1]+m[1])));
         return [v[0]+k*(nm[0]+m[0]),v[1]+k*(nm[1]+m[1])];
       };
-      const l=offset(a,incoming,.0042),r=offset(b,outgoing,.0042);
-      const L=offset(a,incoming,.0076),R=offset(b,outgoing,.0076);
+      const l=offset(a,incoming,.00165),r=offset(b,outgoing,.00165);
+      const L=offset(a,incoming,.0046),R=offset(b,outgoing,.0046);
       // Short mitres on the contact strip can be concave. Use the other
       // diagonal at these corners, and omit microscopic self-overlaps.
       if(cross2(sub(R,L),sub(r,L))>0&&cross2(sub(r,L),sub(l,L))>0)
         rotor.face([P(...L,.137),P(...R,.137),P(...r,.137),P(...l,.137)],.19,.47);
       else if(cross2(sub(r,R),sub(l,R))>0&&cross2(sub(l,R),sub(L,R))>0)
         rotor.face([P(...R,.137),P(...r,.137),P(...l,.137),P(...L,.137)],.19,.47);
-      rotor.face([P(...l,.134),P(...r,.134),P(...r,height-.0056),P(...l,height-.0056)],.34,.105);
-      rotor.face([P(...l,height-.0056),P(...r,height-.0056),P(...b,height),P(...a,height)],1.92,.98);
+      rotor.face([P(...l,.134),P(...r,.134),P(...r,height-.0017),P(...l,height-.0017)],.48,.105);
+      rotor.face([P(...l,height-.0017),P(...r,height-.0017),P(...b,height),P(...a,height)],1.94,1.18);
     }
   }
   // Parametric registration assembly. Shop coordinates here are millimetres:
@@ -502,6 +566,13 @@ function makeRing(scene) {
       for(let i=0;i<6;i++)shoe(satin,-23,23,227+i*15,236+i*15,215,223,.29,1.4);
       for(const s of [-1,1]){
         shoe(polished,s*50-7,s*50+7,85,326,191,218,.95);
+        // Keeper plate and two short guides for the central lift. A
+        // plunging tongue on the jewel overlaps the saddle at full travel.
+        shoe(shell,s*77-13,s*77+13,28,139,188,205,.27,1.35);
+        shoe(polished,s*77-5,s*77+5,28,141,203,212,.98,.85);
+        put(J,rect(67,9,87,113),212,224,.78,1,s,false,true);
+        put(J,rect(72,10,82,117),223,227,1.12,.8,s,false,true);
+        for(let h of [121,136])shoe(satin,s*77-14,s*77+14,h,h+5,193,215,.48,.8);
         shoe(shell,s*50-12,s*50+12,287,323,193,222,.63,2.4);
         put(shell,[[118,88],[142,88],[86,262],[60,262]],197,233,.36,4,s,false,true);
         put(shell,[[111,136],[122,136],[87,246],[76,246]],223,238,1.08,2,s);
@@ -539,6 +610,16 @@ function makeRing(scene) {
           wall([corners[9],corners[3],corners[4],corners[5]],.52);
         }
         const lip=(u,d,z)=>shoulder(193+565*u,d+21*u+68*u*u,z-18*u);
+        // Return folded over a dark reveal. Constant section on the broad
+        // shoulder, tapered away at the end rather than a thick rounded tip.
+        const seal=(u,v,h)=>wing(u,v,(1-u)*h);
+        if(j<11){
+          const bead=(batch,y,z,Y,Z,tone)=>panel(batch,[seal(a,y,z),seal(b,y,z),seal(b,Y,Z),seal(a,Y,Z)],tone);
+          bead(satin,.07,-.2,.095,2.4,.51);
+          bead(polished,.095,2.4,.13,2.4,1.08);
+          bead(polished,.13,2.4,.141,.46,1.42);
+          bead(satin,.141,.46,.159,-.14,.36);
+        }
         const rise=u=>42+12*u+7*u*u;
         panel(shell,[lip(a,rise(a),153),lip(b,rise(b),153),lip(b,4,172),lip(a,4,172)],.32);
         panel(shell,[lip(a,rise(a)+13,132),lip(b,rise(b)+13,132),
@@ -554,14 +635,14 @@ function makeRing(scene) {
       }
       // A sloping outer cheek and a taller inner cheek meet at a recessed
       // return. The inner toe disappears under the moving V when it descends.
-      cheek([[196,30],[350,27],[263,190],[126,359],[117,355]],138,195,.57,6);
-      cheek([[202,23],[348,23],[253,188],[129,352]],193,203,.22,4);
-      cheek([[212,29],[277,24],[187,263],[121,360]],190,226,.84,5);
-      cheek([[224,31],[273,29],[185,258],[138,327]],220,233,.97,4,satin);
+      cheek([[196,30],[350,27],[263,190],[126,359],[117,355]],138,195,.57,2.2);
+      cheek([[202,23],[348,23],[253,188],[129,352]],193,203,.22,1.65);
+      cheek([[212,29],[277,24],[187,263],[121,360]],190,226,.84,1.9);
+      cheek([[224,31],[273,29],[185,258],[138,327]],220,233,.97,1.55,satin);
       cheek([[202,26],[215,28],[129,333],[119,347]],189,218,.44,2);
       cheek([[211,37],[218,37],[144,291],[137,302]],216,222,1.08,1.4,polished);
-      cheek([[290,25],[356,28],[274,177],[166,305]],190,218,.89,5);
-      cheek([[298,33],[341,34],[269,174],[196,256]],211,224,1.01,4,satin);
+      cheek([[290,25],[356,28],[274,177],[166,305]],190,218,.89,1.85);
+      cheek([[298,33],[341,34],[269,174],[196,256]],211,224,1.01,1.45,satin);
       cheek([[278,32],[289,31],[226,182],[200,222]],202,211,.63,2);
       cheek([[277,31],[281,31],[227,163],[223,165]],209,214,1.17,1,polished);
       // Short interlocking scores along the raised cheek below the wing.
@@ -782,9 +863,7 @@ function makeRing(scene) {
         scuffs[k]=hue*(.22+random()*.78)*(1-j/len);
       }
     }
-    // Engraved bands, mapped once per sector. Dot positions are separators
-    // in the chain of 65 capsules, above the triangles and two scored lines.
-    const dots=new Set([4,21,23,36,39,49,50,62]);
+    // Narrow surface scores stay in the normal map. Slots are cut above.
     const wave=x=>{
       const f=x%13;
       return f<1.5?0:f<4?(f-1.5)/2.5:f<6.5?(6.5-f)/2.5:
@@ -792,34 +871,31 @@ function makeRing(scene) {
     };
     const scratched=x=>1-smooth(.62,2.1,Math.abs(x));
     for(let x=0;x<w;x++){
-      const t=x*65/w,dx=(t-Math.floor(t)-.5)*w/65;
-      const dot=dots.has(Math.floor(t)),tri0=wave(t);
+      const t=x*74/w,tri0=wave(t);
       for(let y=0;y<h;y++){
         const i=x+y*w,j=i*4;
         const big=wide(x,y),medium=mid(x,y),fine=pits(x,y),grain=random()-.5;
         let cut=0,polish=0;
         if(etched){
-          const a=Math.abs(dx),z=Math.abs(y-(dot?72:89));
-          const capsule=sqrt(a*a+Math.max(0,z-(dot?0:18))**2)-(dot?5.4:7.7);
           const edge=Math.max(y-48,Math.abs((t+6.5)%13-6.5)*26-(y-25));
           const score=y-12-24*tri0;
           cut=Math.max(scratched(score),scratched(score-7),
-            scratched(edge),1.65*(1-smooth(-2.2,1.6,capsule)));
-          polish=(y<77?.41:.085)*scratched(capsule-2)+.18*(scratched(edge-2)+scratched(score-2));
+            scratched(edge));
+          polish=.18*(scratched(edge-2)+scratched(score-2));
         }
         const chalk=smooth(.59,.82,medium*.26+big*.38+fine*.36+grain*.13);
         const pock=(fine<.24&&grain<-.38)?.16:0;
         const patch=smooth(.25,.68,.41*big+.33*strata(x,y)+.26*medium+.13*grain);
         const striae=veins(x,y);
         const stain=smooth(.48,.8,.41*(1-patch)+.32*medium+.27*striae);
-        const c=.16+.18*big+.13*medium+.16*fine+grain*.23+chalk*.18+
-          .27*patch+.105*striae+scuffs[i]-cut*.38-pock+polish;
+        const c=.192+.18*big+.13*medium+.14*fine+grain*.145+chalk*.15+
+          .235*patch+.105*striae+scuffs[i]-cut*.38-pock+polish;
         const ochre=stain*(.04+.118*medium);
         colour[j]=255*sat(c+ochre);colour[j+1]=255*sat(c);colour[j+2]=255*sat(c-.68*ochre);
         colour[j+3]=255;
         const rough=255*sat(.49+patch*.33+grain*.21+fine*.16-pock*.23-chalk*.24+cut*.2+stain*.13);
         gloss[j]=gloss[j+1]=gloss[j+2]=rough;gloss[j+3]=255;
-        height[i]=.076*medium+.102*fine+.055*grain+.08*big-cut*.7-pock*.62-.67*scuffs[i]+.032*striae;
+        height[i]=.076*medium+.102*fine+.043*grain+.08*big-cut*.7-pock*.62-.67*scuffs[i]+.032*striae;
       }
     }
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
@@ -887,6 +963,46 @@ function makeRing(scene) {
   steel.color.set(0x646b6e);steel.roughness=.63;steel.metalness=.49;steel.userData.kind=10;
   belt.color.set(0x626669);belt.roughness=.71;belt.metalness=.43;belt.userData.kind=10;
   edge.color.set(0x797e81);edge.roughness=.52;edge.metalness=.59;edge.userData.kind=11;
+
+  // Four support jaws built by makeDeck. Derive the frame from each existing
+  // mount. Isolated turntable exports of the gate have no wall hardware.
+  const guides=new Batch(),mounts=new Set();
+  for(const jaw of scene.children){
+    const {x:X,y:Y,z:Z}=jaw.position,a=jaw.rotation.z,s=Math.sign(X);
+    if(Z!==0||!s||!jaw.children.length)continue;
+    const r=Math.hypot(X,Y-3.16);
+    if(!(Math.abs(r-3.035)<1e-5&&Math.abs(a*s+.118)<1e-5||
+         Math.abs(r-3.082)<1e-5&&Math.abs(a*s-.598)<1e-5))continue;
+    // The valve manifold uses the very same frame as the deck casting.
+    if(mounts.has(a))continue;
+    mounts.add(a);
+    // Same pair of tie-downs on either face between successive webs. A
+    // half-turn about Y puts the reverse fittings in a right-handed frame.
+    for(const j of [-1,1]){
+      const Q=(x,y,z)=>[X+j*x*cos(a)-y*sin(a),Y+j*x*sin(a)+y*cos(a),j*z];
+      for(const row of [-1.5,-.5,.5,1.5])for(const u of [-.051,.011]){
+        const x=s*j*u,y=row*.121;
+        plate(guides,Q,disk(x,y,.017,12),.297,.302,.23,.0006);
+        plate(guides,Q,disk(x,y,.0115,6),.3018,.313,.82,.0011);
+        plate(guides,Q,disk(x,y,.005,6),.3129,.3136,.064,0);
+      }
+      // Ground rod, packing and the two retaining shoulders. Revolve a
+      // stepped section over the exposed part of the existing 38 mm shaft.
+      const profile=[[-.115,.019,.34],[-.114,.024,.72],[-.11,.025,.5],
+        [-.09,.025,.95],[-.089,.023,.24],[-.083,.023,.16],[-.081,.020,1.4],
+        [.081,.020,.16],[.083,.023,.24],[.089,.023,.95],[.09,.025,.5],
+        [.11,.025,.72],[.114,.024,.34],[.115,.019]];
+      for(let n=1;n<profile.length;n++){
+        const [y0,r0,t]=profile[n-1],[y1,r1]=profile[n];
+        const at=(y,r,k)=>Q(j*s*.204+r*cos(k*tau/16),y,.311+r*sin(k*tau/16));
+        for(let k=0;k<16;k++)guides.face([at(y0,r0,k),at(y1,r1,k),
+          at(y1,r1,k+1),at(y0,r0,k+1)],t);
+      }
+    }
+  }
+  if(guides.i.length)guides.mesh("Wall jaw tie-downs and piston guides",
+    new T.MeshStandardMaterial({color:0x9a9c9b,metalness:.68,roughness:.36,
+      vertexColors:true,userData:{kind:8}}),scene);
   satin.mesh("Laminated chevron housings",steel);
   polished.mesh("Guide rails and outer ledges",edge);
   shell.mesh("Housing and support rings",alloy);

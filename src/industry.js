@@ -4,8 +4,8 @@
 function shopMaterials(){
  const coating=(rgb,kind=2,m=.09,r=.53)=>{let a=mat(rgb,m,r);a.userData.kind=kind;return a};
  const steel=coating(0xb9bdb8,8,.87,.36),zinc=coating(0x858e91,8,.74,.47),burnish=coating(0x50565a,8,.71,.42),
- seal=coating(0x191d20,14,0,.74),enamel=coating(0x87908d),powder=coating(0x676f6f),housing=coating(0x31383d),
- bakelite=coating(0x292a29,2,.02,.43),red=coating(0xa32a22),brass=coating(0xa48146,8,.76,.35);
+ seal=coating(0x191d20,14,0,.74),enamel=coating(0x999c97,2,.07,.49),powder=coating(0x7d817f,2,.075,.57),housing=coating(0x31383d),
+ bakelite=coating(0x252624,20,.02,.52),red=coating(0xa32a22),brass=coating(0xa48146,8,.76,.35);
  const art=(w,h,draw,light=0)=>{
   let c=document.createElement('canvas');c.width=w;c.height=h;
   const g=c.getContext('2d');draw(g,w,h);
@@ -59,8 +59,9 @@ function shopMaterials(){
       }
       I.push(id,id+1,id+2,id,id+2,id+3)
      };
-     for(const [d,z] of [[0,0],[.001,depth-.001],[.0018,depth]]){
-      const cur=corners.map(([a,c])=>[x+a*(fw-d),y+c*(fh-d),z]);
+     const lift=count>1?.00062*(count-1-j):0,rake=count>1?(.5-j/(count-1))*.165:0;
+     for(const [d,z] of [[0,0],[.00035,.0016],[.001,depth-.001+lift],[.0018,depth+lift]]){
+      const cur=corners.map(([a,c])=>[x+a*(fw-d),y+c*(fh-d),z+(z>.002?rake*c*(fh-d):0)]);
       if(last)for(let f=0;f<4;f++){
        const k=(f+1)%4;face([last[f],last[k],cur[k],cur[f]],z===depth?.82:.48)
       }
@@ -106,7 +107,7 @@ function makeIndustry(root){
 }
 // A 7-inch cylinder with a rolled foot, valve block, hose ferrules, lever and gauge.
 function makeDryCylinder(p){
- const {steel,zinc,burnish,seal,bakelite,red,brass,art,label,joint,disc,decal}=equipmentFinish();
+ const {steel,zinc,burnish,seal,bakelite,red,brass,art,label,joint,disc,fixing,decal}=equipmentFinish();
  const base=joint(p,0,.713,.236),R=.0889;
  b(base,burnish,0,.275,-.107,.11,.499,.038,.001);
  for(const y of [.103,.412])b(base,zinc,0,y,-.089,.154,.038,.037,.0012);
@@ -127,6 +128,19 @@ function makeDryCylinder(p){
  surface(red,profile,-Math.PI,Math.PI,36,true);
  const vertical=(m,a,b,r,n=20)=>pipe(base,m,[0,a,0],[0,b,0],r,n);
  vertical(seal,-.004,.012,.0895,36);vertical(red,.51,.525,.026);
+ // The retaining straps cross the shoulder and lower skirt clear of the print.
+ for(const h of [.089,.43]){
+  vertical(burnish,h-.002,h+.017,.0901,36);
+  vertical(zinc,h,h+.015,.0909,36);
+  const clip=joint(base,.079,h+.007,.044,1.05);
+  b(clip,burnish,0,0,.001,.038,.019,.008,.001);
+  b(clip,steel,-.004,0,.005,.017,.013,.005,.001);
+  fixing(clip,.011,0,.005,.004);
+  for(const s of [-1,1]){
+    b(base,burnish,s*.061,h+.007,-.083,.014,.025,.052,.001);
+    disc(base,zinc,s*.061,h+.007,-.066,-.055,.006,8)
+  }
+ }
  vertical(burnish,.524,.529,.024);vertical(brass,.528,.543,.022,6);vertical(zinc,.542,.582,.019);
  pipe(base,zinc,[-.04,.561,0],[.025,.561,0],.0145);
  const gauge=art(256,256,g=>{
@@ -136,10 +150,20 @@ function makeDryCylinder(p){
    g.fillRect(-9,-115,18,26);g.fillStyle='#252424';g.fillRect(-2,-95,4,19);g.restore()
   }
   label(g,'ABC',128,180,28,'#171915');
-  g.strokeStyle='#161818';g.lineWidth=7;g.beginPath();g.moveTo(132,147);g.lineTo(122,57);g.stroke()
+  label(g,'CHARGE',128,204,15,'#343c39');
  });
  disc(base,brass,0,.561,.012,.032,.019,20);disc(base,steel,0,.561,.032,.036,.018,20);
- disc(base,gauge,0,.561,.036,.037,.016,24);
+ disc(base,seal,0,.561,.036,.038,.0172,24);
+ disc(base,gauge,0,.561,.038,.0385,.016,24);
+ disc(base,burnish,0,.561,.0385,.0398,.0021,16);
+ b(base,bakelite,-.00049,.5661,.039,.0009,.011,.0007).rotation.z=.095;
+ for(const k of [-1,1]){
+  b(base,zinc,.061,.576,k*.011,.115,.008,.003,.001).rotation.z=-.143;
+  b(base,burnish,.064,.601,k*.011,.125,.006,.003,.001).rotation.z=.082;
+ }
+ disc(base,steel,-.013,.587,-.021,.021,.0021,10);
+ disc(base,brass,-.013,.587,.014,.018,.0041,10);
+ b(base,red,-.039,.575,.019,.013,.022,.005,.001).rotation.z=-.45;
  b(base,burnish,.064,.582,.001,.155,.01,.025,.0012).rotation.z=-.143;
  b(base,bakelite,.061,.604,0,.153,.008,.024,.001).rotation.z=.082;
  b(base,burnish,-.009,.591,0,.011,.036,.016,.001);
@@ -147,7 +171,12 @@ function makeDryCylinder(p){
  let ring=[];
  for(let i=0;i<=12;i++)ring.push([-.026+.013*Math.cos(i*Math.PI/6),.587+.013*Math.sin(i*Math.PI/6),.02]);
  let hose=[[-.032,.561,0],[-.064,.561,0],[-.087,.556,0],[-.106,.544,0],[-.121,.519,0],[-.124,.494,0],[-.113,.31,0],[-.111,.129,.008]];
- for(let line of [hose,ring])for(let i=1;i<line.length;i++)pipe(base,line===hose?seal:steel,line[i-1],line[i],line===hose?.0101:.0017,8);
+ operatorLead(base,seal,hose,.0101,10);
+ operatorLead(base,steel,ring,.0017,8,false);
+ for(let j=0;j<3;j++)pipe(base,zinc,[-.063-.004*j,.561,0],[-.065-.004*j,.561,0],.0116,12);
+ for(const y of [.14,.16])pipe(base,zinc,[-.111,y,.007],[-.111,y+.011,.007],.0135,12);
+ pipe(base,burnish,[-.111,.108,.008],[-.111,.12,.008],.016,12);
+ pipe(base,seal,[-.111,.041,.008],[-.111,.035,.008],.018,16);
  pipe(base,brass,[-.061,.561,0],[-.034,.561,0],.0138,6);
  pipe(base,burnish,[-.111,.13,.008],[-.111,.112,.008],.0132,12);
  pipe(base,seal,[-.111,.113,.008],[-.111,.041,.008],.016,12);
@@ -162,7 +191,8 @@ function makeDryCylinder(p){
   }
   for(let j=0;j<3;j++){
    let h=219+j*98;g.fillStyle='#1f2c2d';g.fillRect(22,h,66,79);label(g,(j+1)+'',55,h+38,51);
-   for(let i=0;i<5;i++){g.fillStyle=i?'#444043':'#8c2524';g.fillRect(106,h+15*i,i===4?127:249,7)}
+   label(g,['PULL PIN','AIM AT BASE','SQUEEZE'][j],228,h+29,31,'#862527',239);
+   label(g,['BREAK SEAL','HOLD HOSE','SWEEP SIDE TO SIDE'][j],228,h+60,21,'#2f3939',239);
   }
   label(g,'20 LB     |     9.07 kg',192,551,30,'#202928');
   for(let j=0;j<76;j++){g.fillStyle='#1c2022';g.fillRect(49+j*3.7,589,1+j%3,28)}
@@ -175,9 +205,29 @@ function makeDryCylinder(p){
 function industrialConsole(p,alternate,wired,{diagnostic,trace,lcd,vernier}){
  const {steel,zinc,burnish,seal,enamel,powder,housing,bakelite,red,brass,art,label,joint,disc,fixing,decal,keybed}=equipmentFinish();
  const sides=[-1,1],panels=equipmentFinish();
+ // One floor assembly, including its stepped patch field, can be inspected
+ // separately from the wall umbilical in the product-lighting rig.
+ if(!wired)p.userData.product='console';
  if(!panels.green){
   panels.green=mat(0x467c4b,.08,.23,0x6eda7e,1.42);
   panels.signal=mat(0x973123,.11,.26,0xd72e0e,.65);
+  panels.scale=art(384,288,g=>{
+   g.fillStyle='#eee9d5';g.fillRect(0,0,384,288);
+   const arc=(r,from,to,color,width)=>{
+    g.beginPath();g.strokeStyle=color;g.lineWidth=width;g.arc(192,238,r,from-Math.PI/2,to-Math.PI/2);g.stroke()
+   };
+   arc(163,-.86,.86,'#22231e',3);arc(169,.53,.86,'#b52f22',11);
+   arc(142,-.86,.86,'#393733',1.8);
+   for(let i=0;i<=40;i++){
+    const a=1.72*i/40-.86,x=Math.sin(a),y=-Math.cos(a);
+    g.beginPath();g.moveTo(192+163*x,238+163*y);g.lineTo(192+(i%5?174:185)*x,238+(i%5?174:185)*y);
+    g.lineWidth=i%5?2.3:4;g.stroke();
+    if(!(i%5))label(g,String(i),192+206*x,238+206*y,21,'#2c2d28',36)
+   }
+   label(g,'V   DC',192,156,29,'#20211e',94);
+   label(g,'BUS   28',74,247,20,'#37362e',103);
+   label(g,'CLASS   2',309,247,15,'#34352f',99)
+  },.07);
   panels.model=art(256,72,g=>{
    g.fillStyle='#252929';g.fillRect(0,0,256,72);
    label(g,'TELEMETRY',128,20,25,'#d7d2c2',226);
@@ -194,11 +244,61 @@ function industrialConsole(p,alternate,wired,{diagnostic,trace,lcd,vernier}){
   const y=.157+i*.024;b(p,housing,0,y,.606,.305,.009,.0023);
   b(p,powder,0,y+.006,.612,.31,.011,.015,.001).rotation.x=.53
  }
+ // Pinned left hinges with separate rolled leaves and a wire-side return.
+ for(const y of [.174,.64]){
+  for(const s of sides)b(p,powder,-.304+s*.011,y,.607,.018,.062,.003,.00065);
+  pipe(p,burnish,[-.304,y-.034,.611],[-.304,y+.034,.611],.0042,12);
+  for(let k=-1;k<=1;k++)pipe(p,zinc,[-.304,y+.021*k-.0097,.611],[-.304,y+.021*k+.0097,.611],.0053,12);
+  for(const sy of sides)for(const sx of sides)fixing(p,-.304+sx*.011,y+.018*sy,.6085,.00245)
+ }
+ for(const s of sides){
+  const returnPlate=joint(p,s*.327,.586,.325,s*Math.PI/2);
+  b(returnPlate,seal,0,0,0,.307,.221,.003,.0007);
+  b(returnPlate,powder,0,0,.002,.303,.217,.002,.00066);
+  for(const t of sides)for(const k of sides)fixing(returnPlate,.138*t,.096*k,.003,.004);
+  for(let k=-4;k<=4;k++){
+    b(returnPlate,housing,0,.019*k,.0037,.23,.008,.0016);
+    b(returnPlate,powder,0,.019*k+.004,.007,.233,.009,.009,.001).rotation.x=.64
+  }
+  for(const t of sides){
+   b(p,seal,s*.281,.067,.304+t*.22,.043,.018,.058,.003);
+   pipe(p,steel,[s*.281,.015,.304+t*.22],[s*.281,.062,.304+t*.22],.013,8)
+  }
+ }
  b(p,burnish,.207,.679,.607,.124,.038,.004,.0007);
  decal(p,panels.model,.207,.679,.6094,.119,.034);
  disc(p,steel,-.222,.684,.606,.615,.013,16);b(p,seal,-.222,.684,.6155,.002,.013,.001);
  // Vertical return and two formed side webs. A slanted face closes the cut.
  b(p,powder,0,1.187,.154,.662,.787,.29,.0017);
+ // The service doors sit inside the rear clearance of the cabinet. Two
+ // rising louvers serve the instrument and the lower power supply.
+ const back=joint(p,0,0,.009,Math.PI);
+ b(back,seal,0,1.219,.0006,.594,.615,.002,.001);
+ b(back,enamel,0,1.219,.0027,.585,.606,.0027,.00076);
+ b(back,burnish,0,.423,-.013,.573,.627,.0027,.0008);
+ b(back,powder,0,.423,-.011,.564,.617,.0028,.00081);
+ for(const side of sides){
+   for(const y of [.94,1.22,1.497])fixing(back,side*.273,y,.0042,.0061);
+   for(const y of [.134,.412,.705])fixing(back,side*.264,y,-.0093,.0057);
+   for(const h of [1.32,.19]){
+     const z=h>1?.004:-.009;
+     for(let j=0;j<7;j++){
+       const y=h+.019*j;
+       b(back,seal,side*.118,y,z+.0008,.193,.008,.0018);
+       b(back,powder,side*.118,y+.004,z+.0043,.196,.009,.009,.00075).rotation.x=.61
+     }
+   }
+ }
+ b(back,burnish,.124,1.052,.005,.193,.083,.002,.00065);
+ propLabel46(back,'serial',.124,1.052,.0064,.183,.076);
+ propLabel46(back,'hazard',-.142,.378,-.0088,.183,.079);
+ b(back,steel,.148,.385,-.008,.144,.103,.004,.001);
+ for(const s of sides){
+   disc(back,seal,.148+s*.032,.385,-.006,.002,.024,16);
+   disc(back,burnish,.148+s*.032,.385,.002,.007,.02,6);
+   disc(back,bakelite,.148+s*.032,.385,.007,.01,.015,14);
+   for(const k of sides)fixing(back,.148+s*.06,.385+k*.041,-.0056,.0032)
+ }
  b(p,seal,0,1.369,.303,.648,.416,.008);
  b(p,enamel,0,1.369,.312,.64,.411,.013,.0012);
  for(let x of [-.306,.306])for(let y of [1.18,1.558])fixing(p,x,y,.3185);
@@ -213,6 +313,41 @@ function industrialConsole(p,alternate,wired,{diagnostic,trace,lcd,vernier}){
  b(p,steel,-.219,1.405,.334,.107,.232,.004,.001);
  b(p,housing,-.219,1.466,.337,.096,.095,.005,.001);
  b(p,seal,-.219,1.466,.34,.087,.078,.003);
+ const gauge=joint(p,-.219,1.466,.342);
+ decal(gauge,panels.scale,0,.001,0,.08,.063);
+ const needle=joint(gauge,0,-.019,.0015);
+ needle.rotation.z=alternate?-.337:-.36;
+ b(needle,bakelite,0,.018,0,.00087,.037,.0007);
+ b(needle,red,0,.037,0,.0011,.006,.0008);
+ disc(gauge,burnish,0,-.019,.001,.0035,.0048,16);
+ fixing(gauge,0,-.019,.0035,.0029);
+ for(const s of sides)b(gauge,bakelite,s*.042,0,.001,.003,.072,.006,.00065);
+ // Recessed test jacks with a brass contact and a protected selector.
+ b(p,burnish,.211,1.44,.321,.067,.135,.007,.0012);
+ b(p,enamel,.211,1.44,.325,.061,.129,.003,.0007);
+ for(let i=0;i<2;i++){
+  const y=1.476-.038*i;
+  disc(p,zinc,.211,y,.326,.33,.014,6);
+  disc(p,i?bakelite:red,.211,y,.33,.346,.011,14);
+  disc(p,brass,.211,y,.346,.347,.006,12);
+  disc(p,seal,.211,y,.347,.3476,.004,12)
+ }
+ // The bat is seated in a threaded sleeve with a washer and lock nut.
+ disc(p,zinc,.211,1.398,.326,.3275,.013,16);
+ disc(p,steel,.211,1.398,.3275,.333,.011,6);
+ for(let k=0;k<4;k++)disc(p,k%2?steel:burnish,.211,1.398,.333+.0009*k,.3339+.0009*k,k%2?.0067:.0073,16);
+ propLabel46(p,'selector',.211,1.344,.3267,.058,.011);
+ propLabel46(p,'link',.023,1.539,.3192,.163,.012);
+ for(let i=0;i<2;i++){
+   const x=-.219+(2*i-1)*.025;
+   disc(p,seal,x,1.391,.334,.336,.021,20);
+   disc(p,bakelite,x,1.391,.346,.349,.014,20);
+   for(let j=0;j<7;j++)b(p,panels.green,x+.0028*(j-3),1.391,.353,.0013,.014,.00081,.00028)
+ }
+ for(const x of [-.141,.177])for(const y of [1.306,1.49])fixing(p,x,y,.3217,.0034);
+ pipe(p,steel,[.211,1.398,.331],[.211,1.406,.353],.0035,9);
+ pipe(p,bakelite,[.211,1.403,.347],[.211,1.409,.362],.0053,10);
+ for(const s of sides)b(p,zinc,.211+s*.019,1.398,.339,.003,.031,.028,.0008);
  for(let k of sides){
   const x=-.219+k*.025;
   disc(p,burnish,x,1.391,.334,.343,.019,14);disc(p,steel,x,1.391,.343,.346,.016,14);
@@ -221,7 +356,11 @@ function industrialConsole(p,alternate,wired,{diagnostic,trace,lcd,vernier}){
  disc(p,burnish,-.219,1.335,.335,.338,.034,20);
  disc(p,steel,-.219,1.335,.338,.347,.031,20);
  disc(p,seal,-.219,1.335,.347,.352,.026,20);
- disc(p,red,-.219,1.335,.352,.363,.024,20);
+ disc(p,red,-.219,1.335,.352,.363,.024,24);
+ for(let k=0;k<24;k++){
+   let f=joint(p,-.219,1.335,.357);f.rotation.z=Math.PI*k/12;
+   b(f,red,.024,0,0,.0013,.0021,.008)
+ }
  disc(p,panels.signal,-.219,1.335,.363,.364,.02,20);
  disc(p,burnish,.212,1.315,.318,.322,.009);disc(p,alternate?seal:panels.signal,.212,1.315,.322,.325,.006);
  b(p,seal,0,1.224,.325,.438,.08,.018,.002);
@@ -258,6 +397,10 @@ function industrialConsole(p,alternate,wired,{diagnostic,trace,lcd,vernier}){
  b(slant,alternate?bakelite:enamel,0,.099,.012,alternate?.511:.458,.134,.004,.0008);
  const codes=['ESC F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 PRN','1 2 3 4 5 6 7 8 9 0 - + DEL 7 8 9','Q W E R T Y U I O P [ ] RET 4 5 6','A S D F G H J K L ; : / ? 1 2 3','Z X C V B N M , . / SP UP DN + 0 -'].map(v=>v.split(' '));
  if(!alternate){
+  for(const s of sides){
+    b(slant,bakelite,s*.207,.101,.018,.008,.116,.009,.0008);
+    b(slant,bakelite,0,.101+s*.055,.018,.405,.007,.009,.0008)
+  }
   keybed(joint(slant,0,.101,.014),codes.slice(1),.403,.101,.011,50);
   b(slant,seal,0,-.094,.011,.518,.157,.007,.001);
   b(slant,steel,0,-.094,.015,.507,.149,.004,.0008);
@@ -266,8 +409,20 @@ function industrialConsole(p,alternate,wired,{diagnostic,trace,lcd,vernier}){
   disc(slant,steel,-.164,-.094,.022,.025,.062,24);
   disc(slant,vernier,-.164,-.094,.025,.026,.059,36);
   disc(slant,burnish,-.164,-.094,.026,.032,.029,24);
-  disc(slant,bakelite,-.164,-.094,.032,.044,.026,18);
-  b(slant,zinc,-.162,-.081,.044,.002,.022,.001).rotation.z=-.22;
+  disc(slant,bakelite,-.164,-.094,.032,.047,.026,32);
+  for(let i=0;i<32;i++){
+   const flute=joint(slant,-.164,-.094,.039);flute.rotation.z=i*Math.PI/16;
+   b(flute,housing,0,.026,0,.0024,.002,.013)
+  }
+  disc(slant,burnish,-.164,-.094,.047,.048,.022,30);
+  disc(slant,steel,-.164,-.094,.048,.0488,.0051,14);
+  disc(slant,seal,-.164,-.094,.0488,.049,.0029,6);
+  for(let k=0;k<=24;k++){
+   const strip=joint(slant,-.164,-.094,.0264);
+   strip.rotation.z=(k-12)*Math.PI/15;
+   b(strip,zinc,0,.048,0,k%6?.00057:.00137,k%6?.0046:.008,.00064)
+  }
+  b(slant,zinc,-.161,-.081,.048,.002,.022,.001).rotation.z=-.22;
   const patterned=Array.from({length:3},(_,j)=>Array.from({length:5},(_,i)=>[String(j*5+i+1),1,j===2&&i===4?ochre:ivory]));
   keybed(joint(slant,-.02,-.094,.022),patterned,.135,.108,.009,47);
   keybed(joint(slant,.141,-.094,.022),[['<','UP','>','IN'],['SEL','DN','CLR','OUT'],['ON','OFF','PWR','SET']].map(row=>row.map(a=>[a,1,'#434745','#eee9d9'])),.146,.089,.009,41)
@@ -279,6 +434,12 @@ function industrialConsole(p,alternate,wired,{diagnostic,trace,lcd,vernier}){
   b(slant,housing,0,-.099,.014,.563,.161,.012,.001);
   b(slant,bakelite,0,-.099,.022,.549,.148,.005,.0013);
   const main=[codes[0].slice(0,12),codes[1].slice(0,12),codes[2].slice(0,12),codes[3].slice(0,12),['ALT','CTL',[' ',6],'FN','<','>','END']];
+  for(const s of sides){
+    b(slant,burnish,0,-.099+s*.066,.027,.483,.006,.007,.00083);
+    b(slant,burnish,s*.23,-.099,.028,.005,.127,.008,.00075);
+    fixing(slant,s*.25,-.099+s*.052,.0245,.0039)
+  }
+  b(slant,burnish,.129,-.099,.028,.008,.127,.008,.0008);
   keybed(joint(slant,-.054,-.099,.0245),main,.331,.122,.009,49);
   keybed(joint(slant,.185,-.099,.0245),[['IN','-','+'],['7','8','9'],['4','5','6'],['1','2','3'],['0','.','E']],.082,.122,.009,50)
  }
@@ -293,9 +454,22 @@ function industrialConsole(p,alternate,wired,{diagnostic,trace,lcd,vernier}){
   b(p,enamel,0,3.249,.149,.458,.165,.009,.001);
   for(const k of sides)for(const j of sides)fixing(p,k*.212,3.249+j*.071,.154)
  }else{
-  let path=[[.16,.889,.027],[.145,.761,-.028],[.056,.657,-.101],[0,.652,-.184],[0,.779,-.237]];
-  for(let i=1;i<path.length;i++)pipe(p,seal,path[i-1],path[i],.012,8);
-  b(p,zinc,0,.774,-.252,.184,.236,.067,.002)
+  disc(back,seal,-.16,.873,0,.004,.042,18);
+  disc(back,zinc,-.16,.873,.004,.021,.032,6);
+  disc(back,bakelite,-.16,.873,.02,.048,.021,16);
+  operatorLead(p,seal,[[.16,.873,-.036],[.16,.873,-.063],[.144,.829,-.097],[.051,.657,-.116],[.006,.62,-.165],[0,.614,-.218],[0,.631,-.252],[0,.67,-.252]],.012,10);
+  b(p,zinc,0,.774,-.252,.184,.236,.067,.002);
+  const trunk=joint(p,0,.774,-.2855,Math.PI);
+  b(trunk,seal,0,0,.001,.18,.23,.0025);
+  b(trunk,powder,0,0,.004,.176,.226,.0035,.00075);
+  for(const s of sides)for(const k of sides)fixing(trunk,s*.075,k*.101,.006,.0054);
+  propLabel46(trunk,'power',0,.032,.006,.142,.042);
+  pipe(p,burnish,[0,.64,-.252],[0,.658,-.252],.023,6);
+  for(const s of sides){
+    b(p,steel,s*.076,.698,-.097,.018,.019,.246,.0012);
+    b(p,steel,s*.076,.674,.017,.024,.091,.009,.0007);
+    fixing(back,-s*.076,.645,-.002,.005)
+  }
  }
 }
 
@@ -336,10 +510,7 @@ function shutterKit(kit){
     g.fillStyle='#191e22';g.fillRect(57,y,398,208);
     g.fillStyle='#798491';g.fillRect(60,y+3,392,202);
     g.fillStyle=top;g.fillRect(63,y+6,386,196);
-    for(const a of [87,421])for(const v of [31,174]){
-     g.fillStyle='#222630';g.beginPath();g.arc(a,y+v,5,0,Math.PI*2);g.fill();
-     g.fillStyle='#777978';g.beginPath();g.arc(a,y+v,3.8,0,Math.PI*2);g.fill()
-    }
+    // Folded service plates and their recessed fasteners are part of the skin.
    }
    speckle(g,w,h,9780+sign*317);
    for(let j=0;j<2;j++){
@@ -350,21 +521,60 @@ function shutterKit(kit){
   });
   const P=[],T=[],U=[],I=[],C=[];
   function quad(a,c,d,e,tone=1){
-   const pts=[a,c,d,e],id=P.length/3,normal=unit(cross(sub3(c,a),sub3(d,a)));
+   // Half-depth relief above the 7 mm stamping clears the narrowest throat.
+   const pts=[a,c,d,e].map(([x,y,z])=>[x,y,z>.007?.007+(z-.007)*.5:z]);
+   const id=P.length/3,normal=unit(cross(sub3(pts[1],pts[0]),sub3(pts[2],pts[0])));
    for(const v of pts){P.push(...v);T.push(...normal);U.push(.5+v[0]/.813,.5+v[1]/2.38);C.push(tone,tone,tone)}
    I.push(id,id+1,id+2,id,id+2,id+3)
   }
-  const X=[-.4065,-.316,-.308,.308,.316,.4065],Y=[-1.19,-1.016,-1.006,-.644,-.635,.631,.641,1.012,1.022,1.19];
+  const X=[-.4065,-.316,-.308,.308,.316,.4065],Y=[-1.185,-1.016,-1.006,-.644,-.635,.631,.641,1.012,1.022,1.185];
   let vertex=(i,j)=>[X[i],Y[j],(i===2||i===3)&&(j===2||j===3||j===6||j===7)?.0035:.007];
   for(let j=0;j<Y.length-1;j++)for(let i=0;i<X.length-1;i++)
     quad(vertex(i,j),vertex(i+1,j),vertex(i+1,j+1),vertex(i,j+1));
+  // Pressings use the same material/UV field as the leaf, so no additional
+  // dynamic draws are needed for the formed flanges, bolts or finger pull.
+  const rect=(x,y,w,h,z)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[x+u*w*.5,y+v*h*.5,z]);
+  const circle=(x,y,r,z)=>Array.from({length:8},(_,k)=>[x+r*Math.cos(k*Math.PI/4),y+r*Math.sin(k*Math.PI/4),z]);
+  const bead=(a,c,tone)=>{
+   for(let j=0;j<a.length;j++){
+    const k=(j+1)%a.length;quad(a[j],a[k],c[k],c[j],tone)
+   }
+  };
+  const button=(x,y,z,r)=>{
+   const a=circle(x,y,r,z),b=circle(x,y,r*.84,z+.0017),c=circle(x,y,r*.39,z+.0017),d=circle(x,y,r*.33,z+.0005);
+   bead(a,b,.69);bead(b,c,1.77);bead(c,d,.17);
+   for(let i=0;i<8;i+=2)quad(d[i],d[i+1],d[(i+2)%8],[x,y,z+.0005],.15)
+  };
+  for(const y of [-.825,.8265]){
+   const a=rect(0,y,.594,.331,.0035),b=rect(0,y,.592,.329,.005),c=rect(0,y,.582,.319,.005);
+   bead(a,b,.48);bead(b,c,1.32);quad(...c,.98);
+   for(const k of [-1,1])for(const j of [-1,1])button(.267*k,y+.134*j,.005,.009);
+  }
+  // Carriage pivot and axle plates sit below the guide, inside the pocket.
+  for(const x of [-.242,.242]){
+   const a=rect(x,1.121,.118,.081,.007),b=rect(x,1.121,.113,.077,.0108);
+   bead(a,b,.61);quad(...b,1.42);button(x,1.127,.0108,.026);
+   for(const k of [-1,1])button(x+.042*k,1.096,.0108,.0068)
+  }
+  const pullX=sign*-.291,pullY=-.478;
+  const outer=rect(pullX,pullY,.165,.086,.007),lip=rect(pullX,pullY,.16,.081,.013),inner=rect(pullX,pullY,.128,.057,.013),bowl=rect(pullX,pullY,.12,.05,.0075);
+  bead(outer,lip,.72);bead(lip,inner,1.84);bead(inner,bowl,.42);quad(...bowl,.135);
+  for(const t of [-1,1])button(pullX+.072*t,pullY,.013,.0046);
+  const a=rect(pullX,pullY+.016,.129,.015,.008),c=rect(pullX,pullY+.016,.126,.012,.0134);
+  bead(a,c,1.12);quad(...c,2.1);
   const face=geom(P,T,U,I).setAttribute('color',new Attribute(C,3));
   faces.set(id+sign,[face,print]);p.add(new Mesh(face,print))
  }
  const legend=art(384,720,(g,w,h)=>{
   g.fillStyle='#93938b';g.fillRect(0,0,w,h);
   label(g,'ACCESS     CONTROL',192,50,27,'#272825',296);
-  label(g,'CARD       /       PIN',192,426,19,'#252525',238);
+  label(g,'CARD   /   PIN',192,439,20,'#252525',189);
+  // Contactless target, status lock/unlock pictograms and service ID.
+  g.strokeStyle='#282921';g.lineWidth=3.6;
+  for(let i=0;i<3;i++){g.beginPath();g.arc(44,435,7+i*7,-.82,.82);g.stroke()}
+  g.fillStyle='#222522';g.fillRect(306,434,22,17);g.strokeRect(310,422,14,16);
+  g.fillStyle='#93938b';g.fillRect(316,438,3,7);
+  for(let i=0;i<29;i++){g.fillStyle='#343431';g.fillRect(135+4*i,600,i%3+1,19)}
   label(g,'LOCK',98,569,21,'#22231e');label(g,'OVERRIDE',270,569,21,'#22231e');
   label(g,'S E C U R I T Y     •     2 8',192,656,16,'#292929');
   g.fillStyle='#30332f';g.fillRect(54,73,276,2);g.fillRect(54,631,276,2);
@@ -380,20 +590,48 @@ function shutterKit(kit){
   b(q,seal,0,.048,.03,.13,.13,.008,.001);
   b(q,bakelite,0,.048,.042,.127,.127,.021,.002);
   b(q,housing,0,.048,.053,.122,.121,.002,.001);
-  for(let i=0;i<4;i++)b(q,bakelite,-.049+i*.014,.099,.054,.011,.002,.001);
+  // Hooded swipe throat, two raised cheeks and a recessed black channel.
+  b(q,seal,.002,-.019,.032,.107,.014,.011,.001);
+  for(const k of [-1,1]){
+   b(q,bakelite,.002,-.019+k*.0042,.038,.105,.0043,.014,.00055);
+   b(q,zinc,.002,-.019+k*.0031,.0446,.097,.0012,.0013,.00024)
+  }
+  for(const k of [-1,1])fixing(q,.054*k,.001,.054,.0026);
+  // Sounder port and bezel around the twelve discrete numbered caps.
+  for(let i=0;i<5;i++){
+   const x=-.048+i*.007;
+   b(q,seal,x,.099,.0545,.0033,.0108,.0012,.00023);
+   b(q,burnish,x,.104,.0551,.0033,.0015,.0006)
+  }
+  for(const k of [-1,1])b(q,burnish,.0393*k,.042,.055,.002,.096,.003,.0004);
+  for(const k of [-1,1])b(q,burnish,0,.04+k*.05,.055,.077,.0018,.003,.0005);
+  // Locator pip on the central key.
+  disc(q,enamel,0,.044,.06115,.06185,.00124,10);
   b(q,seal,0,.04,.055,.076,.097,.003,.0006);
   keybed(joint(q,0,.04,.0565),['123','456','789','*0#'].map(row=>[...row].map(c=>[c,1,'#414342','#f0efdd'])),.071,.093,.005,59);
-  disc(q,seal,.047,.099,.053,.054,.0055);
-  disc(q,lamp,.047,.099,.054,.056,.0037);
+  disc(q,seal,.047,.099,.053,.055,.0062,18);
+  disc(q,steel,.047,.099,.055,.056,.005,18);
+  disc(q,lamp,.047,.099,.056,.0574,.0037,18);
+  disc(q,lamp,.047,.099,.0574,.058,.0031,18);
+  for(const x of [-.057,.057])fixing(q,x,.109,.054,.0027);
   disc(q,burnish,-.04,-.058,.026,.03,.016,24);
   disc(q,steel,-.04,-.058,.03,.033,.0144,24);
-  disc(q,lamp,-.04,-.058,.033,.037,.0109,24);
+  disc(q,seal,-.04,-.058,.033,.0341,.0129,24);
+  disc(q,lamp,-.04,-.058,.0341,.0367,.0109,24);
+  disc(q,lamp,-.04,-.058,.0367,.0375,.0094,24);
   disc(q,seal,.033,-.058,.026,.029,.017,20);
   disc(q,steel,.033,-.058,.029,.037,.015,24);
   disc(q,burnish,.033,-.058,.037,.0374,.011,20);
   disc(q,zinc,.033,-.058,.0374,.038,.0095,24);
   b(q,seal,.033,-.058,.0385,.0029,.013,.001);
   b(q,seal,.031,-.055,.0386,.003,.003,.001);
+  b(q,seal,.0351,-.0603,.0386,.0023,.0029,.001);
+  for(const k of [-1,1])b(q,seal,.033+.012*k,-.058,.0374,.0018,.0036,.0006);
+  b(q,burnish,0,.157,.002,.047,.009,.038,.0009);
+  for(const y of [.191,1.12]){
+   pipe(q,seal,[0,y,.002],[0,y+.008,.002],.0138,12);
+   for(let i=0;i<3;i++)pipe(q,zinc,[0,y+i*.003,.002],[0,y+i*.003+.0013,.002],.0145,14)
+  }
   pipe(q,zinc,[0,.159,.002],[0,1.168,.002],.0115);
   for(const y of [.162,1.129])pipe(q,burnish,[0,y,.002],[0,y+.031,.002],.016,6);
   for(const y of [.357,.895]){
@@ -401,13 +639,23 @@ function shutterKit(kit){
    for(const a of [-1,1])fixing(q,a*.018,y,.016,.0024)
   }
   b(q,burnish,0,1.206,0,.102,.093,.056,.0016);
-  b(q,zinc,0,1.206,.031,.097,.087,.007,.0008)
+  b(q,seal,0,1.206,.028,.1,.091,.002);
+  b(q,zinc,0,1.206,.031,.097,.087,.007,.0008);
+  for(const k of [-1,1])for(const h of [-1,1])fixing(q,k*.04,1.206+h*.035,.0345,.0034)
  }
  function threshold(p,z){
   b(p,seal,0,.004,z,1.918,.013,.227,.0008);
   const tread=joint(p,0,.012,z);tread.rotation.x=-Math.PI*.5;
   decal(tread,stripe,0,0,0,1.899,.207);
-  for(let k of [-1,1])b(p,zinc,0,.013,z+k*.108,1.91,.004,.008)
+  for(let k of [-1,1]){
+   b(p,zinc,0,.013,z+k*.108,1.91,.004,.008,.00072);
+   b(p,burnish,0,.008,z+k*.112,1.913,.007,.013,.0007);
+   for(const x of [-.882,-.516,0,.516,.882]){
+    pipe(p,burnish,[x,.012,z+k*.092],[x,.013,z+k*.092],.0082,10);
+    pipe(p,steel,[x,.013,z+k*.092],[x,.014,z+k*.092],.0068,10);
+    b(p,seal,x,.0142,z+k*.092,.009,.0006,.0019).rotation.y=x*3+k*.86
+   }
+  }
  }
  return {skin,reader,threshold,stripe}
 }

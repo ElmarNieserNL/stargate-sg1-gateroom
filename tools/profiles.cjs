@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url'),assert=require('node:assert/strict');
-const source=fs.readFileSync('outputs/Stargate-Command-v4.0.html','utf8');
+const source=fs.readFileSync('outputs/Stargate-Command-v4.6.html','utf8');
 const builds=[['ProBook-Balanced',2,1920,true],['ProBook-Native',1,1920,false],['RTX5090-Ultra',4,3840,false]];
 const folder='outputs/profiles-v4/';
 fs.mkdirSync(folder,{recursive:true});

@@ -89,19 +89,25 @@ function makeBulkheads(root){
   const lamp=mat(0x886650,.03,.24,0xf68128,3),inset=i?.12:.38;
   for(const k of [-1,1]){
    const leaf=joint(hub,0,0,0);leaf.userData.dynamic=true;parts.push([leaf,k]);
-   b(leaf,body,k*.422,1.207,0,.834,2.4,.136,.002);
-   b(leaf,seal,k*.0045,1.203,0,.009,2.39,.146,.0009);
+   b(leaf,body,k*.422,1.207,0,.834,2.378,.136,.002);
+   b(leaf,seal,k*.0045,1.207,0,.009,2.375,.146,.0009);
    for(const j of [-1,1]){
     let face=joint(leaf,k*.423,1.207,j*.068,j===1?0:Math.PI);
     skin(face,id,j*k);
-    b(face,burnish,k*j*.404,0,.006,.02,2.38,.009,.001)
+    b(face,burnish,k*j*.404,0,.006,.02,2.37,.009,.001)
    }
-   b(hub,cement,k*1.173,1.56,-inset+.078,.615,3.18,.144);
-   b(hub,seal,k*.884,1.209,(-inset+.08)/2,.095,2.42,inset+.151);
-   b(hub,burnish,k*.842,1.21,-(inset-.068)/2,.028,2.39,inset+.14);
-   b(hub,steel,k*.835,1.21,-inset+.025,.031,2.39,.049);
-   b(hub,housing,k*1.36,1.21,.097,1.03,2.43,.013);
-   b(hub,housing,k*1.36,1.21,-.097,1.03,2.43,.013);
+   // The two hollow pockets end in rubber buffers beyond the retracted panel.
+   // Their inner skins are 180 mm apart. A 157.7 mm leaf envelope
+   // clears even the 160 mm throat. Close the end, not the mouth.
+   b(hub,cement,k*1.794,1.206,(-inset+.108)*.5,.057,2.412,inset+.108);
+   b(hub,seal,k*1.757,1.203,0,.022,2.405,.196);
+   b(hub,cement,k*1.27,1.206,(-inset-.108)*.5,.88,2.412,inset-.108);
+   for(const f of [-1,1]){
+    b(hub,housing,k*1.312,1.206,.099*f,.972,2.412,.018);
+    b(hub,burnish,k*.842,1.208,.097*f,.028,2.389,.018,.0007);
+    b(hub,seal,k*.831,1.206,.09*f,.027,2.387,.009,.0008);
+    b(hub,steel,k*.825,1.206,.10*f,.013,2.38,.014,.0008)
+   }
    for(const j of [1,-1]){
     const roomSide=!i&&j>0;
     const cover=joint(hub,k*1.435,1.21,j===1?.108:-(i?.122:.383),j===1?0:Math.PI);
@@ -117,19 +123,44 @@ function makeBulkheads(root){
    }
   }
   b(hub,cement,0,2.785,-inset+.079,2.912,.77,.145);
-  b(hub,housing,0,2.457,-inset*.5,1.82,.12,inset+.21);
+  b(hub,housing,0,2.461,-inset*.5,1.82,.12,inset+.21);
   b(hub,steel,0,.003,-inset*.5+.03,1.74,.01,inset+.28);
   for(let j=0;j<4;j++)b(hub,seal,0,.009,.05-j*.056,1.68,.005,.014);
+  // Flush tread at the passage edge, clear of the sliding panel guides.
+  const lip=-inset-.059;
+  b(hub,seal,0,.009,lip,1.68,.003,.085);
+  b(hub,zinc,0,.011,lip,1.676,.003,.072);
+  for(const s of [-1,1])b(hub,burnish,0,.013,lip+s*.011,1.547,.002,.006);
+  for(const x of [-.80,-.403,.403,.80])pipe(hub,steel,[x,.012,lip],[x,.015,lip],.012,8);
   for(const j of [1,-1]){
    const side=joint(hub,0,0,j>0?.019:-inset,j===1?0:Math.PI);
    const fromChamber=!i&&j>0;
    for(const k of [-1,1]){
     const x=k*.944;
-    b(side,housing,x,1.21,.085,.207,2.422,.183,.002);
+    const rear=j>0?.072:-.016;
+    b(side,housing,x,1.21,(rear+.1765)*.5,.207,2.422,.1765-rear,.002);
     b(side,burnish,x,1.21,.179,.19,2.422,.009,.0009);
     b(side,steel,k*.852,1.21,.186,.018,2.413,.011,.0008);
     b(side,seal,k*1.037,1.21,.186,.011,2.413,.012,.0008);
-    if(!fromChamber)b(side,stripe,k*.928,.622,.185,1.183,.126,.004).rotation.z=Math.PI*k/2;
+    // Flush photoeye, lens recess and cage at two different beam heights.
+    for(const y of [.296,.957]){
+     b(side,seal,k*.875,y,.191,.047,.077,.013,.0011);
+     b(side,zinc,k*.875,y,.2,.043,.073,.008,.001);
+     b(side,housing,k*.875,y,.205,.035,.044,.005,.001);
+     disc(side,burnish,k*.875,y,.207,.211,.014,14);
+     disc(side,seal,k*.875,y,.211,.212,.0105,16);
+     disc(side,steel,k*.875,y,.212,.2127,.0064,16);
+     disc(side,kit.bakelite,k*.875,y,.2127,.213,.005,16);
+     for(const a of [-1,1])fixing(side,k*.875,y+a*.029,.204,.0036)
+    }
+    // The recessed runners and their backing strips stop just outside
+    // the swept volume of each moving leaf, on both sides of the pocket.
+    b(side,seal,k*.837,1.205,.122,.025,2.393,.114);
+    b(side,zinc,k*.829,1.205,.151,.012,2.388,.024,.001);
+    b(side,steel,x,.056,.195,.211,.098,.021,.0017);
+    b(side,seal,x,.105,.195,.208,.006,.02);
+    for(const dx of [-.074,.074])disc(side,zinc,x+dx,.059,.205,.211,.009,6);
+    if(!fromChamber)b(side,stripe,k*.928,.666,.185,1.096,.126,.004).rotation.z=Math.PI*k/2;
     for(const y of [.13,.56,1.054,1.512,1.945,2.327]){
      let a=k*1.012;
      disc(side,burnish,a,y,.183,.186,.014);
@@ -143,12 +174,41 @@ function makeBulkheads(root){
      for(const m of [-1,1])b(side,zinc,x,2.478+m*.011,.224,.128,.002,.003)
     }
    }
+   // Guide wheels sit outside the moving panel width.
+   for(const sign of [-1,1]){
+    const x=sign*.765;
+    b(side,seal,x,2.327,.133,.127,.097,.022,.0016);
+    b(side,zinc,x,2.327,.153,.117,.086,.02,.0015);
+    disc(side,seal,x,2.327,.163,.17,.036,20);
+    disc(side,burnish,x,2.327,.17,.176,.03,20);
+    disc(side,steel,x,2.327,.176,.18,.021,18);
+    disc(side,seal,x,2.327,.18,.181,.012,16);
+    disc(side,zinc,x,2.327,.181,.186,.01,6);
+    for(const k of [-1,1])fixing(side,x+.049*k,2.327,.163,.0043);
+    b(side,steel,x,.04,.119,.128,.045,.089,.0016);
+    b(side,seal,x,.063,.12,.128,.006,.088);
+    for(const dx of [-.042,.042])disc(side,burnish,x+dx,.041,.163,.17,.007,6)
+   }
+   b(side,seal,0,2.391,.121,1.66,.025,.106);
+   for(const z of [.084,.158])b(side,steel,0,2.382,z,1.657,.016,.018);
+   b(side,zinc,0,2.377,.172,1.664,.012,.014,.0008);
+   b(side,burnish,0,2.366,.169,1.661,.012,.007);
+   for(const z of [.1,.132]){
+    b(side,burnish,0,.008,z,1.68,.005,.027);
+    b(side,zinc,0,.011,z,1.68,.003,.022,.0005);
+    b(side,steel,0,.013,z,1.673,.0017,.005);
+    for(const x of [-.625,-.245,.245,.625])pipe(side,seal,[x,.0125,z],[x,.014,z],.005,6)
+   }
+   for(const k of [-1,1]){
+    b(side,burnish,.756*k,2.369,.118,.138,.027,.059,.002);
+    disc(side,zinc,.756*k,2.369,.147,.154,.009,6)
+   }
    if(fromChamber){
-    b(side,burnish,0,2.452,.09,2.099,.103,.188,.0017);
+    b(side,burnish,0,2.454,.09,2.099,.103,.188,.0017);
     b(side,zinc,0,2.41,.185,2.096,.016,.009,.0007);
     threshold(side,.279);
    }else{
-    b(side,housing,0,2.477,.1,1.702,.157,.176,.0017);
+    b(side,housing,0,2.48,.1,1.702,.157,.176,.0017);
     b(side,steel,0,2.417,.197,1.71,.021,.027,.0009);
     const plate=art(1024,106,(g,w,h)=>{
      g.fillStyle='#252d32';g.fillRect(0,0,w,h);g.fillStyle=i?'#366456':'#81362c';g.fillRect(0,0,164,h);
@@ -157,6 +217,15 @@ function makeBulkheads(root){
     decal(side,plate,0,2.484,.1885,1.018,.106);
     b(side,ivory,0,2.558,.187,1.12,.011,.017)
    }
+   // The pocket is deeper on the corridor side. Bring the mounting plate
+   // forward from its actual surface, including the two conduit clips.
+   const back=j===1?.108-.019+.022:(i?.122:.383)-inset+.022;
+   b(side,seal,1.254,1.321,(back+.122)/2,.217,.378,.122-back,.0015);
+   b(side,steel,1.254,1.321,.126,.212,.374,.010,.0015);
+   for(const k of [-1,1])for(const d of [-1,1])
+    disc(side,zinc,1.254+.091*k,1.321+.173*d,.131,.138,.006,6);
+   for(const y of [1.678,2.216,2.527])
+    b(side,burnish,1.254,y,(back+.136)/2,y>2.5?.083:.042,y>2.5?.078:.015,.136-back);
    reader(side,lamp)
   }
   return (a,t)=>{

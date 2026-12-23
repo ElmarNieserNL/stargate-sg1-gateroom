@@ -1,0 +1,460 @@
+[
+ {
+  "name": "B01",
+  "position": [
+   0.019,
+   7.177,
+   17.785
+  ],
+  "target": [
+   0.023,
+   5.989,
+   16.213
+  ],
+  "fov": 66,
+  "doors": [
+   0,
+   0
+  ],
+  "age": -1,
+  "iris": 0
+ },
+ {
+  "name": "R47",
+  "position": [
+   2.147,
+   2.795,
+   19.388
+  ],
+  "target": [
+   1.241,
+   2.536,
+   19.952
+  ],
+  "fov": 66,
+  "doors": [
+   0,
+   0
+  ],
+  "age": -1,
+  "iris": 0
+ },
+ {
+  "name": "R46",
+  "position": [
+   3.037,
+   2.777,
+   18.894
+  ],
+  "target": [
+   3.892,
+   3.159,
+   19.902
+  ],
+  "fov": 66,
+  "doors": [
+   0,
+   0
+  ],
+  "age": -1,
+  "iris": 0
+ },
+ {
+  "name": "R28",
+  "position": [
+   -1.507,
+   2.093,
+   17.014
+  ],
+  "target": [
+   -2.032,
+   1.699,
+   17.71
+  ],
+  "fov": 66,
+  "doors": [
+   0,
+   0
+  ],
+  "age": -1,
+  "iris": 0
+ },
+ {
+  "name": "CRT • front",
+  "position": [
+   -0.979,
+   2.218,
+   15.46
+  ],
+  "target": [
+   -1.211,
+   2.121,
+   15.066
+  ],
+  "fov": 59,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Lijntoestel",
+  "position": [
+   -0.866,
+   2.185,
+   15.151
+  ],
+  "target": [
+   -0.733,
+   1.959,
+   14.861
+  ],
+  "fov": 49,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Toetsenbord",
+  "position": [
+   -1.102,
+   2.214,
+   15.488
+  ],
+  "target": [
+   -1.208,
+   1.911,
+   15.307
+  ],
+  "fov": 51,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Iris-scanner",
+  "position": [
+   0.774,
+   2.256,
+   15.448
+  ],
+  "target": [
+   0.617,
+   1.966,
+   15.234
+  ],
+  "fov": 54,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Bureaustoel",
+  "position": [
+   -0.4,
+   1.619,
+   16.3
+  ],
+  "target": [
+   -1.235,
+   1.611,
+   15.65
+  ],
+  "fov": 64,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Schakelkast",
+  "position": [
+   -15.581,
+   1.529,
+   7.655
+  ],
+  "target": [
+   -16.29,
+   1.33,
+   7.82
+  ],
+  "fov": 54,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Deurmechanisme",
+  "position": [
+   -3.815,
+   1.339,
+   7.925
+  ],
+  "target": [
+   -4.3,
+   1.35,
+   7.656
+  ],
+  "fov": 51,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Leidingwerk",
+  "position": [
+   -12.67,
+   1.652,
+   6.32
+  ],
+  "target": [
+   -11.151,
+   1.37,
+   6.015
+  ],
+  "fov": 62,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Brandblusser",
+  "position": [
+   0.825,
+   2.057,
+   17.64
+  ],
+  "target": [
+   0.596,
+   1.916,
+   18.555
+  ],
+  "fov": 59,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "Dossierbak",
+  "position": [
+   2.635,
+   2.306,
+   15.275
+  ],
+  "target": [
+   2.786,
+   2.05,
+   14.699
+  ],
+  "fov": 49,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 1
+ },
+ {
+  "name": "CRT • signaal en voeding",
+  "position": [
+   -0.99,
+   2.256,
+   14.303
+  ],
+  "target": [
+   -1.242,
+   2.109,
+   14.62
+  ],
+  "fov": 57,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 3
+ },
+ {
+  "name": "CRT • signaal en voeding",
+  "position": [
+   -0.99,
+   2.256,
+   14.303
+  ],
+  "target": [
+   -1.242,
+   2.109,
+   14.62
+  ],
+  "fov": 57,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 5
+ },
+ {
+  "name": "CRT • signaal en voeding",
+  "position": [
+   -0.99,
+   2.256,
+   14.303
+  ],
+  "target": [
+   -1.242,
+   2.109,
+   14.62
+  ],
+  "fov": 57,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 6
+ },
+ {
+  "name": "CRT • signaal en voeding",
+  "position": [
+   -0.99,
+   2.256,
+   14.303
+  ],
+  "target": [
+   -1.242,
+   2.109,
+   14.62
+  ],
+  "fov": 57,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 7
+ },
+ {
+  "name": "CRT • front",
+  "position": [
+   -0.979,
+   2.218,
+   15.46
+  ],
+  "target": [
+   -1.211,
+   2.121,
+   15.066
+  ],
+  "fov": 59,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 2
+ },
+ {
+  "name": "Lijntoestel",
+  "position": [
+   -0.866,
+   2.185,
+   15.151
+  ],
+  "target": [
+   -0.733,
+   1.959,
+   14.861
+  ],
+  "fov": 49,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 2
+ },
+ {
+  "name": "Bedieningspaneel",
+  "position": [
+   -3.457,
+   1.46,
+   5.776
+  ],
+  "target": [
+   -4.058,
+   1.291,
+   5.655
+  ],
+  "fov": 51,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 2
+ },
+ {
+  "name": "Bureau",
+  "position": [
+   -0.024,
+   1.44,
+   16.065
+  ],
+  "target": [
+   -0.785,
+   1.65,
+   15.17
+  ],
+  "fov": 59,
+  "age": 11,
+  "iris": 0,
+  "doors": [
+   0,
+   0
+  ],
+  "inspect": 2
+ }
+]

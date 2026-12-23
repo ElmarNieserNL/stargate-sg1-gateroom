@@ -32,7 +32,7 @@ function opsScreen(root,role){
  const g=c.getContext('2d',{willReadFrequently:true});
  const img=new THREE.CanvasTexture(c);img.colorSpace=THREE.SRGBColorSpace;img.readout=g;
  const material=mat(0xc2cccf,.045,.30,0xf6ffff,1.27);
- material.map=material.emissiveMap=img;
+ material.map=material.emissiveMap=img; if(!clock)material.userData.kind=24;
  const item={role,g,img,material,w:c.width,h:c.height,last:-1,key:'',phase:bank.size*.37};
  bank.set(role,item);return material
 }
@@ -47,7 +47,14 @@ function operatorKeyboard(root,parent,x,y,z,cozy=false){
   const skin=mat(0xdad7c7,.018,.524),recess=mat(0x514f48,.02,.68);
   skin.userData.kind=20;
   const lamp=mat(0x6a8b4c,.057,.27,0xa4eb62,.73);
-  bank={skin,recess,lamp};opsKeys.set(root,bank)
+  const c=document.createElement('canvas');c.width=512;c.height=64;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#484a44';ctx.fillRect(0,0,512,64);
+  ctx.fillStyle='#eeede0';ctx.font='bold 34px Arial';ctx.textAlign='center';
+  ['NUM','CAPS','SCROLL'].forEach((a,i)=>ctx.fillText(a,86+i*170,44,154));
+  const legends=mat(0xffffff,.01,.58);
+  legends.map=new THREE.CanvasTexture(c);legends.map.colorSpace=THREE.SRGBColorSpace;
+  bank={skin,recess,lamp,legends,profiles:new Map()};opsKeys.set(root,bank)
  }
  if(!bank[+cozy]){
   const keys=[],pitch=.01905;
@@ -70,58 +77,104 @@ function operatorKeyboard(root,parent,x,y,z,cozy=false){
   row(19.1,1.58,['Num','/','*','-']);row(19.1,2.58,['7','8','9',['+',1,2]]);
   row(19.1,3.58,['4','5','6']);row(19.1,4.58,['1','2','3',['Enter',1,2]]);
   row(19.1,5.58,[['0',2],'.']);
-  const c=document.createElement('canvas');c.width=1536;c.height=512;
-  const g=c.getContext('2d');
-  g.fillStyle='#777468';g.fillRect(0,0,1536,512);
-  const P=[],T=[],U=[],I=[];
+  // Shared master and distant board. A regular crown grid resolves a real
+  // cylindrical scoop all the way to both lips, including the long keys.
+  const buffer=()=>({p:[],n:[],u:[],i:[]});
+  const coarse=buffer(),near=buffer(),worn=buffer();
+  const width=1920,height=560;
+  const c=document.createElement('canvas');c.width=width;c.height=height;
+  const g=c.getContext('2d');g.fillStyle='#777468';g.fillRect(0,0,width,height);
+  const seat=[];
   for(const {a,w,h,col,r} of keys){
-   const mod=a.length>1&&!a.startsWith('F')||a==='Esc'||col>19&&r<2||a==='+'||col>15&&col<19;
-   const X=col*64,Y=r*64,W=w*64,H=h*64;
+   const mod=(a.length>1&&!a.startsWith('F')||a==='Esc'||col>19&&r<2||a==='+'||col>15&&col<19);
+   const X=Math.round(col*80),Y=Math.round(r*80),W=w*80,H=h*80;
    const shift='1234567890-='.indexOf(a);
    const upper=r===1.58&&shift>=0&&col<15?'!@#$%^&*()_+'[shift]:'';
    g.fillStyle=mod?'#a29f93':'#d7d4ca';g.fillRect(X+1,Y+1,W-2,H-2);
-   g.fillStyle=mod?'#b4b1a7':a===''||a==='Y'||a==='N'?'#dcd7ca':'#e9e5d9';
-   g.fillRect(X+5,Y+5,W-10,H-10);
-   g.fillStyle='#272720';g.textAlign='left';g.textBaseline='top';
-   if(upper){g.font='600 19px Arial';g.fillText(upper,X+12,Y+8)}
-   g.font='600 '+(a.length>1?17:23)+'px Arial';g.fillText(a,X+12,Y+(upper?32:11),W-22);
+   g.fillStyle=mod?'#b9b6aa':a===''||a==='Y'||a==='N'?'#ddd9c6':'#ece9dc';
+   g.fillRect(X+6,Y+6,W-12,H-12);
+   g.fillStyle='#161710';g.textAlign='left';g.textBaseline='top';
+   if(upper){g.font='600 25px Arial';g.fillText(upper,X+17,Y+14)}
+   if(col>19&&r>2&&a.length===1){
+    const nav=['Ins','End','\u2193','PgDn','\u2190','','\u2192','Home','\u2191','PgUp'][+a]||'';
+    g.font='600 19px Arial';g.fillText(nav,X+14,Y+H-29,W-26)
+   }
+   if((r===3.58&&([4.75,7.75].includes(col)||Math.abs(col-20.1)<.01)))seat.push([(col+w*.5-11.55)*pitch,r]);
+   const two={Print:'SysRq',Pause:'Break',Num:'Lock',Scroll:'Lock'}[a];
+   if(two){g.font='600 18px Arial';g.fillText(two,X+16,Y+43,W-31)}
+   g.font='600 '+(a.length>1?(w>1?21:19):30)+'px Arial';
+   if(col>15&&col<19&&r>=4){g.font='bold 43px Arial';g.fillText(a,X+18,Y+18,W-32)}
+   else g.fillText(a,X+16,Y+(upper?40:two||col>19?15:21),W-31);
    const cx=(col+w*.5-11.55)*pitch;
    const cy=r===0?.057:.0175-(r+(h-1)*.5-1.58)*pitch;
    const A=w*pitch*.5-.00077,B=h*pitch*.5-.00085;
-   const u=A-.0021,v=B-.002,bend=.00041*(r-3.1)*(r-3.1),ang=(r-3)*-.042;
-   const top=.0235+bend,round=.0009;
-   const rim=[[-u+round,-v],[u-round,-v],[u,-v+round],[u,v-round],[u-round,v],[-u+round,v],[-u,v-round],[-u,-v+round]];
-   let k=P.length/3;
-   P.push(cx,cy,top-.00047);T.push(...unit([0,-ang,1]));U.push((X+W/2)/1536,1-(Y+H/2)/512);
-   for(const [m,n] of rim){
-    P.push(cx+m,cy+n,top+n*ang);T.push(...unit([-.095*m/u,-.068*n/v-ang,1]));
-    U.push((X+W/2+(W/2-3)*m/u)/1536,1-(Y+H/2-(H/2-3)*n/v)/512)
+   const u=A-.00191,v=B-.00182,ang=(r-3)*-.042;
+   const top=.0243+.00043*(r-3.1)*(r-3.1),space=a==='';
+   // The front spacer is rolled outward in Y, all other crowns dish in X.
+   const lift=(m,n)=>space?-.00105*(n/v)**2:.00078*(m/u)**2;
+   function profile(high){
+    const die=buffer(),{p,n:vn,u:st,i}=die;
+    const V=(m,n,z,N,U,V)=>{p.push(m,n,z);vn.push(...N);st.push(U,V)};
+    const tx=high?[-1,-.77,0,.77,1]:[-1,1],ty=high?[-1,-.74,.74,1]:[-1,1];
+    if(space&&high)ty.splice(2,0,-.37,0,.37);
+    const k=p.length/3,ix=tx.length,iy=ty.length;
+    const border=[];
+    for(let b=0;b<iy;b++)for(let d=0;d<ix;d++){
+     let X=tx[d],Y=ty[b],corner=Math.abs(X*Y)===1&&high;
+     let m=X*(u-(corner?.00051:0)),n=Y*(v-(corner?.00051:0));
+     const normal=high?(space?[0,.0021*n/v/v-ang,1]:[-.00156*m/u/u,-ang,1]):[.19*X,.19*Y-ang,1];
+     V(m,n,top+n*ang+lift(m,n),unit(normal),
+       W*.5+(W*.5-8)*m/u,H*.5-(H*.5-8)*n/v);
+     if(b&&d){let q=k+b*ix+d;i.push(q-ix-1,q-ix,q,q-ix-1,q,q-1)}
+    }
+    for(let d=0;d<ix;d++)border.push(d);
+    for(let b=1;b<iy;b++)border.push(b*ix+ix-1);
+    for(let d=ix-2;d>=0;d--)border.push((iy-1)*ix+d);
+    for(let b=iy-2;b>0;b--)border.push(b*ix);
+    const L=border.length;
+    let last=border.map(j=>k+j);
+    for(const rim of (high?[true,false]:[false])){
+     const off=p.length/3;
+     for(const j of border){
+      const X=tx[j%ix],Y=ty[Math.floor(j/ix)],corner=Math.abs(X*Y)===1&&high;
+      const m=X*(u-(corner?.00051:0)),n=Y*(v-(corner?.00051:0));
+      const N=unit([Math.abs(X)===1?X:0,Math.abs(Y)===1?Y:0,rim?.42:.134]);
+      V(m*(rim?1+.00056/u:A/u),n*(rim?1+.00056/v:B/v),
+        rim?top+n*ang+lift(m,n)-.00057:.01338,N,3.8,3.8)
+     }
+     for(let j=0;j<L;j++){
+      const l=(j+1)%L;i.push(off+j,off+l,last[l],off+j,last[l],last[j])
+     }
+     last=border.map((_,j)=>off+j)
+    }
+    return die
    }
-   for(let j=0;j<8;j++)I.push(k,k+j+1,k+(j+1)%8+1);
-   const p=k+1;
-   for(const [m,n] of rim){
-    const dx=m/u,dy=n/v;
-    P.push(cx+m+dx*.00064,cy+n+dy*.00064,top+n*ang-.00059);
-    T.push(...unit([dx,dy,.86]));U.push((X+4.5)/1536,1-(Y+4.5)/512)
+   // Instance one mould per row, footprint and resolution. Fold the
+   // translations and UV offsets into static batches for the room bake.
+   function stamp(dst,high){
+    const id=[r,w,h,high].join('/');
+    if(!bank.profiles.has(id))bank.profiles.set(id,profile(high));
+    const die=bank.profiles.get(id),offset=dst.p.length/3;
+    for(let i=0;i<die.p.length;i+=3)dst.p.push(cx+die.p[i],cy+die.p[i+1],die.p[i+2]);
+    for(let i=0;i<die.u.length;i+=2)dst.u.push((X+die.u[i])/width,1-(Y+die.u[i+1])/height);
+    dst.n.push(...die.n);for(const j of die.i)dst.i.push(offset+j)
    }
-   for(const [m,n] of rim){
-    const dx=m/u,dy=n/v;
-    P.push(cx+dx*A,cy+dy*B,.011);
-    T.push(...unit([dx,dy,.104]));U.push((X+.5)/1536,1-(Y+.5)/512)
-   }
-   for(const id of [p,p+8])for(let j=0;j<8;j++){
-    const a=id+j,b=id+(j+1)%8;
-    I.push(a+8,b+8,b,a+8,b,a)
-   }
+   const burnished=['','Enter','Shift','Backspace','Y','N'].includes(a);
+   stamp(burnished?worn:near,true);stamp(coarse,false)
   }
   const cap=mat(0xfffcf8,.01,.546);cap.userData.kind=20;
   cap.map=new THREE.CanvasTexture(c);cap.map.colorSpace=THREE.SRGBColorSpace;
-  bank[+cozy]={cap,shape:geom(P,T,U,I)}
+  function geometry(o){return geom(o.p,o.n,o.u,o.i)}
+  const polish=mat(0xfffcf8,.01,.439);polish.userData.kind=20;polish.map=cap.map;
+  bank[+cozy]={cap,polish,keyCount:keys.length,shape:geometry(near),worn:geometry(worn),far:geometry(coarse),seat}
  }
- const {cap,shape}=bank[+cozy],{skin,recess,lamp}=bank;
- const deck=new Group();deck.position.set(x,y+.0052,z);deck.rotation.x=-Math.PI*.5+.047;parent.add(deck);
+ const {cap,polish,shape,worn,far,seat}=bank[+cozy],{skin,recess,lamp}=bank;
+ const assembly=new Group();assembly.position.set(x,y,z);assembly.userData.product='keys';parent.add(assembly);
+ const deck=new Group();deck.position.y=.0052;deck.rotation.x=-Math.PI*.5+.047;assembly.add(deck);
  b(deck,recess,0,0,.001,.464,.185,.002,.0008);
- b(deck,skin,0,0,.0073,.466,.19,.012,.0015);
+ b(deck,skin,0,0,.0036,.466,.19,.0046,.00085);
+ b(deck,recess,0,0,.006,.4654,.1894,.001);
+ b(deck,skin,0,0,.0098,.466,.19,.007,.0012);
  const bed=(x,y,w,h)=>b(deck,recess,x,y,.0133,w,h,.0016);
  bed(-.0772,-.0206,.289,.098);bed(.1048,.0068,.059,.042);bed(.1823,-.0206,.079,.098);
  bed(.105,-.051,.059,.04);
@@ -132,15 +185,70 @@ function operatorKeyboard(root,parent,x,y,z,cozy=false){
   b(deck,i===1?lamp:recess,.161+i*.025,.058,.0146,.005,.002,.001)
  }
  bed(.1048,.057,.059,.022);
- for(const sign of [-1,1]){
-  b(deck,recess,sign*.179,.077,-.004,.044,.017,.011,.0006);
-  b(deck,recess,sign*.179,-.08,-.0006,.03,.016,.0018);
+ deck.add(new Mesh(geom([.149,.066,.01355,.223,.066,.01355,.223,.075,.01355,.149,.075,.01355],
+   [0,0,1,0,0,1,0,0,1,0,0,1],[0,0,1,0,1,1,0,1],[0,1,2,0,2,3]),bank.legends));
+ // Kick stands pivot down into the rear pockets. The lower contact pads
+ // are parallel to the desk, independent of the keyboard's upward rake.
+ for(const side of [-1,1]){
+  const X=side*.178;
+  b(deck,recess,X,.076,-.001,.045,.02,.0024,.00046);
+  pipe(deck,skin,[X-.021,.078,-.002],[X+.021,.078,-.002],.0028,10);
+  b(deck,skin,X,.074,-.0052,.035,.010,.0053,.0005);
+  b(assembly,recess,X,.0008,-.074,.032,.0016,.011,.00031);
+  b(assembly,recess,X,.00084,.079,.032,.00168,.013,.00039);
+  for(const yy of [-.082,.074])pipe(deck,recess,[side*.216,yy,-.00075],[side*.216,yy,.0001],.0029,10);
+  for(let j=0;j<3;j++)b(deck,skin,side*.226,.037-j*.035,.01365,.00079,.029,.00079,.00019)
  }
- b(deck,recess,-.194,.077,.014,.025,.014,.0013,.0005);
- for(let i=0;i<5;i++)b(deck,skin,-.194,.073+.002*i,.0149,.021,.0009,.0006);
- b(deck,skin,0,-.085,.0136,.46,.012,.002,.00085);
- b(deck,recess,.035,.075,.0138,.11,.0009,.0008);
- deck.add(new Mesh(shape,cap));
+ // Inset oval product badge. Neutral lettering keeps the prop unbranded.
+ const badge=new Group();deck.add(badge);badge.position.set(-.204,.079,.01335);badge.scale.x=1.84;
+ pipe(badge,recess,[0,0,0],[0,0,.0008],.0078,24);
+ pipe(badge,skin,[0,0,.0008],[0,0,.00115],.0068,24);
+ for(let j=-2;j<=2;j++)b(badge,recess,0,j*.00165,.00129,.009-Math.abs(j)*.0009,.0007,.00029);
+ b(deck,skin,0,-.084,.0136,.46,.012,.002,.00085);
+ for(let i=0;i<3;i++)b(deck,recess,0,-.082-i*.00255,.01459,.441,.00041,.00025);
+ // Six-millimetre rolled rear lip, parting line and end caps.
+ b(deck,skin,0,.088,.0145,.459,.011,.0038,.00088);
+ b(deck,recess,0,.083,.0138,.457,.00071,.00042);
+ for(const [x,r] of seat){
+  const n=-.0046,y=.0175-(r-1.58)*.01905;
+  b(deck,skin,x,y+n,.0243+.00043*(r-3.1)**2+n*(r-3)*-.042+.00018,.0041,.00072,.0004,.00013)
+ }
+ const detail=new Mesh(shape,cap),used=new Mesh(worn,polish),distant=new Mesh(far,cap);
+ detail.userData.propLOD=used.userData.propLOD='near';distant.userData.propLOD='far';
+ deck.add(detail,used,distant);
+}
+
+// One continuous sheath with a transported cross-section. Short bend radii
+// use quadratic turns, preserving the tangent at each connector.
+function operatorLead(parent,m,path,r,n=7,smooth=true){
+ const stations=[path[0]],P=[],N=[],U=[],I=[];
+ for(let i=1;i<path.length-1;i++){
+  const c=path[i];
+  if(!smooth){stations.push(c);continue}
+  const shoulder=p=>{
+   const d=sub3(p,c),k=Math.min(.39,.024/Math.hypot(...d));
+   return c.map((v,j)=>v+d[j]*k)
+  };
+  const a=shoulder(path[i-1]),b=shoulder(path[i+1]);
+  for(let k=0;k<=3;k++){
+   const u=k/3,t=1-u;
+   stations.push(c.map((v,j)=>t*t*a[j]+2*u*t*v+u*u*b[j]))
+  }
+ }
+ stations.push(path[path.length-1]);
+ let up=[0,1,0];
+ stations.forEach((c,j)=>{
+  const d=unit(sub3(stations[Math.min(j+1,stations.length-1)],stations[Math.max(0,j-1)]));
+  if(Math.abs(dot(d,up))>.995)up=Math.abs(d[0])<.9?[1,0,0]:[0,0,1];
+  const x=unit(cross(up,d));up=cross(d,x);
+  for(let i=0;i<n;i++){
+   const a=i*2*Math.PI/n,v=x.map((q,k)=>q*Math.cos(a)+up[k]*Math.sin(a));
+   P.push(...c.map((q,k)=>q+r*v[k]));N.push(...v);U.push(i/n,j/stations.length);
+   const t=n*j+i,w=n*j+(i+1)%n;
+   if(j)I.push(t-n,w-n,w,t-n,w,t)
+  }
+ });
+ parent.add(new Mesh(geom(P,N,U,I),m))
 }
 
 function makeOperations(root){
@@ -390,8 +498,8 @@ function buildOpsStation(root,material){
   face.position.set(x,y,z);p.add(face);return face
  }
  // One printed atlas, shared by key legends, panel legends and service plates.
- const atlas=document.createElement('canvas');atlas.width=atlas.height=1024;
- const g=atlas.getContext('2d');g.fillStyle='#212424';g.fillRect(0,0,1024,1024);
+ const atlas=document.createElement('canvas');atlas.width=1024;atlas.height=1536;
+ const g=atlas.getContext('2d');g.fillStyle='#212424';g.fillRect(0,0,atlas.width,atlas.height);
  const ink=mat(0xe4e5e0,.025,.56,0xffffff,.095);
  ink.map=ink.emissiveMap=new THREE.CanvasTexture(atlas);ink.map.colorSpace=THREE.SRGBColorSpace;
  const labels=new Map();let col=0,row=0;
@@ -399,23 +507,33 @@ function buildOpsStation(root,material){
   const id=[text,tone].join('/'),N=Math.min(16,Math.max(1,Math.ceil(w/h)));
   if(!labels.has(id)){
    if(col+N>16){col=0;row++}
+   if(row>=atlas.height/64)throw Error('Station legend sheet full');
    const [fg,bg]=[['#e3e1cf','#262d30'],['#292b2d','#c8c7b9'],['#292423','#dfaf76'],['#efecdf','#963126']][tone];
    const u=col*64,v=row*64,W=N*64;
    g.fillStyle=bg;g.fillRect(u,v,W,64);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
    g.font='bold 43px Arial';g.fillText(text,u+W/2,v+34,W-13);col+=N;
-   labels.set(id,[(u+3)/1024,1-(v+61)/1024,(u+W-3)/1024,1-(v+3)/1024])
+   labels.set(id,[(u+3)/1024,1-(v+61)/atlas.height,(u+W-3)/1024,1-(v+3)/atlas.height])
   }
   return sheet(p,ink,x,y,z,w,h,...labels.get(id))
  }
  // A bent sheet return on each side supports the inclined fascia. The
  // opening is larger than the tube. Side web vertices run around its YZ outline.
- const housing=group(bay,0,.819,.826);
+ const terminal46=group(bay,0,.819,.826);terminal46.userData.product='dial';
+ const housing=group(terminal46);
  const panelCoat=mat(0xc5c6bf,.039,.517),orangeGel=mat(0xac490e,.04,.205,0xff6532,.44);
  panelCoat.userData.kind=20;ivory.userData.kind=20;light.userData.kind=20;alloy.userData.kind=22;
  b(housing,rubber,0,.006,.087,.522,.012,.563,.0012);
  b(housing,slate,0,.025,.085,.536,.026,.566,.0016);
- b(housing,light,0,.141,-.063,.526,.206,.248,.0019);
- b(housing,panelCoat,0,.247,-.058,.529,.005,.241,.001);
+ b(housing,light,0,.136,-.063,.526,.196,.248,.0019);
+ b(housing,black,0,.234,-.057,.466,.002,.148);
+ // The roof is combed out of one 3 mm folded panel. Deep baffles
+ // under the openings keep the unmodelled CRT internals out of sight.
+ for(const side of sides){
+  b(housing,panelCoat,side*.24325,.248,-.057,.0425,.003,.123);
+  b(housing,panelCoat,0,.248,-.057+side*.091,.529,.003,.059,.0006);
+  b(housing,light,side*.262,.24025,-.061,.002,.0125,.239)
+ }
+ b(housing,light,0,.24025,-.185,.524,.0125,.002);
  b(housing,trim,0,.064,.338,.514,.052,.095,.0015);
  const profile=[[.029,-.186],[.238,-.186],[.238,-.046],[.345,.074],[.348,.093],[.071,.366],[.029,.365]];
  for(const side of sides){
@@ -436,11 +554,21 @@ function buildOpsStation(root,material){
   }
   b(housing,steel,side*.253,.129,.126,.016,.155,.091,.001);
  }
- for(let i=0;i<41;i++)b(housing,slate,(i-20)*.011,.2496,-.057,.004,.0009,.123);
+ // Punched top slots with turned-in edges and a pressed reinforcing rib.
+ for(let i=0;i<41;i++){
+  const x=(i-20)*.011;
+  if(i<40)b(housing,panelCoat,x+.0055,.248,-.057,.007,.003,.123,.00028);
+  b(housing,trim,x+.0017,.2445,-.057,.00064,.005,.123).rotation.z=.13
+ 
+ }
+ for(const side of sides){
+  b(housing,alloy,side*.198,.251,.013,.082,.002,.003,.0004);
+  for(const z of [-.145,.021])pipe(housing,steel,[side*.237,.249,z],[side*.237,.252,z],.005,8)
+ }
  for(const side of sides)b(housing,alloy,side*.249,.251,-.063,.003,.002,.21);
  // The photographed SGC terminal has a single vertical key bank on the left,
  // a dark bottom rail and the seven tell-tales beneath, facing the operator.
- const head=group(bay,0,1.027,1.048);head.rotation.x=-.682;
+ const head=group(terminal46,0,.208,.222);head.rotation.x=-.682;
  b(head,trim,0,0,-.038,.534,.369,.084,.0022);
  b(head,panelCoat,0,0,.009,.54,.373,.017,.0021);
  b(head,light,.041,.002,.018,.435,.346,.003,.001);
@@ -463,35 +591,59 @@ function buildOpsStation(root,material){
  print(head,-.093,-.171,.0281,.103,.008,'MODE   AUTO');
  for(let i=0;i<7;i++){
   const x=.032+i*.026;b(head,rubber,x,-.171,.028,.022,.011,.004);
+  b(head,steel,x,-.171,.0301,.02,.009,.0014,.0005);
   b(head,lamps[i],x,-.171,.031,.017,.006,.004,.0008)
  }
  b(head,panelCoat,-.217,0,.018,.078,.329,.004,.0008);
  for(const [i,title] of ['DIAL','HOLD','RESET','ABORT'].entries()){
   const y=.128-i*.042;
-  b(head,trim,-.217,y,.022,.036,.034,.007,.0008);
-  b(head,alloy,-.217,y,.026,.032,.031,.005,.0008);
-  b(head,[orangeGel,ready,red,stop][i],-.217,y,.031,.028,.027,.008,.001);
-  print(head,-.217,y-.019,.0209,.034,.007,title,1)
+  b(head,rubber,-.217,y,.0184,.039,.036,.0016,.0006);
+  b(head,trim,-.217,y,.022,.037,.034,.007,.0008);
+  b(head,alloy,-.217,y,.026,.034,.032,.005,.0008);
+  b(head,black,-.217,y,.029,.031,.029,.003,.0004);
+  b(head,[orangeGel,ready,red,stop][i],-.217,y,.032,.028,.026,.008,.00145);
+  for(let k=-3;k<=3;k++)b(head,[orangeGel,ready,red,stop][i],-.217+k*.0034,y,.036,.00049,.021,.00048,.00011);
+  for(let sign of sides)b(head,steel,-.217+sign*.0163,y,.029,.001,.025,.002,.00027);
+  print(head,-.217,y-.0208,.0209,.034,.0068,title,1);
+  if(i===3)for(const side of sides){
+   b(head,steel,-.217+side*.021,y,.030,.0035,.032,.022,.0008);
+   b(head,alloy,-.217+side*.021,y,.041,.0038,.029,.002,.00065)
+  }
  }
+ for(const side of sides)for(const y of [.156,-.024,-.135])screw(head,-.217+side*.031,y,.0204,.0026);
  // Four by three auxiliary keypad. Small visible ferrules clamp the panel.
  for(let i=0;i<4;i++)for(let j=0;j<3;j++){
   const x=-.239+j*.022,y=-.058-i*.022;
-  b(head,slate,x,y,.021,.02,.02,.004);
-  b(head,ivory,x,y,.024,.018,.018,.005,.0007);
-  print(head,x,y,.0267,.012,.01,'123456789*0#'[i*3+j],1)
+  b(head,trim,x,y,.021,.0207,.0207,.004);
+  b(head,light,x,y,.024,.018,.018,.005,.0007);
+  b(head,ivory,x,y,.0265,.0168,.0168,.0027,.00065);
+  print(head,x,y,.0281,.014,.0135,'123456789*0#'[i*3+j],1)
  }
  b(head,trim,-.217,-.159,.022,.074,.032,.009,.001);
  print(head,-.217,-.159,.0268,.061,.009,'INTERLOCK');
- const strip=group(bay,0,.874,1.197);strip.rotation.x=-.085;
+ const strip=group(terminal46,0,.055,.371);strip.rotation.x=-.085;
  b(strip,light,0,0,0,.52,.048,.037,.0016);
  b(strip,black,0,0,.019,.487,.044,.007,.0008);
  for(const k of sides)for(let i=0;i<5;i++){
   const x=k*(.064+i*.036);
-  b(strip,slate,x,0,.024,.033,.026,.006,.0007);
-  b(strip,[red,hold,orangeGel,ivory,ready][(i+(k>0?2:0))%5],x,0,.028,.024,.016,.007,.001)
+  b(strip,steel,x,0,.024,.033,.026,.006,.0007);
+  b(strip,trim,x,0,.027,.03,.023,.004,.0007);
+  b(strip,[red,hold,orangeGel,ivory,ready][(i+(k>0?2:0))%5],x,0,.03,.024,.016,.007,.001);
+  print(strip,x,0,.0338,.017,.0065,(k>0?['TX','RX','BUS','PWR','INT']:['AUX','LOC','CAM','SYS','ACK'])[i])
  }
+ for(const k of sides)screw(strip,k*.234,0,.0228,.004);
  b(strip,steel,0,0,.026,.073,.021,.009,.001);
  print(strip,0,0,.0308,.068,.011,'S/C    01');
+ for(const k of sides){
+  // The key strip seats on a folded rail, with a lock at either end.
+  b(strip,trim,k*.253,0,.019,.012,.044,.009,.0008);
+  for(const t of sides)screw(strip,k*.253,t*.014,.0238,.0027);
+  for(let i=0;i<5;i++){
+   let x=k*(.064+i*.036);
+   b(strip,black,x,.0113,.029,.028,.0014,.003,.00016);
+   b(strip,alloy,x,-.0113,.029,.028,.0014,.003,.00016)
+  }
+ }
  operatorKeyboard(root,bay,0,.819,1.311,true);
  // Power and coax connectors emerge behind the terminal then dive through
  // a rubber grommet. Keep this loom inside the desk footprint.
@@ -501,37 +653,79 @@ function buildOpsStation(root,material){
   b(housing,trim,x,.122,-.189,.102,.049,.008,.001);
   pipe(housing,steel,[x,.122,-.19],[x,.122,-.211],.013,10);
   pipe(housing,rubber,[x,.122,-.209],[x,.122,-.239],.009,8);
-  cable(housing,side<0?rubber:slate,.006,[[x,.122,-.236],[x,.101,-.262],[x*.86,.062,-.292],[.062+.069*side,.026,-.34],[.062+.017*side,.02,-.369],[.062+.017*side,-.182,-.369]])
+  for(let j=0;j<4;j++)pipe(housing,trim,[x,.122,-.212-.005*j],[x,.122,-.215-.005*j],.0115-.00052*j,12);
+  pipe(housing,alloy,[x,.122,-.194],[x,.122,-.201],.018,6);
+  for(const t of sides){
+   pipe(housing,alloy,[x+t*.037,.122,-.192],[x+t*.037,.122,-.195],.0038,12);
+   pipe(housing,black,[x+t*.037,.122,-.195],[x+t*.037,.122,-.1956],.0018,6)
+  }
+  propLabel46(housing,side<0?'cable':'power',x,.086,-.191,.094,.011).rotation.y=Math.PI;
+  operatorLead(housing,side<0?rubber:slate,[[x,.122,-.236],[x,.101,-.262],[x*.86,.062,-.292],[.062+.069*side,.026,-.34],[.062+.017*side,.02,-.369],[.062+.017*side,-.182,-.369]],.006,9)
+ }
+ b(housing,trim,0,.147,-.188,.192,.094,.002,.00066);
+ propLabel46(housing,'serial',0,.148,-.1895,.183,.081).rotation.y=Math.PI;
+ for(let sx of sides)for(let sy of sides){
+  pipe(housing,steel,[sx*.116,.148+.049*sy,-.188],[sx*.116,.148+.049*sy,-.1904],.0042,12);
+  b(housing,black,sx*.116,.148+.049*sy,-.1905,.0058,.001,.00055).rotation.z=.54
  }
  b(bay,black,.218,.835,1.219,.021,.012,.014,.0008);
- cable(bay,rubber,.0032,[[.218,.835,1.218],[.245,.835,1.209],[.297,.825,1.199],[.305,.823,1.18],[.312,.8225,1.145],[.305,.824,1.037],[.322,.832,.963],[.339,.842,.932]]);
+ b(housing,trim,.266,.059,.191,.006,.035,.044,.001);
+ pipe(housing,rubber,[.267,.059,.191],[.283,.059,.191],.006,10);
+ operatorLead(bay,rubber,[[.218,.835,1.218],[.245,.835,1.209],[.297,.825,1.199],[.305,.823,1.18],[.312,.8225,1.145],[.312,.823,1.056],[.306,.878,1.017],[.28,.878,1.017]],.0032);
  // A die-cast weighted base and swan-neck mic next to the central reader.
- const foot=group(bay,.339,.819,.915);
+ const foot=group(bay,.339,.819,.915);foot.userData.product="mic";
  pipe(foot,black,[0,.001,0],[0,.008,0],.044,24);
  pipe(foot,slate,[0,.008,0],[0,.024,0],.042,24);
  pipe(foot,black,[0,.024,0],[0,.027,0],.038,24);
  pipe(foot,alloy,[0,.027,0],[0,.047,0],.011,12);
+ pipe(foot,alloy,[0,.027,0],[0,.029,0],.021,22);
+ pipe(foot,trim,[0,.029,0],[0,.037,0],.015,6);
+ for(let k=0;k<4;k++)pipe(foot,rubber,[0,.041+.0035*k,0],[0,.043+.0035*k,0],.0108-.00087*k,14);
+ for(let s of sides){
+  pipe(foot,steel,[s*.027,.026,0],[s*.027,.0285,0],.0034,12);
+  b(foot,black,s*.027,.0286,0,.005,.0003,.0009).rotation.y=.53
+ }
+ for(let j=0;j<4;j++)pipe(foot,rubber,[0,.013,-.04-.0029*j],[0,.013,-.0418-.0029*j],.0063-j*.00058,10);
  const neck=[];
  for(let i=0;i<=24;i++){
    let t=i/24;
    neck.push([-.045*t*t,.038+.338*t-.104*t*t*t,.005*t+.146*t*t*t])
  }
- cable(foot,rubber,.0055,neck,10);
+ operatorLead(foot,rubber,neck,.0055,10,false);
  for(let j=1;j<24;j++){
-    const [x,y,z]=neck[j];
-    pipe(foot,slate,[x,y,z],[x,y+.0011,z+.0008],.00585,9)
+    const c=neck[j],d=unit(sub3(neck[j+1],neck[j-1]));
+    pipe(foot,slate,c,c.map((u,k)=>u+.0017*d[k]),.00585,10)
  }
  pipe(foot,alloy,[-.045,.272,.151],[-.048,.273,.165],.0094,16);
  pipe(foot,black,[-.048,.273,.165],[-.055,.278,.215],.0145,20);
- pipe(foot,rubber,[-.055,.278,.215],[-.055,.278,.219],.012,18);
+ const capsule=group(foot,-.055,.278,.215,-.139);capsule.rotation.x=-.099;
+ pipe(capsule,alloy,[0,0,-.004],[0,0,-.002],.0148,24);
+ pipe(capsule,steel,[0,0,0],[0,0,.004],.013,24);
+ pipe(capsule,rubber,[0,0,.004],[0,0,.0045],.0115,24);
+ for(let j=-4;j<=4;j++)b(capsule,slate,0,j*.00235,.00465,
+   2*Math.sqrt(.0115**2-(j*.00235)**2),.001,.00055);
+ for(let j=-4;j<=4;j++)b(capsule,alloy,j*.00235,0,.00494,.00037,2*Math.sqrt(.0115**2-(j*.00235)**2),.00039);
+ for(let j=0;j<12;j++){
+  const rib=group(capsule);rib.rotation.z=j*Math.PI/6;
+  b(rib,slate,0,.01445,-.012,.002,.001,.012)
+ }
+ operatorLead(foot,rubber,[[0,.013,-.04],[0,.008,-.064],[.007,.004,-.124],[-.039,.004,-.255],[-.104,.004,-.314],[-.252,.004,-.405],[-.271,.008,-.452],[-.271,-.06,-.452]],.0032);
  // Clock and bracket above the plotting glass, looking back from the window.
  const clock=group(bay,2.246,2.999,4.563,pi);
  for(const k of sides){
   b(clock,steel,k*.438,.437,-.094,.036,.89,.059);
   b(clock,alloy,k*.428,0,-.037,.121,.087,.193,.007)
  }
- b(clock,slate,0,0,0,.88,.267,.148,.014);
- b(clock,trim,0,0,.077,.839,.238,.027,.009);
+ b(clock,slate,0,0,0,.88,.267,.148,.003);
+ for(const k of sides){
+  b(clock,rubber,k*.439,0,0,.004,.231,.128);
+  b(clock,slate,k*.443,0,0,.005,.228,.124,.001);
+  for(let j=0;j<7;j++)b(clock,black,k*.446,-.042+.014*j,0,.002,.005,.088);
+  for(const t of sides)pipe(clock,alloy,[k*.436,.182,t*.025],[k*.464,.182,t*.025],.009,6);
+  b(clock,alloy,k*.289,.131,0,.104,.012,.116,.001);
+ }
+ operatorLead(clock,rubber,[[.359,.076,-.073],[.361,.115,-.14],[.389,.132,-.166],[.421,.187,-.16],[.422,.37,-.163],[.421,.49,-.16]],.007,8);
+ b(clock,trim,0,0,.077,.839,.238,.027,.002);
  sheet(clock,material('clock'),0,0,.091,.808,.207);
  for(const x of [-.429,.429])for(const y of [-.091,.091])screw(clock,x,y,.074,.006);
  // Vinyl access floor. Each tile has a bevel and a printed aggregate with
@@ -574,7 +768,21 @@ function buildOpsStation(root,material){
   const x=1.297+j*1.05;
   b(wall,grey,x,.68,.007,.971,1.053,.026,.004);
   b(wall,slate,x,1.21,.028,1,.038,.036);
-  for(const s of sides)b(wall,steel,x+s*.438,.173,.032,.029,.035,.02)
+  for(const s of sides){
+    b(wall,steel,x+s*.438,.173,.032,.029,.035,.02);
+    b(wall,trim,x+s*.471,.68,.022,.005,.998,.006);
+    b(wall,grey,x+s*.476,.68,.025,.004,1.016,.008);
+    b(wall,slate,x,.68+s*.505,.022,.941,.005,.005);
+    const y=.68+s*.332;
+    b(wall,steel,x-.446,y,.025,.059,.079,.005);
+    pipe(wall,alloy,[x-.451,y-.046,.032],[x-.451,y+.046,.032],.0104,10);
+    for(const u of sides)pipe(wall,trim,[x-.451,y+.019*u,.032],[x-.451,y+.024*u,.032],.0107,10);
+    screw(wall,x-.428,y,.028,.0046)
+  }
+  pipe(wall,trim,[x+.398,.75,.019],[x+.398,.75,.03],.031,16);
+  pipe(wall,alloy,[x+.398,.75,.03],[x+.398,.75,.036],.024,16);
+  b(wall,black,x+.398,.75,.0367,.005,.027,.002).rotation.z=j<2?.13:-.13;
+  print(wall,x-.357,1.097,.021,.129,.037,'AC '+(j+1),1);
  }
  for(const y of [2.83,3.346])b(wall,slate,2.638,y,.063,4.798,.076,.124);
  for(let i=0;i<3;i++){
@@ -597,16 +805,32 @@ function buildOpsStation(root,material){
  }
  // Circuit breakers and exposed collars at the end of the observation aisle.
  const panel=group(wall,2.348,1.613,.078);
- b(panel,slate,0,0,0,.638,.825,.138,.016);
- b(panel,grey,0,0,.074,.602,.783,.037,.005);
+ b(panel,slate,0,0,0,.638,.825,.138,.003);
+ b(panel,trim,0,0,.07,.61,.794,.011,.001);
+ b(panel,grey,0,0,.079,.602,.783,.027,.002);
+ for(const y of [-.268,.268]){
+   pipe(panel,steel,[-.302,y-.046,.089],[-.302,y+.046,.089],.009,10);
+   for(const k of sides)b(panel,alloy,-.298,y+k*.028,.089,.036,.03,.004,.00075)
+ }
+ pipe(panel,alloy,[.284,.081,.09],[.284,.081,.106],.012,18);
+ b(panel,black,.284,.081,.106,.002,.013,.001);
  b(panel,trim,0,.019,.094,.431,.474,.008);
  for(const s of sides){
   for(let i=0;i<6;i++){
    const y=.21-i*.076;
    b(panel,steel,s*.106,y,.101,.198,.064,.014);
    b(panel,black,s*.066,y,.117,.045,.052,.027);
-   b(panel,i===4&&s>0?red:ivory,s*.066,y,.134,.034,.023,.014);
-   b(panel,ivory,s*.151,y,.11,.08,.026,.005)
+   const trip=i===4&&s>0;
+   const lever=group(panel,s*.066,y,.132);lever.rotation.x=trip?-.49:.49;
+   b(panel,slate,s*.066,y,.131,.036,.049,.004,.0005);
+   pipe(panel,steel,[s*.066-.021,y,.133],[s*.066+.021,y,.133],.0058,9);
+   b(lever,black,0,0,.009,.019,.012,.021,.001);
+   b(lever,trip?red:ivory,0,0,.022,.035,.019,.009,.0012);
+   for(const a of [-1,0,1])b(lever,trip?red:ivory,0,a*.0039,.0265,.023,.0012,.0014);
+   b(panel,ivory,s*.151,y,.11,.08,.026,.005);
+   const name=(s<0?['01  RACK A','03  COMMS','05  CRT','07  DESK','09  AUX','11  RELAY']:['02  RACK B','04  LIGHT','06  RADIO','08  FAN','10  SPARE','12  CLOCK'])[i];
+   print(panel,s*.151,y,.1128,.076,.022,name,1);
+   screw(panel,s*.023,y,.108,.0041)
   }
   for(let i=0;i<3;i++){
    const x=s*(.084+i*.072);
@@ -626,6 +850,13 @@ function buildOpsStation(root,material){
   print(post,0,1.666,.028,.205,.048,k>0?'STAIR B':'STAIR A',1);
   b(post,black,0,1.586,.027,.12,.028,.013);
   b(post,ready,0,1.586,.037,.085,.014,.009);
+  for(const s of sides){
+    b(post,steel,s*.12,1.696,.031,.009,.296,.009,.00072);
+    b(post,alloy,0,1.696+s*.149,.03,.241,.006,.007);
+    b(post,alloy,0,1.586+s*.009,.036,.096,.003,.008,.00047);
+    for(const t of sides)screw(post,s*.099,1.696+t*.132,.028,.0056)
+  }
+  for(let i=-5;i<=5;i++)b(post,ready,i*.007,1.586,.0417,.001,.012,.0009);
   for(const y of [.301,2.712])b(post,steel,0,y,-.165,.337,.03,.351);
  }
  // Low handrail and service marker across the lower spiral access.
@@ -636,7 +867,15 @@ function buildOpsStation(root,material){
   for(const y of [.177,.964])pipe(access,alloy,[k*.659,y,0],[k*.659,y+.032,0],.034,9)
  }
  for(const y of [.429,1.009])pipe(access,slate,[-.674,y,0],[.674,y,0],.021,9);
- b(access,steel,0,.866,0,.551,.23,.033,.005);
+ b(access,steel,0,.866,0,.551,.23,.033,.002);
+ for(const side of sides){
+  const x=.21*side;
+  b(access,alloy,x,.949,-.02,.037,.155,.006,.001);
+  pipe(access,steel,[x-.023,1.009,0],[x+.023,1.009,0],.026,14);
+  b(access,alloy,x,.982,.022,.037,.058,.006,.0007);
+  for(const y of [.89,.956])screw(access,x,y,y<.9?.017:.026,.0057);
+  for(const j of sides)for(const k of sides)pipe(access,alloy,[side*.659+j*.042,.048,k*.042],[side*.659+j*.042,.055,k*.042],.009,6)
+ }
  print(access,0,.919,.017,.508,.081,'LEVEL   27');
  print(access,0,.816,.017,.505,.081,'RESTRICTED',3);
  // Cable ladder and clipped bundles just inside the leading edge of the
@@ -652,9 +891,17 @@ function buildOpsStation(root,material){
   const x=-3.365+j*1.107;
   for(const s of sides){
    b(race,steel,x,.096,s*.137,.02,.294,.023);
-   b(race,slate,x,.22,s*.137,.127,.027,.059)
+   b(race,slate,x,.22,s*.137,.127,.027,.059);
+   for(const k of sides)pipe(race,alloy,[x+k*.041,.207,s*.137],[x+k*.041,.195,s*.137],.009,6);
+   pipe(race,alloy,[x,.005,s*.142],[x,.005,s*.164],.009,6)
   }
-  b(race,alloy,x,.013,0,.046,.069,.256)
+  for(let j=0;j<4;j++){
+    const z=(j-1.5)*.064;
+    pipe(race,trim,[x-.025,.008,z],[x+.025,.008,z],.027,12);
+    pipe(race,alloy,[x-.013,.008,z],[x+.013,.008,z],.029,12)
+  }
+  b(race,alloy,x,-.023,0,.046,.008,.256);
+  b(race,steel,x,.04,0,.046,.008,.256)
  }
  const rim=group(bay,3.864,3.83,3.369);
  for(const s of sides)b(rim,slate,0,0,s*.862,1.77,.227,.072);
@@ -666,26 +913,69 @@ function buildOpsStation(root,material){
  }
  for(const x of [-3.634,1.888]){
   const vent=group(bay,x,3.824,3.37);
-  b(vent,steel,0,0,0,1.36,.204,.531,.017);
+  b(vent,steel,0,0,0,1.36,.204,.531,.002);
   b(vent,black,0,-.103,0,1.261,.008,.436);
   for(let j=0;j<19;j++)b(vent,slate,-.592+j*.066,-.118,0,.029,.041,.423).rotation.z=.494;
-  for(const s of sides)b(vent,alloy,0,-.108,s*.219,1.27,.022,.021)
+  for(const s of sides){
+    b(vent,alloy,0,-.108,s*.219,1.27,.022,.021);
+    b(vent,alloy,s*.631,-.108,0,.022,.022,.43);
+    b(vent,trim,0,-.106,s*.237,1.286,.006,.005);
+    for(const x of [-.577,0,.577]){
+      pipe(vent,steel,[x,-.118,s*.219],[x,-.123,s*.219],.009,12);
+      b(vent,trim,x,-.1234,s*.219,.012,.001,.002).rotation.y=.67
+    }
+  }
+  for(let i=-17;i<=17;i++)b(vent,steel,0,-.1087,i*.0118,1.242,.003,.00135);
+  for(let i=-15;i<=15;i++)b(vent,steel,i*.04,-.1085,0,.0014,.0025,.414)
  }
  // Operator cabinets, foot rail and cable ties visible underneath the console.
- b(bay,slate,0,.574,.643,5.673,.094,.084,.005);
- pipe(bay,steel,[-2.441,.183,.736],[2.442,.183,.736],.027,10);
+ for(const [a,d] of [[-2.7505,-.8105],[-.4895,.4895],[.8105,2.7505]]){
+  b(bay,slate,(a+d)/2,.574,.643,d-a,.094,.084,.002);
+  pipe(bay,steel,[a,.183,.736],[d,.183,.736],.027,16);
+  for(const s of sides){
+   const x=s>0?a:d;
+   b(bay,steel,x+s*.005,.574,.643,.009,.127,.107,.002);
+   pipe(bay,trim,[x,.183,.736],[x+s*.008,.183,.736],.053,18);
+   pipe(bay,alloy,[x+s*.008,.183,.736],[x+s*.019,.183,.736],.035,16);
+   for(const t of sides)for(const r of sides){
+    pipe(bay,alloy,[x+s*.009,.574+t*.052,.643+r*.043],[x+s*.013,.574+t*.052,.643+r*.043],.005,6);
+    pipe(bay,steel,[x+s*.008,.183+t*.03,.736+r*.03],[x+s*.013,.183+t*.03,.736+r*.03],.005,6)
+   }
+  }
+ }
  for(const x of [-2.911,-.65,.65,2.911]){
   const unit=group(bay,x,0,1.251);
-  b(unit,trim,0,.366,0,.31,.649,.025);
-  for(const y of [.196,.442,.598]){
-   const h=y<.4?.313:.148;
-   b(unit,grey,0,y,.017,.288,h,.017,.0009);
-   b(unit,slate,0,y+.031,.036,.137,.041,.031,.0016);
-   b(unit,black,0,y+.025,.053,.094,.016,.005);
-   b(unit,alloy,0,y+.037,.057,.127,.011,.016);
-   b(unit,ivory,0,y-.029,.028,.074,.021,.005)
+  // Three independently folded skins per pedestal. Four strips leave an
+  // open rectangle for the pull cup, with its back recessed by 13 mm.
+  b(unit,trim,0,.372,0,.313,.638,.021);
+  for(const s of sides)b(unit,grey,s*.154,.368,.011,.008,.648,.012,.0008);
+  for(const y of [.205,.442,.598]){
+   const h=y<.4?.307:.148,Y=y+(y<.4?.085:.027);
+   const upper=y+h*.5,lower=y-h*.5;
+   b(unit,grey,0,(lower+Y-.021)*.5,.018,.293,Y-.021-lower,.017,.0009);
+   b(unit,grey,0,(upper+Y+.021)*.5,.018,.293,upper-Y-.021,.017,.0009);
+   b(unit,black,0,Y,.011,.143,.044,.002);
+   for(const k of sides){
+    b(unit,grey,k*.10775,Y,.018,.0775,.042,.017);
+    b(unit,slate,k*.069,Y,.02,.004,.046,.017,.001);
+    b(unit,slate,0,Y+k*.021,.021,.143,.004,.018,.0007);
+    screw(unit,k*.062,Y,.012,.0027);
+    b(unit,alloy,k*.042,Y-.064,.029,.003,.026,.004)
+   }
+   b(unit,steel,0,Y+.012,.029,.132,.013,.008,.001);
+   b(unit,alloy,0,Y+.008,.034,.131,.006,.003,.0008);
+   b(unit,slate,0,Y-.015,.019,.136,.003,.016,.0005).rotation.x=.38;
+   b(unit,steel,0,Y-.064,.027,.088,.028,.004,.001);
+   b(unit,ivory,0,Y-.064,.029,.081,.021,.001);
+   print(unit,0,Y-.064,.0297,.075,.016,y<.4?'REPORTS':y<.5?'LOG BOOK':'STATION',1)
   }
-  b(unit,rubber,0,.028,-.081,.32,.045,.244);
+  pipe(unit,trim,[.11,.622,.025],[.11,.622,.029],.015,16);
+  pipe(unit,alloy,[.11,.622,.029],[.11,.622,.032],.013,16);
+  pipe(unit,slate,[.11,.622,.032],[.11,.622,.033],.009,14);
+  pipe(unit,alloy,[.11,.622,.033],[.11,.622,.034],.008,14);
+  b(unit,black,.11,.622,.0347,.003,.011,.0015);
+  b(unit,black,.111,.62,.0347,.005,.003,.0016);
+  b(unit,trim,0,.037,-.081,.32,.022,.21);
   const s=Math.sign(x);
   for(let i=0;i<3;i++){
    const dx=i*.014;
@@ -693,21 +983,74 @@ function buildOpsStation(root,material){
   }
   b(unit,steel,s*.215,.54,-.492,.056,.019,.032)
  }
- // The biometric hand scanner occupies the space to the right of the console.
  // A clipped shift card with ruled log lines and a pencil at the empty seat.
- const pad=group(bay,-1.828,.825,1.163,-.139);
- b(pad,rubber,0,0,0,.237,.011,.312,.004);
- b(pad,ivory,0,.009,0,.219,.009,.294);
- b(pad,steel,0,.017,-.134,.109,.013,.035,.002);
- for(let i=0;i<12;i++){
-  b(pad,grey,0,.0137,-.071+i*.018,.191,.0005,.001);
-  if(i<7)b(pad,slate,-.042,.014,-.079+i*.018,.051+.013*(i%3),.0005,.003)
+ const pad=group(bay,-1.828,.8245,1.163,-.139);
+ b(pad,rubber,0,0,0,.237,.011,.312,.0015);
+ for(let j=0;j<4;j++)b(pad,ivory,(j%2-.5)*.00074,.006395+j*.00177,-j*.00018,.219,.00176,.294,.00011);
+ const page=document.createElement('canvas');page.width=480;page.height=640;
+ const records=page.getContext('2d');
+ records.fillStyle='#eee9da';records.fillRect(0,0,480,640);
+ records.fillStyle='#303638';records.font='bold 22px Arial';records.fillText('WATCH   /   SERVICE LOG',32,108);
+ records.font='bold 17px Arial';records.fillText('CC-28',390,108);
+ records.fillRect(31,119,418,4);
+ for(let i=0;i<=12;i++)records.fillRect(31,156+i*33,418,1.3);
+ for(const x of [31,115,355,449])records.fillRect(x,156,1.3,396);
+ records.font='bold 15px Arial';
+ for(const [x,a] of [[43,'HOUR'],[128,'STATION'],[364,'STATUS']])records.fillText(a,x,147);
+ records.fillStyle='#254568';records.font='italic 19px Arial';
+ ['MONITOR  4','IRIS  RELAY','VOICE  PATCH','RECORDER','ALARM  TEST','CAM  2','RECEIVER  B'].forEach((a,i)=>{
+  const y=178+i*33;
+  records.fillText('0'+(3+i)+'00',43,y);records.fillText(a,128,y);records.fillText('OK',381,y)
+ });
+ records.fillStyle='#454a47';records.font='14px Arial';records.fillText('LEVEL   28    /    OPERATIONS',32,594);
+ const stock=mat(0xfffcf4,.008,.78);stock.userData.kind=26;
+ stock.map=new THREE.CanvasTexture(page);stock.map.colorSpace=THREE.SRGBColorSpace;
+ sheet(pad,stock,0,.01285,0,.219,.294).rotation.x=-pi/2;
+ b(pad,steel,0,.0145,-.137,.109,.003,.026,.0008);
+ pipe(pad,alloy,[-.049,.021,-.131],[.049,.021,-.131],.0031,14);
+ b(pad,steel,0,.019,-.119,.094,.0018,.024,.0005).rotation.x=.296;
+ b(pad,alloy,0,.0149,-.107,.097,.0032,.005,.00055);
+ b(pad,slate,0,.0224,-.14,.056,.0016,.021,.00045).rotation.x=.12;
+ for(const s of sides){
+  b(pad,rubber,s*.041,.0148,-.107,.012,.0039,.006,.0006);
+  b(pad,steel,s*.043,.018,-.131,.004,.011,.012,.0007);
+  pipe(pad,alloy,[s*.042,.015,-.143],[s*.042,.017,-.143],.0031,10);
+  b(pad,slate,s*.042,.0172,-.143,.004,.0005,.00075).rotation.y=.19;
+  // Torsion spring around the hinge pin, hooked ends bear on the jaws.
+  const wind=[];
+  for(let i=0;i<=44;i++){
+   const a=i/44*pi*10;
+   wind.push([s*(.011+i/44*.012),.021+.0044*Math.cos(a),-.131+.0044*Math.sin(a)])
+  }
+  wind.unshift([.011*s,.016,-.143]);wind.push([.026*s,.019,-.118]);
+  operatorLead(pad,slate,wind,.00085,6,false)
  }
- b(pad,slate,-.057,.014,-.102,.08,.001,.012);
- const pencil=group(pad,.073,.018,.032,.354);
- pipe(pencil,ochre,[0,0,-.079],[0,0,.074],.0042,6);
- pipe(pencil,alloy,[0,0,.063],[0,0,.073],.0044,7);
- pipe(pencil,red,[0,0,.073],[0,0,.078],.0044,7);
+ const pencil=group(pad,.073,.01687,.032,.354);
+ // Sharpened wood, flat lacquered facets, graphite point, rolled ferrule.
+ const V=[],N=[];
+ for(let i=0;i<6;i++){
+   const a=i*pi/3,A=a+pi/3;
+   const pt=(t,r,z)=>[Math.cos(t)*r,Math.sin(t)*r,z];
+   for(const [z0,r0,z1,r1] of [[-.0825,.00015,-.08,.001],[-.08,.001,-.069,.0042],[-.069,.0042,.063,.0042]]){
+     const norm=unit([Math.cos(a+pi/6),Math.sin(a+pi/6),(r0-r1)*.866/(z1-z0)]);
+     for(const p of [pt(a,r0,z0),pt(A,r0,z0),pt(A,r1,z1),pt(a,r1,z1)]){
+       V.push(...p);N.push(...norm)
+     }
+   }
+ }
+ for(const [j,m] of [black,ivory,ochre].entries()){
+   const pos=[],nrm=[],uv=[],idx=[];
+   for(let i=0;i<6;i++){
+     const a=12*i+4*j,k=i*4;
+     pos.push(...V.slice(a*3,(a+4)*3));nrm.push(...N.slice(a*3,(a+4)*3));
+     uv.push(0,0,1,0,1,1,0,1);idx.push(k,k+1,k+2,k,k+2,k+3)
+   }
+   pencil.add(new Mesh(geom(pos,nrm,uv,idx),m))
+ }
+ pipe(pencil,alloy,[0,0,.0629],[0,0,.073],.00424,16);
+ for(const z of [.0632,.0644,.0708,.072])
+   pipe(pencil,steel,[0,0,z],[0,0,z+.00052],.00447,16);
+ pipe(pencil,red,[0,0,.073],[0,0,.078],.0041,14);
  return {update(s){
   const on=s.age>=0,locked=s.locked||0;
   ready.emissiveIntensity=s.lights===false?.27:.84;

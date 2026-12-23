@@ -5,11 +5,11 @@ using System.Reflection;
 using System.Diagnostics;
 using System.Windows.Forms;
 using System.Security.Cryptography;
-[assembly: AssemblyTitle("Stargate Command - The Iris")]
+[assembly: AssemblyTitle("Stargate Command 4.6 - Prop and Microgeometry Overhaul")]
 [assembly: AssemblyProduct("Stargate Command - Offline WebGL")]
-[assembly: AssemblyVersion("4.0.0.0")]
+[assembly: AssemblyVersion("4.6.0.0")]
 class Gateroom {
-    const string Page = "Stargate-Command-v4.0.html";
+    const string Page = "Stargate-Command-v4.6.html";
     static string Tag(byte[] bytes) {
         using (var h=SHA256.Create()) return BitConverter.ToString(h.ComputeHash(bytes)).Replace("-","");
     }

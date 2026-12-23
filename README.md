@@ -1,8 +1,8 @@
-# Stargate Command 4.0
+# Stargate Command 4.6
 
-**Reference Accuracy & Photorealism Overhaul** · Interactieve WebGL 2-studie van niveau 28
+**AAA Prop & Microgeometry Overhaul** · Interactieve WebGL 2-studie van niveau 28
 
-Open [de demo](outputs/Stargate-Command-v4.0.html) in Chrome of Edge met hardwareversnelling. De modellen, shaders, lichtgegevens en geluiden zitten in de pagina. Je kunt offline spelen door het bestand te dubbelklikken. Kies **Ga naar binnen** om zelf te lopen of **Rondleiding** om de route, de handscanner en de activatie in drie minuten te zien.
+Open [de demo](outputs/Stargate-Command-v4.6.html) in Chrome of Edge met hardwareversnelling. De modellen, shaders, lichtgegevens en geluiden zitten in de pagina. Je kunt offline spelen door het bestand te dubbelklikken. Kies **Ga naar binnen** om zelf te lopen of **Rondleiding** om de route, de handscanner en de activatie in drie minuten te zien.
 
 De aparte Windows-uitgave voor x64 bevat dezelfde pagina. De starter bewaart een gecontroleerde kopie onder `%LOCALAPPDATA%\StargateCommand`, opent die in een eigen venster van Chrome of Edge en valt zo nodig terug op de standaardbrowser. Instellingen worden per browser en, afhankelijk van de browser, per lokaal bestand bewaard.
 
@@ -55,91 +55,77 @@ In **Instellingen → Camera en geluid** kun je de sneltoets voor de Iris wijzig
 | 78–79 | Damp uit de klemmen en zicht op de vortex vanuit de regie |
 | 80–91 | Details van apparatuur, lift, toegangen en doorkijken |
 
-De zes profielen lopen van Compatibility (0) via Performance (1), Balanced (2), High (3) en Ultra (4) tot Cinematic (5). Begin op geïntegreerde hardware met **Balanced** en 1920 × 1080 uitvoer. Controleer met **F1** ook de interne resolutie. Bij dynamische resolutie past de demo de schaal tijdens het bewegen aan. Na circa 250 ms stilstand keert de gekozen renderschaal terug. Alleen de gepauzeerde fotomodus stapelt meerdere samples.
+De zes profielen lopen van Compatibility (0) via Performance (1), Balanced (2), High (3) en Ultra (4) tot Cinematic (5). Begin op geïntegreerde hardware met **Performance** en 1920 × 1080 uitvoer. Controleer met **F1** ook de interne resolutie. Bij dynamische resolutie past de demo de schaal tijdens het bewegen aan. Na circa 250 ms stilstand keert de gekozen renderschaal terug. Alleen de gepauzeerde fotomodus stapelt meerdere samples.
 
 Voor een vaste interne resolutie schakel je **Dynamische resolutie** uit en zet je **Renderschaal** op 100%. De benchmark in Instellingen duurt 36 seconden en schakelt de dynamische schaal en de ingestelde fps-limiet tijdelijk uit. Zie [prestatiemetingen](PERFORMANCE.md) voor de testomstandigheden.
 
+## Broncode en modellen
+
+[Objectregister](ASSET_INVENTORY.md) · [onderzoek](ASSET_RESEARCH.md) · [onafhankelijke controle](ASSET_QUALITY_REVIEW.md) · [materialen](MATERIAL_LIBRARY.md) · [meting](PERFORMANCE.md) · [projectstatus](PROJECT_STATE.md) · [aandachtspunten](NEXT_STEPS.md)
+
+De bronmodellen staan onder `src`. De maten zijn meters. Het model van de tafeltelefoon gebruikt lokaal millimeterprofielen die tijdens het genereren worden omgerekend. De onderdelen zitten in de generators. Een wijziging aan een generator werkt door in alle exemplaren.
+
+| Bestand | Verantwoordelijkheid |
+|---|---|
+| [room.js](src/room.js) | Beeldbuizen, telefoon, pc, rekken, meubels en de uitrusting van de zalen |
+| [operations.js](src/operations.js) | Hoofdterminal, toetsenbord, microfoon, klok en wandpanelen |
+| [iris.js](src/iris.js) | Handscanner en de bestaande iris |
+| [industry.js](src/industry.js) | Bedienkasten, hang- en sluitwerk, technische onderdelen |
+| [passage.js](src/passage.js) en [facility.js](src/facility.js) | Doorloop, deuren, lift en leidingwerk |
+| [gpu.js](src/gpu.js) en [renderer.js](src/renderer.js) | Bufferopbouw, zichtbaarheid, detailniveaus en renderpasses |
+| [surface.js](src/surface.js) en [core.js](src/core.js) | Materiaalrespons, geometrische basiselementen en technische opschriften |
+
 ## Zelf bouwen
 
-Voer de opdrachten uit in de uitgepakte projectmap. De HTML en de CPU-tests werken met Node.js zonder externe modules. De gebruikte Node.js-versie is 24.24.0. Met een reguliere Node-installatie kun je npm gebruiken om de tests te groeperen. Je kunt de meegeleverde lichtgegevens bij een gewone build hergebruiken.
+De pagina heeft geen runtime-afhankelijkheden buiten een recente WebGL 2-browser. Bouw vanuit de uitgepakte map. De HTML-generator en de CPU-tests werken met Node.js. Voor de browserproeven en stilstaande beelden zijn ook Playwright, Sharp en Chrome nodig. De Windows-starter gebruikt de x64 C#-compiler van .NET Framework 4.
 
 ```powershell
 node tools/build.cjs
 npm test
-node tools/audio4.cjs
+& .\tools\Windows.ps1
 ```
 
-De build controleert de scripts, voegt ze aan `src/layout.html` toe en schrijft het resultaat in `outputs`. De tests controleren onder meer de route met en zonder decorgeometrie, de bediening, de 91 camerapunten, de ring, de Iris en de schermen van de regie. Meetbestanden komen in `qa`. Zonder npm kun je de `node`-opdrachten uit [package.json](package.json) onder `scripts.test` afzonderlijk uitvoeren.
-
-Na wijzigingen aan statische geometrie bereken je de occlusie opnieuw. Deze stap overschrijft `src/baked.js` en kan enkele minuten duren.
-
-```powershell
-node tools/bake.cjs 28
-npm run build
-npm test
-```
-
-### Windows-starter
-
-Voer na de HTML-build de volgende opdracht uit in PowerShell op Windows x64 met de C#-compiler van .NET Framework 4 onder `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`.
-
-```powershell
-.\tools\Windows.ps1
-```
-
-Het script maakt `outputs/Stargate-Command-v4.0-Windows.exe` en vergelijkt de ingesloten pagina byte voor byte met de HTML-build. Die controle start geen speelvenster.
-
-### Browsercontroles en extra profielen
-
-Installeer voor deze opdrachten Google Chrome met WebGL 2 en de ontwikkelafhankelijkheden Playwright en Sharp uit `package.json`. De eerste pakketinstallatie vereist toegang tot de pakketbron. De scripts gebruiken het lokaal geïnstalleerde Chrome-kanaal. Voer de metingen afzonderlijk uit, zonder gelijktijdige video-export.
+De Windows-build controleert zelf of alle ingesloten bytes overeenkomen. Voor de browserproeven installeer je de ontwikkelpakketten uit package.json en gebruik je de volgende opdrachten.
 
 ```powershell
 npm install
-New-Item -ItemType Directory -Force -Path qa | Out-Null
 npm run test:gpu
-node tools/bench.cjs 2 1
-node tools/profiles.cjs --check
+node tools/bench.cjs 1 1 2 2
+node tools/normals45.cjs --details
+node tools/pins45.cjs
+node tools/clearance45.cjs 0,1,2,3 25 720
 ```
 
-De browsertests controleren onder meer keuzemenu's, instellingen, volledige schermweergave en een wandeling met gesimuleerde controller. De benchmark test achtereenvolgens Balanced en Performance. Het profielscript schrijft drie extra startpagina's in `outputs/profiles-v4` voor Balanced op 1080p met dynamische schaal, Performance op vaste 1080p en Ultra op 4K. De apparaatnamen geven het beoogde gebruik aan.
+De getallen 45 in de namen van enkele audits verwijzen naar de eerste versie van de test. Ze gebruiken de actuele bron. De binaire uitvoer en de HTML kunnen lokaal opnieuw worden gemaakt. Het standaardpakket bevat ook eerdere HTML-versies voor vergelijking.
 
-### Beelden, inspectie en rondleiding opnieuw renderen
+## Licht opnieuw berekenen
+
+De al berekende gegevens staan in deze bronuitgave. Na modelwijzigingen kun je de belichting als volgt vernieuwen. Sluit zware applicaties af als er weinig geheugen beschikbaar is.
 
 ```powershell
-node tools/study.cjs qa/ultra4 4 3840 4 docs/VIEWS4.json
-node tools/inspection.cjs qa/inspect4final 1152
-node tools/tour-export.cjs 1920 180 3 24
-node tools/film-scan.cjs outputs/Stargate-Command-v4.0-Rondleiding.mp4
+$env:SGC_BAKE_THREADS='3'
+node tools/bake.cjs 32
+node tools/irradiance.cjs 256
+node tools/probes.cjs src 128 192
+node tools/build.cjs
 ```
 
-De eerste opdracht rendert de 26 nieuwe camerapunten op Ultra met vier samples. De tweede genereert vijf reeksen van tien diagnostische beelden uit een tijdelijke inspectiepagina. De filmexport gebruikt Chrome met WebCodecs voor H.264 en AAC. Hij berekent alle 4320 beelden op High en de stereomix op dezelfde tijdlijn. De laatste opdracht controleert een steekproef van de MP4. Voor een korte proef rond de activatie gebruik je `node tools/tour-export.cjs 1280 8 2 24 113`. Die schrijft naar `qa/tour-preview.mp4`.
-
-## Bronnen en projectopbouw
-
-- [Onderzoek](RESEARCH.md), [bronregister](REFERENCE_REGISTER.md) en [beeldindex](docs/SOURCE_INDEX.md)
-- [Tunnel en cameraprojectie](docs/TUNNELS4.md), [controlekamer](docs/STATIONS4.md) en [industriële details](docs/INDUSTRY4.md)
-- [Iris](docs/IRIS4.md), [geluid](docs/AUDIO4.md), [modelcontrole](MODEL_REVIEW.md) en [materialen](MATERIAL_REVIEW.md)
-- [Beeldcontrole](QUALITY_REVIEW.md), [beperkingen](KNOWN_ISSUES.md), [wijzigingen](CHANGELOG.md), [projectstatus](PROJECT_STATE.md) en [vervolgwerk](NEXT_STEPS.md)
-
-De bronmodellen zijn procedureel opgebouwd in `src`. De scripts voor beeldonderzoek uit eerdere versies kunnen oude builds, tussentijdse modellen of lokaal opgeslagen referentiefoto's verwachten. De bovenstaande bouw- en testopdrachten werken met het materiaal van versie 4.0. De setfoto's van derden blijven bij hun oorspronkelijke bronnen.
-
-Onafhankelijke technische fanstudie voor persoonlijk gebruik. Geen officiële uitgave.
-## Beeldverslag opnieuw opbouwen
-
-Het distributiearchief bevat de oude zelfstandige pagina en beide cameratabellen. Maak eerst de nieuwe opnamen met de hierboven genoemde opdrachten. De bouwer verwacht de mappen qa/ultra4 en qa/inspect4final. Gebruik daarna in PowerShell vanuit de uitgepakte map de volgende opdrachten.
+## Opnamen en losse werkmodellen
 
 ```powershell
-$env:SGC_VIEW = 'outputs/Stargate-Command-v3.0.html'
-node tools/study.cjs qa/v3match4 3 1600 3 docs/VIEWS3.json
-Remove-Item Env:\SGC_VIEW
-node tools/report4.cjs
-node tools/check-report4.cjs
+$env:SGC_VIEW='outputs/Stargate-Command-v4.5.html'
+node tools/study.cjs qa/before46 4 1280 1 docs/VIEWS46.json
+$env:SGC_VIEW='outputs/Stargate-Command-v4.6.html'
+node tools/study.cjs qa/after46 4 1280 1 docs/VIEWS46.json
+node tools/study.cjs qa/inspect46 4 1024 1 docs/INSPECT46.json
+node tools/studio46.cjs qa/studio46 crt,phone,palm,console,keys,mouse,pc,chair,dial,mic,cup,headset 1920
+node tools/studio46.cjs qa/studio46extra extra 1920
+node tools/export46.cjs qa/glb46
+node tools/export46.cjs qa/glb46extra extra
+node tools/products46.cjs
+node tools/report46.cjs --check
 ```
 
-Het verslag gebruikt de opgeslagen meetresultaten in docs/validation4. Het opent zonder externe scripts. De klikbare bronlinks leiden naar de betreffende website. De nieuwe en oude beelden zijn hieronder ook als overzicht beschikbaar.
+De 36 camera's houden tijdstip, deurstand, beeldhoek en resolutie gelijk tussen beide versies. De 42 inspecties gebruiken veertien meetpunten met elk drie hoeken. Het standpunt ligt op 0,20 m van het gekozen detailpunt. De afstand tot het dichtstbijzijnde uitstekende deel kan kleiner zijn. De studio gebruikt de onderdelen van het hoogste detailniveau. De 75 PNG's staan na de controle in `qa/producten46` en de vijftien GLB-bestanden in `qa/modellen46`.
 
-- [3.0](docs/validation4/v3.jpg), [4.0](docs/validation4/v4.jpg) en [de materiaalproeven](docs/validation4/passes.jpg)
-- [Vergelijking en eindcontrole](QUALITY_REVIEW.md) en [prestaties](PERFORMANCE.md)
-- [Zelfstandige pagina 3.0 voor de vergelijking](outputs/Stargate-Command-v3.0.html)
-
-Met `node tools/decode4.cjs` kan Chrome alle videobeelden van de MP4 uit deze uitgave controleren. Dit script gaat uit van de vaste uitvoer van de meegeleverde MP4-schrijver. De helper tour-repair4.cjs diende om een ontbrekende groep van de eerste export te vervangen en is bij een normale nieuwe export overbodig.
+De aanvullende detailbijlage bevat historische tussenstanden. De daarin ingesloten beelden van de vroege werkversie zijn apart meegeleverd in de zelfstandige HTML-bijlage. De huidige bron genereert de verbeterde versie. Gebruik [de twintig extra camerastanden](docs/AUDIT46.json) voor een nieuwe controle.

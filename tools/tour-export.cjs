@@ -147,9 +147,9 @@ async function capture({html,work,output,width=1920,seconds=180,q=2,fps=24,start
 if(require.main===module){
  const [width=1920,seconds=180,q=2,fps=24,start=0]=process.argv.slice(2).map(Number);
  const full=seconds===180&&start===0;
- capture({width,seconds,q,fps,start,html:path.join(root,'outputs/Stargate-Command-v4.0.html'),
+ capture({width,seconds,q,fps,start,html:path.join(root,'outputs/Stargate-Command-v4.6.html'),
    work:path.join(root,full?'qa/tour-film':'qa/tour-test'),
-   output:path.join(root,full?'outputs/Stargate-Command-v4.0-Rondleiding.mp4':'qa/tour-preview.mp4')
+   output:path.join(root,full?'outputs/Stargate-Command-v4.6-Rondleiding.mp4':'qa/tour-preview.mp4')
  }).catch(e=>{console.error(e);process.exitCode=1});
 }
 module.exports={capture,pcm};

@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  const b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage({viewport:{width:1280,height:720}}),errors=[];
  p.on('pageerror',e=>errors.push(e.message.slice(0,200)));p.setDefaultTimeout(75000);
  try{
- await p.goto(pathToFileURL(path.resolve('outputs/Stargate-Command-v4.0.html')).href);
+ await p.goto(pathToFileURL(path.resolve('outputs/Stargate-Command-v4.6.html')).href);
  await p.waitForFunction(()=>window.Gateroom);
  await p.locator('#tour').click();await p.waitForFunction(()=>Gateroom.status.mode==='tour'&&Gateroom.status.sec>.2);
  await p.keyboard.press('Escape');await p.locator('#continue').click();await p.waitForFunction(()=>Gateroom.status.mode==='tour'&&Gateroom.status.sec>.42);

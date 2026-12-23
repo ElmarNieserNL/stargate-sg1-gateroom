@@ -14,7 +14,7 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{pa
   window.pad={connected:true,mapping:'standard',id:'QA Standard Gamepad',index:0,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
   Object.defineProperty(navigator,'getGamepads',{value:()=>[pad]})
  });
- await p.goto(pathToFileURL(path.resolve('outputs/Stargate-Command-v4.0.html')).href+'?preset='+q);
+ await p.goto(pathToFileURL(path.resolve('outputs/Stargate-Command-v4.6.html')).href+'?preset='+q);
  await p.waitForFunction(()=>window.Gateroom,null,{timeout:60000});
  await p.exposeFunction('snap',async name=>p.screenshot({path:shots+'/'+name+'.jpg',quality:90}));
  const results=await p.evaluate(async ()=>{

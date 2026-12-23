@@ -66,7 +66,9 @@ function makePassage(root) {
    for(let i=0;i<5;i++){
     const a=2*pi*i/5;line(h,red,[0,0,-.008],[Math.cos(a)*R,Math.sin(a)*R,0],.009,6)
    }
-   bolt(h,0,0,.02,.013,brass)
+   line(h,edge,[0,0,.014],[0,0,.021],.019,12);
+   bolt(h,0,0,.02,.014,brass);
+   line(h,dark,[0,0,.029],[0,0,.033],.007,8)
  }
  // One fixed sRGB atlas. Text is laid out at print resolution, inset past the gutters.
  const sheet=document.createElement('canvas');sheet.width=sheet.height=1536;
@@ -81,7 +83,7 @@ function makePassage(root) {
   const x=cursor%4*384,y=Math.floor(cursor/4)*192;cursor++;cells[id]=[x,y];
   ink.save();ink.translate(x,y);ink.beginPath();ink.rect(0,0,384,192);ink.clip();fn();
   // Enamel chips collect at the folded edges of a notice. Fixed seed for stills.
-  if(!['dial','panel','ticket'].includes(id)){
+  if(!['dial','panel','ticket','controls'].includes(id)){
    let seed=cursor*11;
    const next=()=>((seed=seed*16807%2147483647)/2147483647);
    for(let i=0;i<165;i++){
@@ -127,7 +129,7 @@ function makePassage(root) {
   paint(0,0,384,192,'#202321');
   for(let i=-100;i<470;i+=42){ink.fillStyle='#d5a223';ink.beginPath();ink.moveTo(i,0);ink.lineTo(i+20,0);ink.lineTo(i-18,192);ink.lineTo(i-38,192);ink.fill()}
  });
- function dial(id,angle){tag(id,()=>{
+ tag('dial',()=>{
   paint(0,0,384,192,'#262725');circle(192,96,88,'#e1dfc8');
   for(let i=0;i<=40;i++){
    const a=pi*(.79+1.42*i/40);
@@ -137,10 +139,39 @@ function makePassage(root) {
    if(i%5===0)text(i*4,96+Math.sin(a)*54,12,'#272927',192+Math.cos(a)*53)
   }
   text('psi',124,14,'#323632');circle(192,96,9,'#171b19');
-  const c=Math.cos(angle),s=Math.sin(angle);
-  ink.beginPath();ink.moveTo(192-13*c,96-13*s);ink.lineTo(192+71*c,96+71*s);ink.lineWidth=4;ink.strokeStyle='#962827';ink.stroke()
- })}
- dial('dial',-1.18);dial('return',-1.66);
+  text('316 SS',141,7,'#42443f');
+ });
+ // A single face for both dials frees a cell for the escutcheon and the twelve keys.
+ tag('controls',()=>{
+  paint(0,0,384,192,'#272c2a');
+  for(const s of [-1,1]){
+   const y=96+s*59;
+   text(s<0?'I   ON':'O  OFF',y,24,'#ede7d3',141,77);
+   ink.beginPath();ink.arc(96,96,66,pi-.74,pi+.74);
+   ink.strokeStyle='#c5beaa';ink.lineWidth=3;ink.stroke();
+   paint(27,y-6,32,12,s<0?'#ab5837':'#6dada0');
+  }
+  for(let i=0;i<12;i++){
+   const x=216+i%3*48,y=24+Math.floor(i/3)*48;
+   paint(x-24,y-24,48,48,'#d7d4be');text('123456789*0#'[i],y,32,'#222625',x,39)
+  }
+ });
+ function controlMark(p,key,x,y,z,w,h){
+  const [a,d]=cells.controls;
+  const left=key<0?0:192+key%3*48,top=key<0?0:Math.floor(key/3)*48,size=key<0?192:48;
+  const l=(a+left+2)/1536,r=(a+left+size-2)/1536,u=1-(d+top+2)/1536,v=1-(d+top+size-2)/1536;
+  const o=new Mesh(geom([-w/2,-h/2,0,w/2,-h/2,0,w/2,h/2,0,-w/2,h/2,0],
+   [0,0,1,0,0,1,0,0,1,0,0,1],[l,v,r,v,r,u,l,u],[0,1,2,0,2,3]),print);
+  o.position.set(x,y,z);p.add(o)
+ }
+ let localLegends;
+ function equipmentLabel(...args){
+  const o=propLabel46(...args);
+  if(!localLegends){
+   localLegends=o.material.clone();localLegends.userData.passage=true
+  }
+  o.material=localLegends;return o
+ }
  tag('ticket',()=>{
   paint(0,0,384,192,'#dcd3b3');text('USAF   /   INSPECTION',28,25,'#232c2e');
   for(let j=0;j<6;j++)paint(22,51+22*j,340,2,'#645f54');
@@ -235,8 +266,8 @@ function makePassage(root) {
  const axisY=1.20,ri=1.62,rw=1.835,pitchRing=.7375;
  const centers=Array.from({length:9},(_,k)=>.513+k*pitchRing);
  const fall=Math.acos(-axisY/ri);
- const lining=finish(0x958d88,.014,.81,1),bandSteel=finish(0x897f76,.096,.659),
-   sill=finish(0x9d9085,.13,.61),galv=finish(0x918b82,.69,.465,22);
+ const lining=finish(0x958d88,.014,.81,1),bandSteel=finish(0x747573,.24,.55),
+   sill=finish(0x989893,.49,.46,22),galv=finish(0x918b82,.69,.465,22);
  function roll(p,m,z,a,b,profile,count=Math.max(2,Math.ceil(Math.abs(b-a)*20))){
   const pos=[],n=[],uv=[],ix=[];
   for(let k=1;k<profile.length;k++){
@@ -260,26 +291,58 @@ function makePassage(root) {
  // edge strips catches light on the 0.9 mm break at the rolled inside face.
  const washer=finish(0x48443d,.45,.53,8),pale=finish(0xc0ad98,.12,.554),
        casing=finish(0x827a74,.097,.665),slip=finish(0x726456,.085,.73);
- function bearing(z,marker,phase=0){
+ // A triangular stiffener welded between the rolled web and each anchor
+ // plate. Generate both sides with flat normals so the sheared edge reads.
+ function stiffener(p,x,z,d) {
+  const pos=[],n=[],uv=[],ix=[];
+  const pts=[];
+  for(const a of [-.006,.006])for(const [y,b] of [[.017,.018],[.017,.087],[.134,.018]])
+   pts.push([x+a,y,z+b*d]);
+  function face(...indices){
+   if(d<0)indices.reverse();
+   const [a,b,c]=indices.map(i=>pts[i]),normal=unit(cross(sub3(b,a),sub3(c,a)));
+   const base=pos.length/3;
+   for(const i of indices){pos.push(...pts[i]);n.push(...normal);uv.push(pts[i][1],pts[i][2])}
+   ix.push(base,base+1,base+2);
+   if(indices.length===4)ix.push(base,base+2,base+3)
+  }
+  face(0,1,2);face(3,5,4);face(0,3,4,1);face(1,4,5,2);face(2,5,3,0);
+  p.add(new Mesh(geom(pos,n,uv,ix),slip))
+ }
+ function bearing(z,marker){
   for(const d of sides){
    const a=d<0?-fall:.239,b=d<0?-.239:fall;
    roll(tunnel,marker,z,a,b,[[rw+.011,-.019],[ri+.006,-.019],[ri+.006,.019],[rw+.011,.019]]);
    roll(tunnel,sill,z,a,b,[[ri+.012,-.037],[ri+.0009,-.037],[ri,-.0361],[ri,.0361],[ri+.0009,.037],[ri+.012,.037]]);
    roll(tunnel,slip,z,a,b,[[rw,-.046],[rw-.01,-.046],[rw-.01,.046],[rw,.046]]);
    const heel=d*Math.sqrt(ri*ri-axisY*axisY);
-   box(tunnel,slip,heel+d*.145,.004,z,.302,.008,.102,.0007);
+   box(tunnel,washer,heel+d*.151,.003,z,.331,.006,.192);
+   box(tunnel,slip,heel+d*.151,.012,z,.325,.013,.186,.0012);
+   for(const side of sides){
+    stiffener(tunnel,heel+d*.19,z,side);
+    for(const offset of [.066,.267]){
+     const x=heel+d*offset,Z=z+side*.063;
+     line(tunnel,washer,[x,.018,Z],[x,.022,Z],.021,8);
+     line(tunnel,galv,[x,.021,Z],[x,.038,Z],.015,6)
+    }
+   }
+   const cap=group(tunnel,d*1.728*Math.sin(.239),axisY+1.728*Math.cos(.239),z);
+   cap.rotation.z=-d*.239;
+   box(cap,slip,0,0,0,.017,.217,.092,.001);
    // Three welded arc segments meet between bolt groups. Washers seat
    // against the web. Both ends of the through-bolt are visible in motion.
    for(let j=0;j<11;j++){
     if(z<9.5&&j%3!==0)continue;
     const theta=d*(.342+j*.19),x=1.727*Math.sin(theta),y=axisY+1.727*Math.cos(theta);
-    line(tunnel,washer,[x,y,z-.023],[x,y,z+.023],z>9.5?.036:.0215,10);
-    line(tunnel,z>9.5?galv:slip,[x,y,z-.034],[x,y,z+.034],z>9.5?.028:.018,6)
+    line(tunnel,washer,[x,y,z-.024],[x,y,z+.024],z>9.5?.036:.029,10);
+    line(tunnel,galv,[x,y,z-.037],[x,y,z+.037],z>9.5?.028:.022,6)
    }
    for(const t of [.807,1.976]){
     const x=Math.sin(t*d),y=Math.cos(t*d);
     const v=group(tunnel,x*1.728,axisY+1.728*y,z);v.rotation.z=-t*d;
-    box(v,slip,0,0,0,.005,.187,.041)
+    box(v,slip,0,0,0,.102,.185,.049);
+    box(v,washer,0,0,0,.004,.185,.051);
+    for(const j of sides)line(v,galv,[j*.029,0,-.035],[j*.029,0,.035],.015,6)
    }
   }
  }
@@ -335,10 +398,17 @@ function makePassage(root) {
   const y=(j+1)*lift/6,z=(j+.5)*.30;
   box(stairs,metal,0,y-.029,z,2.598,.058,.298,.006);
   box(stairs,grille,0,y+.001,z+.015,2.43,.007,.244);
-  box(stairs,dark,0,y-.105,z-.097,2.558,.139,.032);
-  box(stairs,mustard,0,y-.01,z-.13,2.582,.031,.047,.003);
-  box(stairs,rubber,0,y+.006,z-.082,2.399,.004,.034);
+  // Return the folded riser onto the tread below, including the end
+  // plates. The inclined concrete underneath is set back at each step.
+  box(stairs,slate,0,y-.116,z-.114,2.568,.133,.032);
+  box(stairs,metal,0,y-.166,z-.135,2.568,.019,.027,.0015);
+  box(stairs,rubber,0,y-.066,z-.133,2.568,.019,.009);
+  box(stairs,mustard,0,y-.007,z-.13,2.582,.025,.047,.0025);
+  box(stairs,dark,0,y+.005,z-.082,2.399,.004,.046);
+  for(const d of sides)box(stairs,rubber,0,y+.008,z-.082+d*.011,2.398,.004,.014);
   for(const s of sides){
+   for(const d of [.355,1.065])
+    line(stairs,galv,[s*d,y-.113,z-.138],[s*d,y-.113,z-.128],.012,6);
    box(stairs,edge,s*1.229,y-.008,z,.075,.028,.256,.004);
    line(stairs,dark,[s*1.227,y+.003,z+.043],[s*1.227,y+.012,z+.043],.012,6);
    box(stairs,metal,s*1.072,y-.132,z,.046,.179,.217)
@@ -351,10 +421,15 @@ function makePassage(root) {
   const postAt=[[-.42,0],[.12,.178],[.78,.534],[1.68,1.068],[2.22,1.068]];
   for(const [z,y] of postAt){
    const Y=Math.max(0,Math.min(lift,z*lift/run));
-   box(stairs,dark,X,y+.02,z,.135,.04,.143,.005);
-   box(stairs,edge,X,y+.05,z,.075,.057,.076,.003);
-   for(const a of sides)line(stairs,metal,[X+a*.05,y+.04,z],[X+a*.05,y+.052,z],.011,6);
+   box(stairs,dark,X,y+.016,z,.138,.032,.144,.003);
+   box(stairs,metal,X,y+.035,z,.135,.012,.141,.002);
+   line(stairs,metal,[X,y+.039,z],[X,y+.107,z],.039,12);
+   line(stairs,edge,[X,y+.097,z],[X,y+.11,z],.042,12);
+   for(const a of sides)for(const d of sides)
+    line(stairs,galv,[X+a*.048,y+.041,z+d*.05],[X+a*.048,y+.053,z+d*.05],.011,6);
    line(stairs,metal,[X,y+.053,z],[X,Y+railTop,z],.027,10);
+   line(stairs,metal,[X,Y+.448,z],[X,Y+.53,z],.033,10);
+   line(stairs,galv,[X-.039,Y+.489,z],[X+.039,Y+.489,z],.009,6);
    line(stairs,edge,[X,Y+railTop-.067,z],[X,Y+railTop-.021,z],.034,10)
   }
   const rail=(h,r,m)=>{
@@ -416,10 +491,26 @@ function makePassage(root) {
    box(h,metal,0,.009,s*.136,len+.051,.076,.024,.0012);
    box(h,metal,s*(len*.5+.013),.011,0,.033,.081,.278,.0012);
    box(h,edge,s*(len*.353),.126,0,.029,.138,.199);
-   for(const v of sides)box(h,dark,s*len*.346,.008,v*.147,.049,.044,.008)
+   // Pressed end shoes with recessed sockets and two spring catches per side.
+   box(h,slate,s*(len*.5-.017),-.02,0,.041,.026,.26);
+   box(h,galv,s*(len*.5+.008),-.032,0,.021,.01,.256);
+   line(h,dark,[s*(len*.5-.015),-.032,0],[s*(len*.5-.015),-.038,0],.011,6);
+   for(const v of sides){
+    box(h,cream,s*(len*.5-.012),.002,v*.066,.026,.051,.056);
+    box(h,dark,s*len*.346,.008,v*.147,.049,.044,.008);
+    box(h,edge,s*len*.346,-.009,v*.151,.034,.054,.007);
+    box(h,galv,s*len*.346,-.036,v*.129,.032,.006,.051)
+   }
+   box(h,rubber,0,-.021,s*.116,len-.07,.023,.023);
+   box(h,edge,0,-.032,s*.119,len-.07,.007,.009);
+   box(h,diffuser,0,-.021,s*.055,len-.074,.014,.103,.0015)
   }
-  box(h,diffuser,0,-.022,0,len,.012,.22,.0012);
-  for(const a of [-.408,-.208,.208,.408])box(h,cream,len*a,-.031,0,.004,.006,.248)
+  // Slim central reflector seam and cross ties, seen from below.
+  box(h,metal,0,-.011,0,len-.07,.038,.007);
+  for(const a of [-.408,-.208,.208,.408])box(h,galv,len*a,-.031,0,.006,.006,.248);
+  const rating=group(h,-len*.5-.008,-.038,.001,turn);
+  rating.rotation.set(turn,turn,0,'YXZ');
+  equipmentLabel(rating,'lamp',0,0,.0005,.109,.016)
  }
  for(const x of [-5.35,-7,-8.65,-10.30])light(x,2.88,8.8,0,1.223);
  light(-12.6,2.96,8.8,0,1.59);light(-15.34,2.895,8.8,0,1.21);
@@ -428,9 +519,15 @@ function makePassage(root) {
  function cage(p,x,y,z,m){
   const item=group(p,x,y,z);
   box(item,slate,0,0,0,.17,.213,.066,.0025);
-  box(item,m,0,0,.064,.103,.155,.077,.007);
+  box(item,dark,0,0,.036,.121,.169,.018,.004);
+  box(item,m,0,0,.071,.103,.149,.062,.007);
   for(let i=-1;i<=1;i++)box(item,dark,i*.047,0,.108,.008,.171,.011);
-  for(const s of sides)box(item,dark,0,s*.081,.07,.131,.014,.104,.003)
+  box(item,metal,0,0,.115,.118,.007,.007);
+  for(const s of sides){
+   box(item,dark,0,s*.081,.07,.131,.014,.104,.003);
+   box(item,galv,0,s*.091,.052,.118,.006,.04);
+   for(const t of sides)bolt(item,t*.071,s*.09,.032,.005)
+  }
  }
  // Curved service-glass light boxes sit between ribs. The lit strip
  // follows the lining, separated from its surround by a recessed gasket.
@@ -438,6 +535,13 @@ function makePassage(root) {
   const u=d<0?-2.153:1.752,v=d<0?-1.752:2.153;
   roll(tunnel,slip,z,u,v,[[rw+.001,-.123],[rw-.033,-.123],[rw-.033,.123],[rw+.001,.123]]);
   roll(tunnel,galv,z,u+.009,v-.009,[[rw-.032,-.112],[rw-.039,-.112],[rw-.039,.112],[rw-.032,.112]]);
+  roll(tunnel,rubber,z,u+.021,v-.021,[[rw-.04,-.095],[rw-.04,.095]]);
+  for(const a of [u+.019,v-.019]){
+   const clip=group(tunnel,Math.sin(a)*(rw-.047),axisY+Math.cos(a)*(rw-.047),z);
+   clip.rotation.z=-a;
+   box(clip,metal,0,0,0,.035,.01,.205);
+   for(const s of sides)line(clip,edge,[0,-.004,s*.082],[0,-.012,s*.082],.008,6)
+  }
   roll(tunnel,diffuser,z,u+.025,v-.025,[[rw-.041,-.086],[rw-.041,.086]]);
   for(let k=0;k<6;k++){
    const a=u+.019+k*(v-u-.038)/5,x=Math.sin(a),y=Math.cos(a);
@@ -464,31 +568,116 @@ function makePassage(root) {
  const liftDoor=finish(0x485963,.09,.43);
  box(elevator,form,0,1.577,-.081,3.22,3.154,.162);
  box(elevator,dark,0,1.18,.035,1.778,2.36,.074,.002);
+ // One continuous, dark sill extrusion with a real 16 mm groove. The two
+ // sliding shoes on each panel drop into this groove, clear of the floor.
+ box(elevator,dark,0,.003,.173,1.644,.006,.202,.0007);
+ for(const [a,d] of [[.072,.09],[.106,.151],[.1515,.207],[.2075,.266]])
+   box(elevator,metal,0,.009,(a+d)*.5,1.644,.008,d-a,.0009);
+ for(const z of [.111,.149,.187,.225,.262]){
+  box(elevator,dark,0,.013,z,1.409,.001,.005);
+  box(elevator,edge,0,.0134,z-.003,1.409,.0016,.002)
+ }
+ for(const x of [-.641,-.293,.293,.641])line(elevator,galv,[x,.013,.244],[x,.015,.244],.008,8);
+ box(elevator,rubber,0,1.111,.104,.012,2.187,.036);
  for(const s of sides){
-  box(elevator,liftDoor,s*.353,1.107,.091,.698,2.214,.074,.0014);
+  box(elevator,liftDoor,s*.353,1.108,.091,.698,2.177,.074,.0014);
+  for(const x of [.091,.591]){
+   box(elevator,rubber,s*x,.016,.098,.107,.018,.012,.0008);
+   box(elevator,galv,s*x,.022,.116,.135,.007,.042,.0007)
+  }
+  box(elevator,dark,s*.013,1.103,.128,.018,2.164,.004,.0005);
+  box(elevator,edge,s*.019,1.103,.130,.003,2.164,.002,.0004);
+  box(elevator,metal,s*.353,.319,.128,.679,.004,.004,.0005);
+  for(const x of [.092,.592]){
+   const y=2.112;
+   box(elevator,dark,s*x,y,.131,.126,.075,.006,.001);
+   box(elevator,metal,s*x,y,.135,.119,.068,.005,.0008);
+   line(elevator,dark,[s*x,y,.137],[s*x,y,.142],.023,18);
+   line(elevator,galv,[s*x,y,.142],[s*x,y,.147],.020,18);
+   line(elevator,dark,[s*x,y,.147],[s*x,y,.152],.011,6);
+   for(const a of [-1,1])bolt(elevator,s*x+a*.045,y,.137,.005,edge)
+  }
   label(elevator,s<0?'well2':'well8',s*.355,1.193,.129,.604,.573);
-  box(elevator,slate,s*.353,.17,.13,.688,.259,.004);
+  box(elevator,dark,s*.353,.174,.13,.687,.266,.006);
+  box(elevator,metal,s*.353,.174,.134,.674,.254,.006,.001);
+  for(const x of [.046,.659])for(const y of [.072,.276])
+   line(elevator,galv,[s*x,y,.137],[s*x,y,.141],.008,6);
+  box(elevator,rubber,s*.69,1.114,.159,.027,2.208,.067);
+  box(elevator,galv,s*.701,1.114,.204,.014,2.208,.028,.0014);
   box(elevator,metal,s*.759,1.123,.110,.12,2.246,.221,.002);
   box(elevator,dark,s*.901,1.142,.084,.172,2.284,.169,.0014);
   for(const k of [-1,1])label(elevator,'trim',s*.901,(k+2)*.571,.171,1.142,.167).rotation.z=turn;
   for(const y of [.12,1.14,2.22])bolt(elevator,s*.899,y,.171,.009);
+  box(elevator,dark,s*.759,.077,.219,.129,.15,.025,.0018);
+  for(const y of [.074,.594,1.601,2.155])bolt(elevator,s*.762,y,y>.12?.219:.23,.011,galv);
+  for(const y of [.21,1.97])box(elevator,dark,s*1.36,y,.012,.185,.022,.025);
   for(const j of [0,1,2]){
    const x=s*(1.304+j*.056);
    line(elevator,metal,[x,.025,.041],[x,3.172,.041],.015,10);
    for(const y of [.21,1.97])box(elevator,galv,x,y,.048,.045,.02,.046)
   }
+  box(elevator,dark,s*1.335,1.314,.044,.276,.483,.089,.002);
   box(elevator,slate,s*1.335,1.314,.099,.26,.471,.130,.002);
+  for(const x of [-.109,.109])for(const y of [1.104,1.524])bolt(elevator,s*1.335+x,y,.164,.006,galv);
   label(elevator,'warning',s*1.335,1.216,.165,.184,.078);
   box(elevator,dark,s*1.335,1.38,.165,.086,.165,.016);
-  box(elevator,metal,s*1.335,1.38,.188,.095,.025,.077,.001).rotation.z=.62;
+  line(elevator,rubber,[s*1.335,1.38,.172],[s*1.335,1.38,.178],.032,22);
+  line(elevator,galv,[s*1.335,1.38,.178],[s*1.335,1.38,.186],.026,22);
+  box(elevator,metal,s*1.335,1.38,.202,.095,.025,.047,.001).rotation.z=.62;
+  box(elevator,rubber,s*1.335,1.38,.227,.084,.016,.005,.0009).rotation.z=.62;
+  for(const k of [-1,1]){
+   const y=1.38+k*.059;
+   box(elevator,k>0?red:green,s*1.335,y,.174,.031,.009,.003);
+   for(const dx of [-.028,.028])bolt(elevator,s*1.335+dx,y,.173,.004,edge);
+   for(const x of [1.304,1.36,1.416]){
+    const h=1.314+k*.241;
+    line(elevator,galv,[x*s,h,.041],[x*s,h+k*.019,.041],.022,6);
+    line(elevator,rubber,[x*s,h+k*.019,.041],[x*s,h+k*.024,.041],.0188,12)
+   }
+  }
  }
  box(elevator,metal,0,2.246,.122,1.6,.098,.237,.002);
+ box(elevator,rubber,0,2.194,.164,1.405,.023,.082);
+ box(elevator,galv,0,2.194,.215,1.412,.013,.026,.001);
+ for(const x of [-.718,-.36,.36,.718])bolt(elevator,x,2.25,.239,.01,galv);
  box(elevator,slate,0,2.371,.084,1.968,.17,.169,.001);
  label(elevator,'headStrip',0,2.37,.171,1.97,.167);
+ box(elevator,dark,1.095,1.216,.024,.115,.259,.05,.002);
  box(elevator,metal,1.095,1.216,.058,.094,.242,.062,.002);
- line(elevator,dark,[1.095,1.235,.088],[1.095,1.235,.099],.03,12);
- line(elevator,amber,[1.095,1.235,.098],[1.095,1.235,.101],.018,12);
- line(elevator,metal,[1.095,0,.048],[1.095,1.096,.048],.011,8);
+ const call=group(elevator,1.095,1.216,.089);
+ box(call,rubber,0,0,.0007,.092,.237,.002,.0005);
+ box(call,galv,0,0,.0028,.09,.235,.0026,.00038);
+ const cap=(m,y,a,d,r,n=28)=>line(call,m,[0,y,a],[0,y,d],r,n);
+ for(const y of [-.102,.102]){
+  cap(dark,y,.004,.0048,.0068,12);
+  cap(edge,y,.0048,.006,.0054,12);
+  box(call,dark,0,y,.0061,.007,.0013,.0005).rotation.z=11*y
+ }
+ // The raised arrow is surrounded by a thin amber light pipe. Behind it
+ // are the steel pressel, dark isolator and annular bezel.
+ cap(rubber,.015,.004,.005,.029);
+ cap(metal,.015,.005,.007,.0276);
+ cap(edge,.015,.007,.008,.026);
+ cap(dark,.015,.008,.009,.023);
+ cap(amber,.015,.009,.0099,.021);
+ cap(rubber,.015,.0099,.0102,.0183);
+ cap(edge,.015,.0102,.0123,.0175);
+ cap(galv,.015,.0123,.0129,.0166);
+ for(const k of [-1,1])box(call,rubber,.005*k,.017,.0139,.015,.0038,.0023,.0006).rotation.z=-k*.78;
+ box(call,rubber,0,.01,.0139,.0038,.012,.0023,.0005);
+ box(call,dark,0,.068,.005,.052,.014,.002,.0004);
+ for(let i=0;i<5;i++)box(call,amber,-.018+i*.009,.068,.0064,.004,.005,.001);
+ for(let i=-3;i<=3;i++)for(let j=0;j<4;j++){
+  const x=i*.007,y=-.04-j*.007;
+  line(call,rubber,[x,y,.004],[x,y,.0045],.00195,8)
+ }
+ for(const y of [-.117,-.129])line(call,galv,[0,y,-.041],[0,y-.012,-.041],.016,6);
+ line(elevator,metal,[1.095,0,.048],[1.095,1.096,.048],.011,10);
+ for(const y of [.107,.764]){
+  box(elevator,metal,1.095,y,.023,.067,.017,.046,.001);
+  box(elevator,galv,1.095,y,.048,.03,.021,.029,.001);
+  for(const x of [1.07,1.12])bolt(elevator,x,y,.045,.004,edge)
+ }
  obstacles.push([-13.65,4.4,-11.55,4.657]);
 
  // The wall at the end of the run uses conduit-fed high voltage safety
@@ -497,30 +686,63 @@ function makePassage(root) {
  const distribution=group(hall,-16.50,0,8.8,turn);
  box(distribution,form,0,1.575,-.080,3.92,3.15,.16);
  const panelPaint=finish(0x90928d,.073,.53),shoe=finish(0x5d5a52,.36,.52);
+ function hinge(p,x,y,z,size){
+  const a=group(p,x,y,z);
+  box(a,metal,.006,0,-.009,.024,size,.018);
+  line(a,dark,[0,-size*.53,0],[0,size*.53,0],.007,7);
+  for(const i of [-1,0,1])line(a,i?metal:edge,[0,size*(i/3-.148),0],[0,size*(i/3+.148),0],.010,8)
+ }
+ function gland(p,x,y,z,r,dir=1){
+  const tip=a=>[x,y+dir*r*a,z];
+  line(p,dark,tip(-.1),tip(.43),r*1.78,10);
+  line(p,edge,tip(.42),tip(1.69),r*1.52,6);
+  line(p,metal,tip(1.68),tip(2.42),r*1.26,10)
+ }
  function disconnect(p,x,y,w,h,access){
   const c=group(p,x,y,0);
   for(const t of sides){
    box(c,galv,t*w*.39,0,.026,.023,h+.066,.056);
    for(const d of sides)bolt(c,t*w*.39,d*(h*.5+.02),.053,.008)
   }
-  box(c,shoe,0,0,.112,w,h,.134,.0018);
-  box(c,panelPaint,0,0,.187,w-.004,h-.009,.019,.0012);
-  box(c,metal,-.009,.111*h,.198,w*.373,h*.317,.004);
-  for(const t of sides)for(const d of sides)bolt(c,t*(w*.5-.015),d*(h*.5-.024),.196,.0063,galv);
-  line(c,galv,[-.009,.113*h,.201],[-.009,.113*h,.248],.027,12);
-  box(c,dark,-.056,.113*h-.034,.248,.142,.037,.026,.002).rotation.z=.62;
-  line(c,red,[-.11,.113*h-.074,.23],[-.11,.113*h-.074,.272],.021,8);
-  label(c,'warning',0,-h*.222,.197,w*.698,.075)
+  box(c,shoe,0,0,.111,w,h,.132,.0025);
+  box(c,rubber,0,0,.178,w-.009,h-.01,.007);
+  box(c,panelPaint,0,0,.189,w-.003,h-.005,.016,.0018);
+  for(const t of sides){
+   hinge(c,-w*.49,h*.298*t,.185,.054);
+   const X=w*.5-.017,Y=t*(h*.5-.022);
+   line(c,metal,[X,Y,.196],[X,Y,.201],.009,10);
+   bolt(c,X,Y,.2,.0063,galv);
+   box(c,dark,X,Y,.209,.009,.0018,.001).rotation.z=t*.49
+  }
+  const rotor=group(c,-.009,.113*h,.198);
+  box(rotor,metal,0,0,.002,.112,.112,.008,.0015);
+  controlMark(rotor,-1,0,0,.0066,.102,.102);
+  line(rotor,galv,[0,0,.006],[0,0,.016],.028,20);
+  line(rotor,dark,[0,0,.015],[0,0,.045],.024,18);
+  for(const s of sides)box(rotor,metal,-.047,s*.028,.014,.009,.012,.016);
+  const lever=group(rotor,0,0,.05);
+  lever.rotation.z=.62;
+  if(h<.4)lever.scale.x=.83;
+  box(lever,dark,-.048,0,0,.132,.032,.026,.004);
+  box(lever,metal,-.051,0,.012,.069,.011,.006);
+  box(lever,red,-.095,0,0,.052,.041,.039,.005);
+  for(let j=0;j<4;j++)box(lever,red,-.111+j*.009,0,.019,.004,.034,.004);
+  line(lever,dark,[0,0,.011],[0,0,.018],.014,12);
+  bolt(lever,0,0,.016,.009,galv);
+  loop(lever,metal,-.128,0,0,.012,.004,12);
+  label(c,'warning',0,-h*(h<.40?.29:.236),.198,w*.69,h<.4?.061:.074);
+  equipmentLabel(c,access==='elec'?'breaker':'cabinet',0,h*.389,.198,.115,.033)
  }
  for(const [x,y,w,h,id] of [[-.992,1.33,.247,.429,'elec'],[-.11,1.49,.248,.322,'tag'],[.229,1.49,.242,.322,'tag'],[.978,1.348,.339,.534,'elec']]){
   disconnect(distribution,x,y,w,h,id);
   for(const t of sides){
    const X=x+t*w*.218;
-   line(distribution,metal,[X,y+h*.49,.085],[X,3.04,.085],.015,10);
-   line(distribution,galv,[X,y+h*.49,.085],[X,y+h*.5+.04,.085],.022,8);
+   line(distribution,metal,[X,y+h*.49,.085],[X,3.153,.085],.015,10);
+   gland(distribution,X,y+h*.5,.085,.015);
    for(const k of [1.971,2.391])box(distribution,galv,X,k,.053,.041,.018,.112)
   }
-  line(distribution,metal,[x,.025,.085],[x,y-h*.49,.085],.011,8);
+  gland(distribution,x,y-h*.5,.085,.011,-1);
+  line(distribution,metal,[x,-.004,.085],[x,y-h*.49,.085],.011,8);
   for(const k of [.114,.673])box(distribution,galv,x,k,.049,.044,.026,.103)
  }
  // The return has two small dark fuse carriers, clipped drops and
@@ -531,21 +753,38 @@ function makePassage(root) {
    box(distribution,dark,x,h,.109,.147,.275,.032,.0012);
    for(let j=0;j<4;j++){
      box(distribution,rubber,x,h-.093+j*.059,.137,.117,.037,.03,.0009);
-     box(distribution,cream,x-.021,h-.093+j*.059,.155,.026,.008,.006)
+     const Y=h-.093+j*.059;
+     box(distribution,cream,x-.031,Y,.155,.019,.02,.006);
+     controlMark(distribution,3-j,x-.031,Y,.1586,.018,.019);
+     box(distribution,j===2?red:metal,x+.037,Y,.157,.021,.022,.021,.002);
+     for(const t of sides)box(distribution,metal,x,t*.012+Y,.154,.019,.004,.013);
+     box(distribution,edge,x,Y,.161,.021,.027,.006)
    }
    for(const a of [-1,1]){
      const xx=x+.032*a;
-     line(distribution,dark,[xx,h+.149,.063],[xx,2.936,.063],.0145,9);
-     line(distribution,metal,[xx,.049,.063],[xx,h-.138,.063],.012,8)
+     gland(distribution,xx,h+.151,.063,.0145);
+     gland(distribution,xx,h-.151,.063,.012,-1);
+     line(distribution,dark,[xx,h+.149,.063],[xx,3.153,.063],.0145,9);
+     line(distribution,metal,[xx,-.004,.063],[xx,h-.138,.063],.012,8)
    }
    for(const y of [.23,.902,1.47,2.26,2.77])box(distribution,galv,x,y,.048,.12,.021,.082,.0006)
  }
  const drain=distribution;
  for(const [x,offset] of [[-.641,-.142],[-.391,.103]]){
   const route=[[x,-.01,.103],[x,.833,.103],[x+offset*.10,.879,.103],[x+offset*.32,.914,.103],
-   [x+offset*.69,.925,.103],[x+offset*.91,.954,.103],[x+offset,1.005,.103],[x+offset,1.303,.103]];
+   [x+offset*.69,.925,.103],[x+offset*.91,.954,.103],[x+offset,1.005,.103],[x+offset,1.207,.103]];
   conduit(drain,red,route,.033,16);
-  for(const y of [.205,.766])line(drain,shoe,[x,y-.027,.103],[x,y+.027,.103],.031,8);
+  for(const y of [.205,.766]){
+   box(drain,shoe,x,y,.04,.046,.026,.085);
+   line(drain,metal,[x,y-.015,.103],[x,y+.015,.103],.037,12);
+   box(drain,galv,x,y,.103,.112,.018,.009);
+   for(const t of sides)bolt(drain,x+t*.047,y,.105,.006)
+  }
+  gland(drain,x,.001,.103,.033);
+  line(drain,metal,[x+offset,1.104,.103],[x+offset,1.143,.103],.039,8);
+  box(drain,dark,x+offset,1.209,.173,.078,.137,.01);
+  box(drain,slate,x+offset,1.209,.182,.081,.14,.012,.002);
+  for(const t of sides)bolt(drain,x+offset,1.209+t*.054,.188,.005);
   box(drain,panelPaint,x+offset,1.209,.116,.082,.141,.106,.002);
   line(drain,metal,[x+offset,1.209,.066],[x+offset,1.209,.0],.024,9)
  }
@@ -555,8 +794,9 @@ function makePassage(root) {
  // Welded service header. Runs between through-wall glands, grouped by function.
  function sleeve(p,x,y,z,axis,r){
   const pt=a=>[x+a*axis[0],y+a*axis[1],z+a*axis[2]];
-  line(p,dark,pt(-.026),pt(.026),r+.028,10);
-  line(p,edge,pt(-.015),pt(.015),r+.032,10)
+  line(p,dark,pt(-.042),pt(.042),r+.012,16);
+  line(p,metal,pt(-.024),pt(.024),r+.024,16);
+  line(p,edge,pt(-.013),pt(.013),r+.027,16)
  }
  const main=group(hall,-12.6,0,8.8);
  const services=[[green,.065,-.442,2.553,'air'],[slate,.028,.408,2.567,null],[red,.041,.272,2.595,'sprinkler'],[red,.039,.517,2.579,null],[green,.033,.641,2.545,null]];
@@ -575,12 +815,17 @@ function makePassage(root) {
 
 
   for(let k=0;k<=8;k++){const a=turn*k/8;path.push([7.239+.155*Math.sin(a),y+.155*(1-Math.cos(a)),z])}
-  path.push([7.394,3.059,z]);
+  path.push([7.394,3.154,z]);
+  line(main,metal,[7.394,2.932,z],[7.394,3.023,z],r+.008,12);
   conduit(main,color,path,r,16);
   for(const x of [-3.34,-1.34,.73,3.15,5.84,7.154]){
-   line(main,metal,[x-.032,y,z],[x+.032,y,z],r+.0075,12);
-   line(main,galv,[x-.024,y,z],[x+.024,y,z],r+.012,12);
-   for(const s of sides)box(main,galv,x,y,z+s*(r+.015),.040,.018,.018)
+   const w=.013+r*.32;
+   line(main,dark,[x-w-.009,y,z],[x+w+.009,y,z],r+.006,14);
+   line(main,galv,[x-w,y,z],[x+w,y,z],r+.012,14);
+   for(const s of sides){
+    box(main,metal,x,y,z+s*(r+.015),2*w,.018,.022);
+    line(main,edge,[x,y-.016,z+s*(r+.017)],[x,y+.016,z+s*(r+.017)],.008,6)
+   }
   }
   if(name){
    for(const x of [-.966,2.411,4.717]){
@@ -590,29 +835,41 @@ function makePassage(root) {
    }
   }
  }
+ // The drops stay vertical; the shoes seat tangent to the circular lining.
+ function drop(x,z,bottom){
+  const bore=Math.abs(x)>1.6;
+  const top=bore?axisY+Math.sqrt(rw*rw-z*z):3.15;
+  const shoe=group(main,x,top-.008,z);
+  if(bore)shoe.rotation.x=Math.asin(z/rw);
+  box(shoe,dark,0,0,0,.118,.020,.077);
+  for(const side of sides)line(shoe,galv,[side*.041,-.023,0],[side*.041,-.009,0],.011,6);
+  line(main,galv,[x,bottom,z],[x,top-.023,z],.008,8);
+  line(main,metal,[x,top-.062,z],[x,top,z],.019,8);
+  line(main,galv,[x,top-.076,z],[x,top-.061,z],.017,6)
+ }
  for(const x of [-2.280,-1.126,.872,2.07,3.550,5.025,6.50]){
-  // Threaded supports, paired channel uprights and galvanized saddles.
-  const ceiling=x>1.60||x<-1.60?2.918:3.15;
   for(const z of [.188,.726]){
-   const top=z>.5&&ceiling<3?2.882:ceiling<3?3.036:3.15;
-   line(main,galv,[x,2.448,z],[x,top,z],.007,8);
-   line(main,metal,[x,top-.064,z],[x,top,z],.016,6);
-   box(main,galv,x,top-.037,z,.077,.066,.059);
-   if(z>.5&&top<3)line(main,galv,[x,top-.008,z],[x,top+.015,z],.02,8);
-   line(main,metal,[x,2.457,z],[x,2.495,z],.015,6)
+   drop(x,z,2.427);
+   line(main,metal,[x,2.437,z],[x,2.456,z],.015,6);
+   line(main,galv,[x,2.459,z],[x,2.478,z],.014,6)
   }
   box(main,galv,x,2.457,.459,.048,.006,.645);
   for(const s of sides)box(main,galv,x+.021*s,2.475,.459,.005,.033,.645);
   for(const [color,r,z,y] of services){
    if(z<0){
-    line(main,galv,[x,y+r,z],[x,ceiling+.081,z],.007,8);
-    box(main,galv,x,ceiling-.007,z,.063,.029,.045);
-    if(ceiling<3)line(main,galv,[x,ceiling+.072,z],[x,ceiling+.102,z],.021,8);
+    drop(x,z,y+r);
+    line(main,metal,[x,y+r,z],[x,y+r+.039,z],.018,6);
+    box(main,galv,x,y,z,.030,.013,.191);
     line(main,dark,[x-.020,y,z],[x+.020,y,z],r+.003,12);
     line(main,galv,[x-.016,y,z],[x+.016,y,z],r+.007,12)
    }else{
-    line(main,galv,[x,y-r,z],[x,2.484,z],.012,6);
-    line(main,metal,[x-.016,y,z],[x+.016,y,z],r+.0075,12)
+    box(main,metal,x,(2.461+y-r)*.5,z,.036,y-r-2.459,.034);
+    line(main,galv,[x-.016,y,z],[x+.016,y,z],r+.0075,12);
+    for(const side of sides){
+     const Z=z+side*(r+.004);
+     box(main,galv,x,(2.445+y)*.5,Z,.016,y-2.445,.008);
+     line(main,metal,[x,2.441,Z],[x,2.455,Z],.011,6)
+    }
    }
   }
  }
@@ -624,33 +881,50 @@ function makePassage(root) {
   conduit(main,m,[[x,2.789,-4.407],[x,2.789,2.571],[x,2.817,2.664],[x,2.877,2.723],[x,2.953,2.747],[x,3.178,2.747]],r,10);
   for(const z of [-4.308,-3.017,-1.185,1.308,2.536]){
    sleeve(main,x,2.789,z,[0,0,1],r);
-   line(main,dark,[x,2.825,z],[x,3.15,z],.012,6)
+   line(main,dark,[x,2.825,z],[x,3.15,z],.012,6);
+   line(main,galv,[x,2.841,z],[x,2.881,z],.019,6);
+   line(main,edge,[x,3.089,z],[x,3.15,z],.026,10);
+   box(main,metal,x,3.14,z,.125,.02,.088)
   }
  }
  // Rising hydraulic station near the elevator. Valve spindles and pressure taps
  // sit proud of the pipe axis. Cylindrical posts meet both the yoke and bonnet.
  function flange(p,x,y,z,r,m){
-  line(p,m,[x,y-.021,z],[x,y+.021,z],r,12);
-  line(p,rubber,[x,y-.004,z],[x,y+.004,z],r+.003,12);
+  line(p,rubber,[x,y-.007,z],[x,y+.007,z],r*.974,20);
+  for(const s of sides){
+   line(p,m,[x,y+s*.004,z],[x,y+s*.022,z],r,20);
+   line(p,edge,[x,y+s*.022,z],[x,y+s*.024,z],r*.96,20);
+   line(p,m,[x,y+s*.023,z],[x,y+s*.044,z],r-.028,16)
+  }
   for(let k=0;k<6;k++){
-   const a=pi*k/3,X=x+.79*r*Math.sin(a),Z=z+.79*r*Math.cos(a);
-   line(p,edge,[X,y-.029,Z],[X,y+.03,Z],.008,6)
+   const a=pi*(k+.5)/3,X=x+.825*r*Math.sin(a),Z=z+.825*r*Math.cos(a);
+   line(p,dark,[X,y-.03,Z],[X,y+.039,Z],.006,6);
+   for(const s of sides)line(p,edge,[X,y+s*.023,Z],[X,y+s*.034,Z],.011,6)
   }
  }
  function gauge(p,x,y,z,R){
   const g=group(p,x,y,z);
   line(g,brass,[0,-.214,0],[0,-R,.001],.015,8);
   line(g,brass,[0,-.178,0],[0,-.147,0],.024,6);
-  line(g,dark,[0,0,-.056],[0,0,.026],R+.006,18);
-  line(g,edge,[0,0,.025],[0,0,.04],R+.003,20);
-  const [u,v]=cells[x<0?'return':'dial'],positions=[0,0,.041],normals=[0,0,1],uv=[(u+192)/1536,(1-(v+96)/1536)],ii=[];
-  for(let k=0;k<=20;k++){
-   const t=2*pi*k/20,ax=Math.cos(t),ay=Math.sin(t);
+  line(g,metal,[0,-.127,0],[0,-.084,0],.021,6);
+  line(g,dark,[0,0,-.056],[0,0,.026],R+.006,36);
+  line(g,metal,[0,0,.021],[0,0,.04],R+.009,36);
+  loop(g,edge,0,0,.042,R+.003,.006,36);
+  loop(g,dark,0,0,.041,R-.003,.0019,36);
+  const [u,v]=cells.dial,positions=[0,0,.041],normals=[0,0,1],uv=[(u+192)/1536,(1-(v+96)/1536)],ii=[];
+  for(let k=0;k<=36;k++){
+   const t=2*pi*k/36,ax=Math.cos(t),ay=Math.sin(t);
    positions.push(ax*R,ay*R,.041);normals.push(0,0,1);
    uv.push((u+192+91*ax)/1536,1-(v+96-91*ay)/1536);
    if(k)ii.push(0,k,k+1)
   }
-  g.add(new Mesh(geom(positions,normals,uv,ii),print))
+  g.add(new Mesh(geom(positions,normals,uv,ii),print));
+  const pointer=group(g,0,0,.0435);
+  pointer.rotation.z=x<0?1.66:1.18;
+  box(pointer,red,.03,0,0,.087,.0036,.003);
+  box(pointer,red,-.011,0,0,.011,.008,.0034);
+  line(g,brass,[0,0,.042],[0,0,.049],.006,12);
+  for(const s of sides)line(g,metal,[s*.04,-.058,.04],[s*.04,-.058,.044],.003,6)
  }
  const valves=group(hall,-11,0,6.014,-turn);
  box(valves,dark,0,.23,.121,1.369,.46,.252,.012);
@@ -673,21 +947,30 @@ function makePassage(root) {
   if(!id)continue;
   flange(valves,x,y-.148,z,r+.039,metal);
   flange(valves,x,y+.148,z,r+.039,metal);
-  line(valves,metal,[x,y-.101,z],[x,y+.098,z],r+.027,12);
-  line(valves,metal,[x,y,z+.024],[x,y,z+.103],r+.009,10);
-  line(valves,brass,[x,y,z+.098],[x,y,z+.159],r*.453,8);
-  line(valves,edge,[x,y,z+.117],[x,y,z+.138],.032,6);
-  for(const s of sides)line(valves,metal,[x+s*r,y,z+.088],[x+s*.027,y,z+.192],.009,6);
+  line(valves,metal,[x,y-.106,z],[x,y+.106,z],r+.018,18);
+  line(valves,slate,[x,y-.068,z],[x,y+.068,z],r+.029,18);
+  line(valves,metal,[x,y,z+.024],[x,y,z+.103],r+.01,16);
+  line(valves,dark,[x,y,z+.087],[x,y,z+.109],r+.022,16);
+  line(valves,edge,[x,y,z+.094],[x,y,z+.098],r+.023,16);
+  line(valves,brass,[x,y,z+.101],[x,y,z+.186],r*.378,10);
+  line(valves,metal,[x,y,z+.107],[x,y,z+.124],.036,6);
+  line(valves,edge,[x,y,z+.17],[x,y,z+.191],.026,6);
+  for(const s of sides){
+   for(const t of sides)bolt(valves,x+s*r*.82,y+t*r*.82,z+.108,.009,galv);
+   line(valves,metal,[x+s*r,y,z+.104],[x+s*.021,y,z+.179],.009,8)
+  }
   wheel(valves,x,y,z+.212,r*1.72);
   const token=group(valves,x-.074,y-.178,z+.165);
   token.rotation.z=-.131;
-  line(token,brass,[0,.044,0],[.055,.186,-.014],.0025,5);
+  line(token,brass,[0,.036,0],[.037,.181,0],.0025,5);
+  line(token,brass,[.037,.181,0],[.047,.182,-.049],.0025,5);
   box(token,brass,0,0,0,.081,.099,.009,.003);
   bolt(token,0,.035,.005,.006,dark);
   label(token,id,0,-.013,.006,.076,.044);
   if(color!==blue){
    line(valves,brass,[x,y+.286,z],[x,y+.286,z+.149],.016,8);
    line(valves,brass,[x,y+.286,z+.124],[x,y+.286,z+.172],.027,6);
+   line(valves,metal,[x,y+.286,z+r*.94],[x,y+.286,z+r+.023],.025,10);
    gauge(valves,x,y+.496,z+.144,.091)
   }
   box(valves,metal,x,2.089,.188,.24,.086,.084,.004);
@@ -704,22 +987,50 @@ function makePassage(root) {
    for(const s of sides)bolt(k,v*w*.29,s*(h*.5+.026),.062,.009);
    const xx=v*.218*w;
    line(k,metal,[xx,h/2,.095],[xx,3.15-y,.095],.014,8);
-   line(k,dark,[xx,h/2,.095],[xx,h/2+.037,.095],.022,8)
+   line(k,dark,[xx,h/2,.095],[xx,h/2+.008,.095],.018,8)
   }
-  box(k,dark,0,0,.141,w,h,.211,.0018);
-  box(k,m,0,0,.251,w-.011,h-.013,.024,.0012);
-  box(k,rubber,.34*w,.031,.267,.026,.153,.022,.005);
-  line(k,edge,[.342*w,-.016,.291],[.342*w,.076,.291],.009,6);
-  for(const v of [-1,1])line(k,edge,[-w*.483,v*.32*h-.036,.25],[-w*.483,v*.32*h+.036,.25],.01,7);
+  box(k,dark,0,0,.139,w,h,.208,.0022);
+  box(k,rubber,0,0,.244,w-.022,h-.026,.01);
+  box(k,m,0,0,.256,w-.009,h-.011,.016,.0024);
+  // A captive swinghandle with a separate barrel and a cast recess.
+  const key=group(k,.348*w,.029,.264);
+  box(key,metal,0,0,.003,.054,.213,.013,.004);
+  box(key,rubber,0,0,.01,.042,.197,.012,.003);
+  for(const s of sides)box(key,metal,0,.021+s*.052,.023,.023,.022,.028,.003);
+  box(key,edge,0,.019,.038,.019,.139,.014,.003);
+  line(key,edge,[0,-.071,.015],[0,-.071,.027],.014,12);
+  box(key,rubber,0,-.071,.027,.003,.014,.002);
+  for(const v of sides){
+   hinge(k,-w*.49,v*.32*h,.246,.096);
+   gland(k,v*.218*w,h*.5,.095,.014);
+   for(const Y of [.5*h+.153,3.065-y])box(k,metal,v*.218*w,Y,.059,.046,.017,.117)
+  }
+  const bank=group(k,-.055*w,-.36*h,.265);
+  box(bank,dark,0,.044,0,.576*w,.135,.006);
   for(let i=0;i<5;i++){
-   box(k,dark,-.055*w,-.36*h+.025*i,.264,.571*w,.008,.009);
-   box(k,metal,-.055*w,-.354*h+.025*i,.268,.571*w,.007,.013)
+   box(bank,rubber,0,.025*i-.004,.003,.553*w,.013,.005);
+   box(bank,m,0,.025*i+.004,.01,.556*w,.019,.016,.002).rotation.x=-.59
   }
   if(open){
    const u=group(k,-.069*w,.047*h,.266);
+   const W=.53*w,H=.242*h;
    box(u,metal,0,0,.012,.559*w,.283*h,.037,.004);
-   label(u,'panel',0,0,.034,.53*w,.242*h);
-   for(let j=0;j<4;j++)box(u,j===2?signal:dark,w*(j-1.5)*.11,h*.171,.018,.023,.012,.019)
+   label(u,'panel',0,0,.032,W,H);
+   for(let j=0;j<4;j++){
+    const X=w*(j-1.5)*.11,Y=h*.171;
+    line(u,dark,[X,Y,-.003],[X,Y,.014],.016,10);
+    line(u,j===2?signal:green,[X,Y,.014],[X,Y,.021],.011,10);
+    const y=H*(.5-(29+43*j)/182);
+    box(u,dark,0,y-H*.053,.034,W*.989,.007,.012);
+    for(let i=0;i<8;i++){
+     const x=W*((27.5+i*45)/374-.5);
+     box(u,i+j===0?red:rubber,x,y,.038,.048*W,.044*H,.016).rotation.x=i+j===0?-.29:.29
+    }
+   }
+   for(const s of sides)for(const t of sides)bolt(u,s*.27*w,t*.126*h,.03,.004);
+   equipmentLabel(k,'service',.22*w,-.173*h,.265,w*.224,w*.077)
+  }else{
+   equipmentLabel(k,'breaker',-.072*w,.16*h,.265,.29*w,.094*w)
   }
   label(k,access,-.082*w,h*.318,.266,w*.376,Math.min(w*.154,h*.170))
  }
@@ -728,32 +1039,60 @@ function makePassage(root) {
  cabinet(power,.315,1.243,.647,1.578,'tag',slate);
  cage(power,.934,1.778,0,beacon);
  line(power,dark,[.934,1.88,.026],[.934,3.151,.026],.014,7);
+ gland(power,.934,1.884,.026,.014);
+ gland(power,.934,3.15,.026,.014,-1);
+ for(const y of [2.081,2.867]){
+  box(power,metal,.934,y,.025,.089,.02,.053);
+  for(const t of sides)bolt(power,.934+t*.033,y,.051,.006)
+ }
  obstacles.push([-14.2,5.10,-13.88,6.94]);
  const medWall=group(hall,-9.285,lift,14.80);
  cabinet(medWall,.296,1.593,.552,.886,'tag',sage,true);
  cabinet(medWall,-.275,1.211,.436,.978,'elec',metal);
  obstacles.push([-9.91,14.80,-8.70,15.10]);
- // Two cable trays with channel rails, rungs and laced bundles. Feeders run to
+ // Three cable trays with channel rails, rungs and laced bundles. Feeders run to
  // capped wall glands or into the top of a terminal box.
  function tray(x,y,z,len,yaw){
   const a=group(hall,x,y,z,yaw);
-  for(const s of sides)box(a,metal,0,0,s*.119,len,.077,.022);
+  for(const s of sides){
+   box(a,metal,0,0,s*.119,len,.077,.022);
+   box(a,galv,0,.037,s*.117,len,.006,.035)
+  }
   let num=Math.ceil(len/.179);
   for(let j=0;j<num;j++)box(a,metal,len*((j+.5)/num-.5),-.035,0,.029,.019,.249);
   for(let j=0;j<5;j++)line(a,[dark,blue,rubber,red,rubber][j],[-len*.5,-.009,(j-2)*.036],[len*.5,-.009,(j-2)*.036],.016,6);
   for(const s of sides){
    const w=len*s*.351;
    box(a,dark,w,.014,0,.024,.018,.233);
-   for(const v of sides)line(a,edge,[w,-.055,.128*v],[w,.414,.128*v],.008,5);
-   box(a,metal,w,-.048,0,.034,.034,.308)
+   for(const v of sides){
+    line(a,edge,[w,-.074,.133*v],[w,.414,.133*v],.008,6);
+    line(a,galv,[w,-.076,.133*v],[w,-.063,.133*v],.013,6);
+    line(a,dark,[w,.328,.133*v],[w,.414,.133*v],.019,8)
+   }
+   box(a,metal,w,-.048,0,.034,.034,.312);
+   const port=(len*.5-.053)*s;
+   const split=group(a,port-s*.099,-.009,0);
+   box(split,metal,0,0,0,.037,.063,.215);
+   for(let j=0;j<5;j++){
+    const Z=(j-2)*.036;
+    line(split,dark,[-.032*s,0,Z],[-.016*s,0,Z],.018,8)
+   }
    if(yaw===turn){
-    const port=(len*.5-.053)*s;
     box(a,slate,port,.041,0,.169,.207,.297,.009);
     box(a,metal,port,-.062,0,.141,.012,.268,.003);
     for(const v of sides){
      const end=y>3?.38:.411;
      line(a,metal,[port,.129,v*.075],[port,end,v*.075],.036,10);
+     line(a,edge,[port,.144,v*.075],[port,.179,v*.075],.051,6);
+     for(const q of sides)line(a,edge,[port+.053*q,-.067,v*.11],[port+.053*q,-.074,v*.11],.007,6);
      line(a,dark,[port,end-.031,v*.075],[port,end+.005,v*.075],.056,10)
+    }
+   }else{
+    box(a,slate,port,0,0,.132,.096,.264,.002);
+    box(a,metal,port,-.052,0,.11,.015,.248);
+    if(s>0)for(const v of sides){
+     line(a,metal,[port,.035,v*.06],[port,.4,v*.06],.043,10);
+     line(a,edge,[port,.048,v*.06],[port,.097,v*.06],.051,6)
     }
    }
   }
@@ -769,53 +1108,134 @@ function makePassage(root) {
  function phone(parent,x,y){
   const h=group(parent,x,y,0);
   box(h,red,0,0,.057,.379,.559,.115,.0027);
-  box(h,dark,-.024,-.016,.124,.246,.317,.053,.0019);
-  for(let j=0;j<4;j++)for(let i=0;i<3;i++)box(h,cream,.014+i*.025,.026-j*.026,.157,.017,.016,.018);
-  label(h,'call',0,.211,.119,.291,.092);
-  box(h,rubber,-.077,-.004,.212,.046,.263,.052,.009);
-  for(const s of sides){
-   const y=.126*s;
-   line(h,dark,[-.077,y,.137],[-.077,y,.221],.048,9);
-   line(h,rubber,[-.077,y,.129],[-.077,y,.167],.055,10)
+  box(h,rubber,-.016,-.016,.119,.254,.323,.016,.002);
+  box(h,dark,-.016,-.016,.139,.243,.312,.034,.003);
+  box(h,metal,.046,-.016,.157,.097,.14,.012,.002);
+  for(let j=0;j<4;j++)for(let i=0;i<3;i++){
+   const X=.017+i*.029,Y=.029-j*.03;
+   box(h,rubber,X,Y,.164,.027,.027,.006);
+   box(h,cream,X,Y,.172,.022,.021,.015,.002);
+   controlMark(h,j*3+i,X,Y,.18,.018,.017)
   }
+  for(const s of sides){
+   for(let i=0;i<4;i++)box(h,rubber,.046,s*(.092+.01*i)-.016,.157,.073,.005,.005);
+   for(const side of sides)bolt(h,-.016+.102*s,-.016+side*.141,.155,.005)
+  }
+  label(h,'call',0,.211,.119,.291,.092);
+  equipmentLabel(h,'intercom',.046,.108,.157,.107,.022);
+  const handset=group(h,-.077,-.004,0);
+  // Raised grip, metal switch hook, two moulded cups and their retaining rings.
+  box(handset,rubber,0,0,.219,.051,.23,.044,.009);
+  for(const s of sides){
+   const Y=.121*s;
+   box(handset,metal,0,.092*s,.173,.108,.019,.042,.002);
+   for(const t of sides)box(handset,galv,t*.049,.095*s,.196,.011,.025,.023,.002);
+   line(handset,dark,[0,Y,.156],[0,Y,.221],.048,16);
+   line(handset,rubber,[0,Y,.162],[0,Y,.182],.055,16);
+   line(handset,rubber,[0,Y,.214],[0,Y,.24],.042,16);
+   line(handset,dark,[0,Y,.239],[0,Y,.244],.035,16);
+   for(let i=-1;i<=1;i++)box(handset,rubber,0,Y+i*.009,.244,.041,.004,.002)
+  }
+  for(let i=-3;i<=3;i++)box(handset,dark,0,i*.015,.241,.033,.004,.002);
   const flex=[];
   for(let j=0;j<=16;j++){
    const t=j/16;
    flex.push([-.077+.211*t,-.164-.364*Math.sin(t*pi)-t*.083,.198-.13*t])
   }
-  conduit(h,rubber,flex,.008,6);
-  line(h,dark,[0,.28,.05],[0,3.156-y,.05],.014,8);
-  line(h,metal,[0,.28,.05],[0,.32,.05],.022,8);
+  conduit(h,rubber,flex,.008,8);
+  gland(h,-.077,-.166,.198,.009,-1);
+  gland(h,.129,-.279,.074,.009,-1);
+  line(h,dark,[0,.279,.05],[0,3.156-y,.05],.014,8);
+  gland(h,0,.279,.05,.014);
+  for(const Y of [.62,1.30])box(h,metal,0,Y,.035,.057,.024,.072)
+  equipmentLabel(h,'service',-.014,-.221,.116,.156,.044);
   for(const s of sides)for(const v of sides)bolt(h,.162*s,.242*v,.114,.007)
+ }
+ // Wrap an existing planar marking round a cylinder without another texture.
+ function wrapMark(mesh,w,h,r){
+  const [l,v,,,u,t]=mesh.geometry.attributes.uv.array;
+  const pos=[],n=[],uv=[],ix=[];
+  for(let j=0;j<=12;j++){
+   const a=w/r*(j/12-.5),X=Math.sin(a),Z=Math.cos(a);
+   for(const side of sides){
+    pos.push(X*r,h*.5*side,Z*r);n.push(X,0,Z);
+    uv.push(l+(u-l)*j/12,side<0?v:t)
+   }
+   const i=j*2;
+   if(j)ix.push(i-2,i,i+1,i-2,i+1,i-1)
+  }
+  mesh.geometry=geom(pos,n,uv,ix)
  }
  function extinguisher(parent,x){
   const h=group(parent,x,0,0);
   box(h,red,0,.98,.036,.329,.946,.071,.002);
   box(h,dark,0,.669,.109,.133,.507,.178,.005);
   const z=.191;
-  line(h,red,[0,.314,z],[0,.946,z],.108,14);
-  line(h,red,[0,.927,z],[0,.995,z],.092,14);
-  line(h,red,[0,.991,z],[0,1.036,z],.063,12);
-  line(h,brass,[0,1.025,z],[0,1.109,z],.034,10);
-  for(const y of [.373,.884])line(h,dark,[0,y-.014,z],[0,y+.014,z],.111,14);
+  // Rolled foot, deep-drawn shoulder and a separate crimped neck.
+  const profile=[[.314,.09],[.319,.099],[.329,.106],[.347,.108],[.943,.108],
+    [.966,.104],[.988,.091],[1.007,.071],[1.021,.044],[1.025,.033]];
+  const p=[],n=[],uv=[],ix=[],N=24;
+  for(let j=0;j<profile.length;j++){
+   const [Y,r]=profile[j],a=profile[Math.max(0,j-1)],b=profile[Math.min(j+1,profile.length-1)];
+   const d=Math.atan2(a[1]-b[1],b[0]-a[0]);
+   for(let k=0;k<=N;k++){
+    const X=Math.sin(k*2*pi/N),Z=Math.cos(k*2*pi/N),i=p.length/3;
+    p.push(X*r,Y,z+Z*r);n.push(X*Math.cos(d),Math.sin(d),Z*Math.cos(d));uv.push(k/N,Y);
+    if(k&&j)ix.push(i-N-2,i-N-1,i,i-N-2,i,i-1)
+   }
+  }
+  h.add(new Mesh(geom(p,n,uv,ix),red));
+  line(h,rubber,[0,.312,z],[0,.326,z],.1,N);
+  line(h,brass,[0,1.017,z],[0,1.109,z],.034,12);
+  line(h,edge,[0,1.02,z],[0,1.043,z],.041,6);
+  for(const y of [.373,.884])line(h,dark,[0,y-.014,z],[0,y+.014,z],.111,N);
+  box(h,metal,0,.884,z+.112,.063,.04,.013,.002);
+  box(h,edge,0,.884,z+.12,.021,.025,.009);
   box(h,dark,.047,1.107,z,.173,.027,.049,.004);
   box(h,rubber,.046,1.14,z,.192,.019,.038,.004).rotation.z=.113;
   line(h,brass,[0,1.073,z],[-.104,1.073,z],.016,8);
+  line(h,edge,[-.053,1.073,z],[-.095,1.073,z],.022,6);
+  line(h,metal,[0,1.111,z-.031],[0,1.111,z+.045],.007,8);
+  loop(h,edge,.021,1.111,z+.046,.021,.003,16);
+  line(h,brass,[0,1.073,z+.017],[0,1.073,z+.064],.019,8);
+  line(h,metal,[0,1.073,z+.057],[0,1.073,z+.071],.031,20);
+  line(h,cream,[0,1.073,z+.07],[0,1.073,z+.073],.027,20);
+  for(let i=-4;i<=4;i++){
+   const a=i*.39;
+   box(h,Math.abs(i)>1?red:green,.02*Math.sin(a),1.073+.02*Math.cos(a),z+.074,.007,.008,.001).rotation.z=-a
+  }
+  box(h,dark,.001,1.081,z+.075,.002,.023,.002).rotation.z=-.1;
+  bolt(h,0,1.073,z+.074,.004,brass);
   conduit(h,rubber,[[-.093,1.073,z],[-.139,1.05,z],[-.184,.916,z],[-.191,.556,z],[-.155,.504,z],[-.139,.518,z],[-.137,.634,z]],.013,8);
   line(h,dark,[-.137,.634,z],[-.137,.835,z],.025,8);
-  label(h,'ticket',0,.662,.301,.145,.116);
-  box(h,cream,.111,.973,z+.032,.091,.138,.007).rotation.z=-.217;
-  label(h,'ticket',.111,.973,z+.037,.085,.133).rotation.z=-.217;
+  line(h,metal,[-.137,.641,z],[-.137,.671,z],.028,10);
+  line(h,rubber,[-.137,.803,z],[-.137,.841,z],.029,12);
+  box(h,dark,-.126,.776,z,.079,.022,.038);
+  wrapMark(equipmentLabel(h,'extinguisher',0,.669,z,.196,.104),.196,.104,.11);
+  const ticket=group(h,.117,.975,z+.072);
+  ticket.rotation.z=-.217;
+  box(ticket,cream,0,0,0,.097,.122,.007);
+  label(ticket,'ticket',0,-.008,.004,.094,.084);
+  bolt(ticket,0,.046,.003,.006,metal);
+  line(h,edge,[.017,1.111,z+.046],[.126,1.02,z+.077],.002,6);
   plate(h,'hydrant',0,1.311,.073,.262,.155)
  }
  // Colour-coded risers on the long side of the upper access corridor.
  const risers=group(hall,-10.258,lift,14.803);
  for(const [j,color] of [blue,red,metal,blue,slate].entries()){
   const x=(j-2)*.117;
-  line(risers,color,[x,.017,.089],[x,3.153,.089],.041,12);
-  for(const y of [.178,1.02,2.75])line(risers,galv,[x,y-.023,.089],[x,y+.023,.089],.047,12)
+  line(risers,color,[x,-.004,.089],[x,3.153,.089],.041,14);
+  for(const y of [.201,1.044,2.676]){
+   line(risers,dark,[x,y-.032,.089],[x,y+.032,.089],.047,14);
+   line(risers,galv,[x,y-.017,.089],[x,y+.017,.089],.051,14);
+   box(risers,metal,x,y,.031,.053,.024,.065)
+  }
+  for(const y of [.016,3.13])line(risers,slate,[x,y-.021,.089],[x,y+.021,.089],.053,12)
  }
  for(const y of [.129,.851,2.76])box(risers,metal,0,y,.102,.655,y===.851?.309:.077,.184,.0015);
+ box(risers,slate,0,.851,.195,.631,.275,.013,.002);
+ for(const x of [-.283,.283])for(const y of [.129,.746,.956,2.76])bolt(risers,x,y,.202,.01);
+ equipmentLabel(risers,'water',0,.85,.203,.331,.074);
  obstacles.push([-10.6,14.8,-9.915,15.003]);
 
  const upperSouth=group(hall,-6.388,lift,14.8);
@@ -830,7 +1250,7 @@ function makePassage(root) {
  box(fan,metal,0,0,.123,1.154,1.145,.25,.0027);
  box(fan,slate,0,0,.26,1.052,1.05,.041,.0015);
  line(fan,rubber,[0,0,.278],[0,0,.297],.486,28);
- for(const s of sides)for(const q of sides)bolt(fan,s*.459,q*.458,.282,.022);
+ for(const s of sides)for(const q of sides)if(s<0||q>0)bolt(fan,s*.459,q*.458,.282,.022);
  const vanes=[],norm=[],uv=[],ix=[];
  for(let k=0;k<7;k++){
   const a=k*2*pi/7,base=vanes.length/3,ca=Math.cos(a),sa=Math.sin(a);
@@ -842,7 +1262,25 @@ function makePassage(root) {
  const rotor=new Mesh(geom(vanes,norm,uv,ix),sage);
  rotor.userData.dynamic=true;rotor.position.set(0,0,.316);fan.add(rotor);
  line(fan,dark,[0,0,.292],[0,0,.379],.106,16);
- line(fan,metal,[0,0,.368],[0,0,.397],.084,14);
+ line(fan,metal,[0,0,.368],[0,0,.397],.089,20);
+ line(fan,dark,[0,0,.396],[0,0,.402],.06,20);
+ line(fan,galv,[0,0,.402],[0,0,.414],.042,14);
+ bolt(fan,0,0,.413,.023,dark);
+ for(let i=0;i<6;i++){
+  const X=Math.cos(i*pi/3),Y=Math.sin(i*pi/3);
+  bolt(fan,X*.073,Y*.073,.397,.008);
+  line(fan,metal,[X*.479,Y*.479,.277],[X*.479,Y*.479,.376],.017,10);
+  bolt(fan,X*.479,Y*.479,.374,.013);
+ }
+ const terminal=group(fan,.413,-.45,.282);
+ box(terminal,dark,0,0,0,.19,.129,.062,.003);
+ box(terminal,metal,0,0,.035,.178,.121,.016,.002);
+ for(const s of sides)for(const t of sides)bolt(terminal,.078*s,.047*t,.043,.005);
+ equipmentLabel(terminal,'cabinet',0,0,.044,.138,.049);
+ line(terminal,rubber,[0,-.061,0],[0,-.188,0],.014,8);
+ line(terminal,rubber,[0,-.188,0],[0,-.188,-.291],.014,8);
+ line(terminal,metal,[0,-.188,-.279],[0,-.188,-.231],.028,10);
+ gland(terminal,0,-.064,0,.014,-1);
  for(const r of [.151,.209,.273,.329,.39,.45,.476])loop(fan,dark,0,0,.366,r,.007,18);
  for(let i=0;i<6;i++)line(fan,dark,[0,0,.362],[.477*Math.cos(i*pi/3),.477*Math.sin(i*pi/3),.359],.011,6);
  plate(ventilation,'fan',.137,1.071,.012,.678,.195);

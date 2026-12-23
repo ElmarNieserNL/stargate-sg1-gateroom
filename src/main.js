@@ -324,7 +324,7 @@ function prepare(s,q=o.q){
  if(facility)s.zone=locationZone();
  if(mode==='photo'&&photo.speed===0)audio.suspend();
  else if(!['home','menu'].includes(mode)){audio.resume();audio.update(s,cam,rig.speed,rig.onMetal)}
- shutter?.update(s.iris);scanner?.update(s);deckModel.update(s);ring.update(s,q);room.update(s,q);facility?.update(s,q,cam.position)
+ shutter?.update(s.iris,q,cam.position);scanner?.update(s);deckModel.update(s);ring.update(s,q);room.update(s,q);facility?.update(s,q,cam.position)
 }
 // Estimate the display interval from the fast end of the last second. A
 // 16/33 ms pattern needs headroom even if average FPS looks reasonable.

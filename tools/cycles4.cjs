@@ -18,13 +18,13 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
   }
  });
  p.setDefaultTimeout(75000);
- const url=pathToFileURL(path.resolve('outputs/Stargate-Command-v4.0.html')).href;
+ const url=pathToFileURL(path.resolve('outputs/Stargate-Command-v4.6.html')).href;
  await p.goto(url+'?tourCapture=1');await p.waitForFunction(()=>window.studyFrame);
  const result=await p.evaluate(()=>{
    const c=document.getElementById('screen'),ctx=c.getContext('webgl2');
    const samples=[],fp=[],hist=[];
    const seq=[[-1,0],[1,0],[12,0],[24.8,0],[25.3,0],[26.74,0],[27.1,0],[28,0],[32,0],[33,.27],[34,.58],[35,1],[36,.84],[37,.35],[38,0],[-1,1]];
-   for(let j=0;j<7;j++){
+   for(let j=0;j<20;j++){
     fp.length=0;
     for(let i=0;i<seq.length;i++){
      let [age,u]=seq[i],v=i%4===0?[0,2.72,16.58]:[0,2.12,8.75];

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stargate Command 4.5 · Beeldonderzoek</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e1114;--field:#161b20;--line:#2c333b;--muted:#a6b0bd;--t:#edf3fa;--ice:#92deee;--accent:#f6b771;--mono:ui-monospace,Consolas,monospace;--side:clamp(267px,22vw,350px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.48 "Segoe UI",Arial,sans-serif}
+h1,h2,p{margin:0}button,select{cursor:pointer;color:inherit;font:inherit;border:0;background:transparent}button{padding:0}button:hover{color:white;background:#2c363e}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:2px}svg{display:block}
+[hidden]{display:none!important}.mono{font:12px/1.4 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+header{border-bottom:1px solid var(--line);background:#12161a}.bar,main{max-width:1840px;margin:auto;padding:0 clamp(16px,3vw,60px)}
+.bar,.brand,.tabs,.nav,.toolbar,.pager,.seg,.head,.details,.foot,.switch{display:flex;align-items:center}
+.bar{min-height:77px;gap:22px;justify-content:space-between}.brand{gap:14px}.mark{width:44px;color:var(--ice)}
+h1{font-size:21px;font-weight:600;letter-spacing:-.03em}.brand small{display:block;font:10px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.badge{font:12px var(--mono);vertical-align:3px;letter-spacing:0;border:1px solid #495762;color:#d9e3eb;padding:2px 6px;border-radius:4px;margin-left:7px}
+.tabs{gap:6px}.tabs button,#method{border-radius:5px;padding:8px 14px;font-size:14px;font-weight:500;color:var(--muted)}.tabs button[aria-selected=true]{color:var(--ice);background:#1e333d}.nav{gap:18px}#method{border:1px solid #39424b;color:#d2dae2}
+main{display:grid;grid-template-columns:minmax(0,1fr) var(--side);gap:clamp(18px,2.2vw,40px);padding-top:17px;padding-bottom:24px}
+.stage{min-width:0}.head,.toolbar,.foot{justify-content:space-between;gap:10px}
+.head{min-height:47px;margin-bottom:9px}.title{display:flex;align-items:baseline;gap:16px;min-width:0}.title .mono{color:var(--ice);white-space:nowrap}h2{font-size:clamp(21px,1.8vw,32px);font-weight:500;line-height:1.24;letter-spacing:-.035em}
+.pager{gap:6px}.icon{width:35px;height:34px;display:grid;place-items:center;border:1px solid #374049;border-radius:5px;color:#d7e0e9}.icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#full{margin-left:7px}.frame{width:100%;margin:auto;position:relative;overflow:hidden;background:#050609;aspect-ratio:16/9;isolation:isolate;border-radius:5px;user-select:none;--pos:50%}
+.frame img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;pointer-events:none;transform-origin:var(--zoomx,50%) var(--zoomy,50%);transform:scale(var(--zoom,1))}
+#crop{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#zoom{font:13px var(--mono)}#zoom[aria-pressed=true]{color:var(--ice);background:#193239}
+.tag{position:absolute;left:15px;top:15px;line-height:1.2;padding:6px 10px 6px;color:#f8e6d3;background:#0a0e12de;border-radius:4px;box-shadow:inset 2px 0 var(--accent)}
+#right{left:auto;right:15px;color:#d1f6fc;box-shadow:inset -2px 0 var(--ice)}#line{position:absolute;width:2px;top:0;bottom:0;left:var(--pos);transform:translateX(-1px);background:#f5fbffdf;box-shadow:0 0 5px #000b}
+#line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#f2f7fa;color:#192028;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;box-shadow:0 2px 8px #0006}
+#split{position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}#split::-webkit-slider-thumb{appearance:none;width:1px;height:90%}.frame:has(:focus-visible){outline:2px solid var(--ice);outline-offset:3px}
+.toolbar{padding:11px 0}.seg{padding:3px;background:#1a2026;gap:3px;border-radius:6px}.seg button{padding:5px 13px;border-radius:4px;font-size:13px;font-weight:500;color:#bdc8d3}.seg button[aria-pressed=true]{background:#36444f;color:#fff}
+.meta{font:12px var(--mono);color:var(--muted)}.details{border-top:1px solid var(--line);gap:22px;align-items:baseline;padding:15px 0}.details .mono{color:var(--ice);white-space:nowrap}.details p{max-width:90ch;color:#cbd3dd;line-height:1.52}
+.foot{font-size:12px;color:#93a0ad}.foot kbd{font:12px var(--mono);margin:0 2px;color:#dfe6ef}#camera{color:var(--muted);font:11px/1.6 var(--mono)}
+aside{display:flex;flex-direction:column;min-width:0;max-height:calc(100vh - 116px);min-height:425px;border-left:1px solid var(--line);padding-left:clamp(14px,1.65vw,30px);position:sticky;top:12px}
+.switch{gap:8px;justify-content:space-between;min-height:47px;margin-bottom:9px}.switch select{background:#1c2229;border:1px solid #39444e;border-radius:5px;padding:8px 9px;width:100%;font-size:14px}.switch span{min-width:30px;text-align:right;color:var(--muted)}
+#list{overflow:auto;scrollbar-color:#445361 transparent;scrollbar-width:thin;padding-right:6px}
+.row{display:flex;width:100%;text-align:left;gap:11px;align-items:center;padding:8px;border-radius:5px;border:1px solid transparent;margin-bottom:3px;scroll-margin-block:6px}
+.row img{display:block;width:clamp(64px,5.25vw,85px);aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.row b{font-size:13px;line-height:1.25;font-weight:500;display:block}.row small{font:10.5px/1.5 var(--mono);display:block;text-transform:uppercase;letter-spacing:.025em;margin-bottom:3px;color:var(--muted)}
+.row[aria-current=true]{border:1px solid #40646e;background:#1c323b}.row[aria-current=true] small{color:var(--ice)}
+dialog{max-width:min(91vw,635px);border:1px solid #444d58;border-radius:9px;background:#171d23;color:var(--t);padding:26px}dialog::backdrop{background:#000b}dialog p{margin:12px 0;color:#c5cfda}dialog h3{margin:18px 0 0;font-size:15px;color:var(--ice)}
+dialog button{float:right}#proof{padding:7px 18px;font:12px var(--mono);background:#452a10;color:#ffdca8}
+body.large{overflow:hidden}.large .stage{position:fixed;inset:0;z-index:5;display:flex;align-items:stretch;justify-content:center;flex-direction:column;background:#080b0f;padding:8px 18px}
+.large .frame{width:min(100%,calc((100dvh - 135px) * 16 / 9));margin:0 auto}.large .head,.large .toolbar{width:min(100%,calc((100dvh - 135px) * 16 / 9));margin:0 auto}.large .details,.large .foot{display:none}
+@media(max-height:820px) and (min-width:1051px){.bar{min-height:62px}main{padding-top:10px}.head,.switch{margin-bottom:6px;min-height:40px}.details{padding:10px 0;font-size:14px}.toolbar{padding:8px 0}.mark{width:38px}aside{max-height:calc(100vh - 88px)}}
+@media(max-width:1050px){.brand small{display:none}.bar{min-height:63px}.mark{width:36px}.nav,.tabs,.brand{gap:7px}.tabs button,#method{padding:7px 10px}.title{gap:10px}.details{flex-direction:column;gap:6px}.details p{font-size:14px}#camera{display:none}.meta{font-size:11px}}
+@media(max-width:850px){.bar{flex-wrap:wrap;gap:5px;padding-block:12px}main{display:block;padding-top:10px}.head,.switch{min-height:40px;margin-bottom:6px}.foot{display:none}aside{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;max-height:550px;min-height:100px;position:static}#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.switch select{width:auto}.details{padding:12px 0}.toolbar{padding-block:8px}}
+@media(max-width:640px){.nav{justify-content:space-between;width:100%}.tabs button,#method{font-size:13px}.brand{width:100%;justify-content:center;margin-bottom:6px}.brand h1{font-size:19px}.mark{width:30px}h2{font-size:19px}.title{display:block}.title .mono{font-size:10px}.pager{gap:3px}.icon{width:30px;height:30px}#full{margin-left:3px}.details .mono{font-size:11px}.row{display:block;padding:6px}.row img{width:100%;margin-bottom:5px}.seg button{padding:5px 8px;font-size:12px}.meta{font-size:10px;text-align:right}.tag{font-size:10px;left:6px;top:6px;padding:4px 6px}#right{right:6px}#line span{width:25px;height:25px}.large .stage{padding:8px}.large .frame{width:100%;max-height:calc(100dvh - 130px)}}
+</style>
+<body>
+<div id="proof" hidden>Proefopmaak met tussentijdse renders op verschillende resoluties</div>
+<header><div class="bar">
+ <div class="brand"><svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor"><circle cx="24" cy="24" r="22.5" stroke-dasharray="14.1 1.608" stroke-width="2"/><circle cx="24" cy="24" r="19"/><g id="leaves"></g></svg>
+ <div><h1>Stargate Command <span class="badge">4.5</span></h1><small>Geometry, Materials &amp; Photorealism Overhaul</small></div></div>
+ <nav class="nav"><div class="tabs" role="tablist" aria-label="Weergave"><button id="compare" role="tab" aria-selected="true">Vergelijking</button><button id="inspect" role="tab" aria-selected="false">Inspectie</button></div><button id="method">Werkwijze</button></nav>
+</div></header>
+<main>
+ <section class="stage">
+ <div class="head"><div class="title"><span class="mono" id="counter"></span><h2 id="caption" aria-live="polite"></h2></div>
+ <div class="pager">
+ <button class="icon" id="prev" title="Vorige opname (←)" aria-label="Vorige opname"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <button class="icon" id="next" title="Volgende opname (→)" aria-label="Volgende opname"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+ <button class="icon" id="zoom" title="Wissel vergroting (Z) · dubbeltik op een detail" aria-label="Wissel vergroting" aria-pressed="false">1×</button>
+ <button class="icon" id="full" title="Vergroot of sluit (F)" aria-label="Vergroot beeld" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div></div>
+ <div class="frame" id="frame">
+ <img id="now" alt="Versie 4.5"><div id="crop"><img id="old" alt="Versie 4.0"></div>
+ <span class="mono tag" id="left">A &nbsp;4.0</span><span class="mono tag" id="right">B &nbsp;4.5</span>
+ <div id="line"><span><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 6l-4 4 4 4m6-8 4 4-4 4"/></svg></span></div>
+ <input id="split" type="range" min="0" max="100" step=".1" value="50" aria-label="Percentage versie 4.0 links">
+ </div>
+ <div class="toolbar"><div class="seg" id="seg"><button id="a">A · 4.0</button><button id="both">Vergelijk</button><button id="b">B · 4.5</button></div>
+ <span class="mono" id="channel" hidden></span><span class="meta" id="meta"></span></div>
+ <div class="details"><span id="section" class="mono"></span><p id="note"></p></div>
+ <div class="foot"><span id="keys"></span><span id="camera"></span></div>
+ </section>
+ <aside aria-label="Opnamen"><div class="switch"><select id="group" aria-label="Filter op categorie"></select><span class="mono" id="num"></span></div><div id="list"></div></aside>
+</main>
+<dialog id="how">
+ <button class="icon" aria-label="Sluiten" id="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+ <h2>Werkwijze</h2>
+ <h3>36 vaste camera’s</h3><p>Versie 4.0 staat links, versie 4.5 rechts. Per paar zijn camerapositie, richtpunt, beeldhoek, deurstanden, stand van de Iris en tijdstip van de simulatie gelijk. Bij het samenstellen controleert het rapport de cameragegevens en de afmetingen van de beelden.</p>
+ <p>Wijzigingen aan geometrie, materiaal en lichtberekening werken samen door in het eindbeeld. De twee versies gebruiken dezelfde uitgangssituatie. De belichting kan daardoor toch verschillen.</p>
+ <h3>60 inspectiebeelden van 4.5</h3><p>Controleer het silhouet in clay en de driehoeken in wireframe. Voor vier camera’s kun je de normalen, materiaalwaarden, occlusie en lichtbijdragen afzonderlijk bekijken. De lichtkanalen dienen als diagnose en zijn geen lineaire compositielagen.</p>
+ <h3>Bediening</h3><p>Sleep over de opname voor de verdeling. Gebruik A en B voor een volledig beeld of C voor de middenstand. Met ← en → wissel je van opname en met F vergroot je het beeld. Druk op Esc om terug te keren. Gebruik de lijst om op onderdeel of inspectiekanaal te filteren.</p>
+ <p>Dubbelklik op een detail voor 2× en 4× vergroting. Met Z of de knop boven het beeld wissel je de vergroting rond het midden. Beide versies volgen exact dezelfde uitsnede.</p>
+ <p class="meta">Zelfstandig HTML-bestand · Beelden uit de WebGL-renderer · Camera’s in docs/VIEWS45.json</p>
+</dialog>
+<script>
+const data=/*REPORT_DATA*/;
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+let inspect=false,index=1,match=[],pos=50,sel=[1,1],filters=['',''],zoom=1,zx=50,zy=50;
+const current=()=>inspect?data.inspection:data.compare;
+const set=(key,v)=>$(key).textContent=v,pressed=(key,ok)=>$(key).setAttribute('aria-pressed',String(ok));
+for(let i=0;i<20;i++)$('leaves').insertAdjacentHTML('beforeend','<path stroke-width=".75" d="M24 5C16 9 14 22 24 24" transform="rotate('+(18*i)+' 24 24)"/>');
+$('proof').hidden=!data.proof;
+function split(value){
+ pos=Math.max(0,Math.min(100,+value));$('split').value=pos;$('frame').style.setProperty('--pos',pos+'%');
+ $('left').hidden=inspect||pos<11;$('right').hidden=inspect||pos>89;$('line').hidden=inspect||pos===0||pos===100;
+ pressed('a',pos===100);pressed('both',pos!==100&&pos!==0);pressed('b',pos===0);
+}
+function show(k){
+ if(current()[k].camera!==current()[index]?.camera)magnify(1);
+ index=sel[+inspect]=k;
+ const x=current()[k],v=x.v;
+ $('now').src=x.image;$('now').alt=x.title+' · '+(inspect?x.group:'4.5');
+ if(!inspect)$('old').src=x.old;
+ set('counter',pad(k+1)+' / '+current().length);set('caption',x.title);set('note',x.note);set('section',inspect?'Camera '+pad(x.camera):x.group);
+ set('channel',x.group);set('meta',x.shape.join(' × ')+'   ·   '+v.fov+'°   ·   '+(v.age<0?'In rust':v.age.toLocaleString('nl-NL')+' s'));
+ set('camera','XYZ   '+v.position.map(a=>a.toFixed(2).replace('.',',')).join('   /   ')+' m');
+ const list=$('list'),row=$('r'+k);
+ for(const b of list.children)b.setAttribute('aria-current',String(b===row));
+ const r=row.getBoundingClientRect(),l=list.getBoundingClientRect();
+ if(r.bottom>l.bottom||r.top<l.top)list.scrollTop+=r.top-l.top-(l.height-r.height)/2;
+}
+function filter(keep){
+ const val=filters[+inspect]=$('group').value;
+ match=[];$('list').replaceChildren();
+ current().forEach((x,i)=>{
+  if(val&&x.group!==val)return;
+  const btn=document.createElement('button');btn.className='row';btn.id='r'+i;
+  const img=new Image();img.src=x.thumbnail;img.alt='';
+  const wrap=document.createElement('span'),sm=document.createElement('small'),title=document.createElement('b');
+  sm.textContent=pad(i+1)+' / '+x.group;title.textContent=x.title;wrap.append(sm,title);btn.append(img,wrap);
+  btn.onclick=()=>{show(i);if(matchMedia('(max-width:850px)').matches)document.querySelector('.stage').scrollIntoView({block:'start'})};
+  $('list').append(btn);match.push(i);
+ });
+ set('num',match.length);show(match.includes(keep)?keep:match[0]);
+}
+function tab(diag){
+ const prev=current()[index].camera;
+ inspect=diag;
+ for(const key of ['crop','split','seg'])$(key).hidden=inspect;
+ $('channel').hidden=!inspect;
+ $('compare').setAttribute('aria-selected',String(!diag));$('inspect').setAttribute('aria-selected',String(diag));
+ set('keys',diag?'← →  Opname    ·    F  Vergroot':'← →  Opname    ·    A / B  Versie    ·    C  Vergelijk    ·    F  Vergroot');
+ const opts=inspect?[...new Set(current().map(x=>x.group))]:data.chapters;
+ $('group').replaceChildren(new Option(inspect?'Alle kanalen':'Alle onderdelen',''),...opts.map(x=>new Option(x,x)));
+ $('group').value=filters[+diag];split(pos);
+ let k=current().findIndex(x=>x.camera===prev&&(!filters[+diag]||x.group===filters[+diag]));
+ filter(k<0?sel[+diag]:k);
+}
+function step(d){show(match[(match.indexOf(index)+d+match.length)%match.length])}
+function full(on){
+ document.body.classList.toggle('large',on);pressed('full',on);$('full').setAttribute('aria-label',on?'Sluit vergroting':'Vergroot beeld');
+ $('full').querySelector('path').setAttribute('d',on?'M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4':'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6');
+ for(const el of document.querySelectorAll('header,aside'))el.inert=on;
+}
+$('a').onclick=()=>split(100);$('b').onclick=()=>split(0);$('both').onclick=()=>split(50);
+function magnify(k,x=50,y=50){
+ const style=$('frame').style;
+ zoom=k;zx=x;zy=y;
+ style.setProperty('--zoom',k);style.setProperty('--zoomx',x+'%');style.setProperty('--zoomy',y+'%');
+ set('zoom',k+'×');pressed('zoom',k>1);
+}
+$('zoom').onclick=()=>magnify(zoom===4?1:zoom*2);
+$('frame').ondblclick=e=>{
+ const r=$('frame').getBoundingClientRect();
+ if(zoom===4)magnify(1);
+ else magnify(zoom*2,zx+(100*(e.clientX-r.left)/r.width-zx)/zoom,zy+(100*(e.clientY-r.top)/r.height-zy)/zoom);
+};
+$('split').oninput=e=>split(e.target.value);
+$('split').onpointerdown=e=>{if(e.pointerType==='mouse')e.preventDefault();e.target.setPointerCapture(e.pointerId);move(e)};
+function move(e){const r=$('frame').getBoundingClientRect();split(100*(e.clientX-r.left)/r.width)}
+$('split').onpointermove=e=>{if(e.target.hasPointerCapture(e.pointerId))move(e)};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('full').onclick=()=>full(!document.body.classList.contains('large'));
+$('group').onchange=()=>filter(index);$('compare').onclick=()=>tab(false);$('inspect').onclick=()=>tab(true);
+$('method').onclick=()=>$('how').showModal();$('close').onclick=()=>$('how').close();
+document.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||$('how').open)return;
+ if(e.key==='Escape'){magnify(1);full(false);return}
+ if(e.target.tagName==='SELECT'||(e.target===$('split')&&e.key.startsWith('Arrow')))return;
+ const k=e.key.toLowerCase();
+ const commands={arrowleft:()=>step(-1),arrowright:()=>step(1),f:()=>$('full').click(),z:()=>$('zoom').click()};
+ if(!inspect)Object.assign(commands,{a:()=>split(100),b:()=>split(0),c:()=>split(50)});
+ if(Object.hasOwn(commands,k)){e.preventDefault();commands[k]()}
+};
+tab(false);
+</script>
+</body></html>

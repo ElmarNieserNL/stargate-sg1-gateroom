@@ -66,10 +66,15 @@ function geom(p,n,u,i){return new Geometry().setAttribute('position',new Attribu
 const primitiveCache=new Map();
 function beveled(w,h,d,r){
  let key=[w,h,d,r].join('|');if(primitiveCache.has(key))return primitiveCache.get(key);
- let half=[w/2,h/2,d/2],p=[],n=[],u=[],i=[];r=Math.min(r,...half.map(x=>x*.96));
+ let half=[w/2,h/2,d/2],p=[],n=[],u=[],i=[];// Leave a straight land on thin stamped parts. Softening only the
+ // chamfer keeps the broad faces planar even on long narrow strips.
+ r=Math.min(r,...half.map(x=>x*(Math.min(w,h,d)<.022?.58:.76)));
  function face(q,axis,uv=[[0,0],[1,0],[1,1],[0,1]]){
  let a=p.length/3,flip=dot(cross(sub3(q[1],q[0]),sub3(q[2],q[0])),axis)<0;
- for(let j=0;j<q.length;j++){p.push(...q[j]);n.push(...axis);u.push(...uv[j])}
+ for(let j=0;j<q.length;j++){p.push(...q[j]);
+  const corner=axis.some(v=>Math.abs(v)>.001&&Math.abs(v)<.99);
+  const normal=corner?unit(axis.map((v,k)=>v*(Math.abs(Math.abs(q[j][k])-half[k])<1e-8?1:.56))):axis;
+  n.push(...normal);u.push(...uv[j])}
  for(let j=2;j<q.length;j++)i.push(a,a+(flip?j:j-1),a+(flip?j-1:j))
  }
  for(let a=0;a<3;a++)for(let s of [-1,1]){
@@ -102,4 +107,74 @@ function pipe(parent,m,p,q,r,N=12){
  let v=sub3(q,p),z=unit(v),x=unit(cross(Math.abs(z[1])>.98?[1,0,0]:[0,1,0],z)),y=cross(z,x);
  let mesh=new Mesh(cylinder(r,Math.hypot(...v),N),m);mesh.fixed=basis(x,y,z,q.map((a,i)=>(a+p[i])/2));parent.add(mesh);return mesh
 }
+
+// Technical markings, 4.6. Neutral fictitious identifiers, arranged on one
+// mipmapped sheet. Work in a 512 by 128 master cell for a 4:1 plate.
+const legend46={
+ crtBack:['DISPLAY UNIT    /    COLOR CRT','TYPE M17 • 100–240 V ~ 50/60 Hz    1.8 A','HIGH VOLTAGE    /    SERVICE ACCESS ONLY'],
+ crtKeys:['MENU      SELECT         ☼  −         ☼  +        ◐  −        ◐  +'],
+ phone:['STATION    2 8 – 0 4','CONTROL   /   DIRECT LINE','EXT  042   •   ANALOG'],
+ pc:['SYSTEM UNIT     6281','115 / 230 V ~    50–60 Hz      180 W','ASSET   28  /  01173'],
+ ports:['KBD   MOUSE    A    B        PRINTER        VGA'],
+ rack:['INSTRUMENTATION   /   CH 02','LINK    •    SYNC    •    TX    •    RX','LINE TEST     /     PATCH FIELD'],
+ hazard:['CAUTION','DISCONNECT POWER BEFORE OPENING','AUTHORIZED PERSONNEL ONLY'],
+ breaker:['DISTRIBUTION    28 – B','480 V     3 PH     60 Hz','SUPPLY    /    SERVICE   E-1'],
+ ground:['EQUIPMENT  GROUND'],
+ service:['INSPECTION     /     07 – 99','CONTROL ROOM     •     SERVICE  08','NEXT CHECK    01 – 00'],
+ cable:['VIDEO     75 Ω    /    02'],
+ crtPorts:['VGA IN             AC IN'],
+ serial:['EQUIPMENT   •   28','PROPERTY   /   SIGNALS GROUP','INVENTORY   00482'],
+ voltage:['CAUTION','HIGH VOLTAGE','ISOLATE BEFORE SERVICE'],
+ pump:['RETURN    ▶    CW  2'],
+ lamp:['LIGHTING  /   BANK   2','2 × 32 W   •   T8    /   120 V ~','REMOVE LENS TO SERVICE'],
+ cabinet:['FIELD   /   JB  28 – 06','INCOMING    A     /     B','CIRCUIT    12'],
+ intercom:['LINE   A        CALL        RESET'],
+ hand:['IRIS    /    MANUAL CONTROL','PLACE PALM ON PLATEN','WAIT FOR CONFIRMATION'],
+ extinguisher:['ABC    /    DRY CHEMICAL','PULL PIN     •     AIM AT BASE','SQUEEZE LEVER     •     SWEEP'],
+ selector:['LOCAL      OFF      REMOTE'],
+ output:['LINE   IN      /      OUT      •      TEST'],
+ water:['◀     CHILLED WATER'],
+ latch:['PUSH     TO     RELEASE'],
+ call:['CALL     /     LIFT  02'],
+ audio:['MIC     /     HEADSET'],
+ console:['SYSTEM    /    STATUS      •      RESET'],
+ fan:['EXTRACT    02    ▶'],
+ power:['AC INPUT    •    115 V ~'],
+ air:['◀    INSTRUMENT AIR'],
+ link:['LINK         RX        TX        TEST'],
+ crtMark:['DISPLAY 17   /   COLOR CRT']
+};
+let legends46;
+function propLabel46(parent,id,x,y,z,w,h){
+ const index=Object.keys(legend46).indexOf(id);
+ if(index<0)throw Error('Unknown faceplate '+id);
+ if(!legends46){
+  const c=document.createElement('canvas');c.width=2048;c.height=1024;
+  const g=c.getContext('2d');
+  Object.entries(legend46).forEach(([key,lines],i)=>{
+    const dark=lines.length===1,danger=lines[0]==='CAUTION',tags=['crtBack','pc','serial'].includes(key);
+    const ox=i%4*512,oy=(i>>2)*128;
+    g.save();g.translate(ox,oy);g.fillStyle=dark?'#313638':'#dbdbd1';g.fillRect(0,0,512,128);
+    if(!dark){g.fillStyle=danger?'#e7aa34':'#252a2a';g.fillRect(0,0,512,48)}
+    g.fillStyle=dark?'#efeee0':danger?'#171a1a':'#f3f1e4';
+    g.textBaseline='middle';g.textAlign='center';g.font='bold '+(dark?49:29)+'px Arial';if(key==='crtKeys'){
+      g.font='bold 90px Arial';
+      ['MENU','SELECT','☼ −','☼ +','◐ −','◐ +'].forEach((a,i)=>g.fillText(a,256+(i-2.5)*81.5,65,58))
+    }else g.fillText(lines[0],256,dark?64:26,472);
+    g.fillStyle='#252728';g.textAlign='left';g.font='bold 23px Arial';
+    for(let j=1;j<lines.length;j++)g.fillText(lines[j],18,35+33*j,tags?336:474);
+    if(tags)for(let k=0;k<32;k++){
+      g.fillRect(365+4*k,61,1+((k*89+i*7)%3),46);
+    }
+    g.restore()
+  });
+  const a=mat(0xffffff,.024,.57);a.userData.kind=25;
+  a.map=new THREE.CanvasTexture(c);a.map.colorSpace='srgb';legends46=a
+ }
+ let a=(index%4+.012)/4,u=a+.244,t=1-((index>>2)+.036)/8,v=t-.116;
+ let m=new Mesh(geom([-w/2,-h/2,0,w/2,-h/2,0,w/2,h/2,0,-w/2,h/2,0],
+ [0,0,1,0,0,1,0,0,1,0,0,1],[a,v,u,v,u,t,a,t],[0,1,2,0,2,3]),legends46);
+ m.position.set(x,y,z);parent.add(m);return m
+}
+
 if(typeof module!=='undefined')module.exports={newCamera,THREE};

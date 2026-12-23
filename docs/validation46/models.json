@@ -1,0 +1,122 @@
+[
+  {
+    "id": "console",
+    "triangles": 16958,
+    "nodes": 565,
+    "meshes": 148,
+    "materials": 21,
+    "bytes": 1486788
+  },
+  {
+    "id": "pc",
+    "triangles": 5328,
+    "nodes": 318,
+    "meshes": 92,
+    "materials": 20,
+    "bytes": 710228
+  },
+  {
+    "id": "crt",
+    "triangles": 9602,
+    "nodes": 254,
+    "meshes": 126,
+    "materials": 15,
+    "bytes": 925488
+  },
+  {
+    "id": "keys",
+    "triangles": 9798,
+    "nodes": 61,
+    "meshes": 34,
+    "materials": 6,
+    "bytes": 396932
+  },
+  {
+    "id": "mouse",
+    "triangles": 6128,
+    "nodes": 23,
+    "meshes": 19,
+    "materials": 8,
+    "bytes": 207284
+  },
+  {
+    "id": "chair",
+    "triangles": 13616,
+    "nodes": 333,
+    "meshes": 171,
+    "materials": 11,
+    "bytes": 600700
+  },
+  {
+    "id": "cup",
+    "triangles": 3304,
+    "nodes": 9,
+    "meshes": 8,
+    "materials": 4,
+    "bytes": 92244
+  },
+  {
+    "id": "headset",
+    "triangles": 7606,
+    "nodes": 92,
+    "meshes": 52,
+    "materials": 10,
+    "bytes": 752256
+  },
+  {
+    "id": "phone",
+    "triangles": 27884,
+    "nodes": 362,
+    "meshes": 98,
+    "materials": 14,
+    "bytes": 1526888
+  },
+  {
+    "id": "dial",
+    "triangles": 14172,
+    "nodes": 459,
+    "meshes": 136,
+    "materials": 24,
+    "bytes": 1167792
+  },
+  {
+    "id": "mic",
+    "triangles": 3318,
+    "nodes": 92,
+    "meshes": 57,
+    "materials": 6,
+    "bytes": 180260
+  },
+  {
+    "id": "palm",
+    "triangles": 9334,
+    "nodes": 234,
+    "meshes": 50,
+    "materials": 12,
+    "bytes": 812120
+  },
+  {
+    "id": "servicePad",
+    "triangles": 2712,
+    "nodes": 97,
+    "meshes": 44,
+    "materials": 17,
+    "bytes": 667428
+  },
+  {
+    "id": "rackModule",
+    "triangles": 6982,
+    "nodes": 296,
+    "meshes": 53,
+    "materials": 21,
+    "bytes": 394120
+  },
+  {
+    "id": "reader",
+    "triangles": 2858,
+    "nodes": 67,
+    "meshes": 41,
+    "materials": 10,
+    "bytes": 222920
+  }
+]

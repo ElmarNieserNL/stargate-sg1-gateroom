@@ -10,5 +10,5 @@ let out=get('src/layout.html').replace('<!--APP-->',()=>js.map(name=>{
 }).join('\n'));
 if(out.includes('\ufffd')||/<script[^>]+src=/.test(out))throw Error('Invalid encoding or unresolved resource');
 fs.mkdirSync(here('outputs'),{recursive:true});
-fs.writeFileSync(here('outputs/Stargate-Command-v4.0.html'),out);
+fs.writeFileSync(here(process.env.SGC_OUT||'outputs/Stargate-Command-v4.6.html'),out);
 console.log('Built',Buffer.byteLength(out),'bytes');

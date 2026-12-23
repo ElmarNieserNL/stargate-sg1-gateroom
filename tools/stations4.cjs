@@ -13,9 +13,13 @@ function audit(){
  }};
  const [Group,makeOps,banks,keyforms,stateAt,irisDriver]=new Function('document',src+'\nreturn [Group,makeOperations,opsScreenBanks,opsKeys,stateAt,irisDriver]')(document);
  const root=new Group(),ops=makeOps(root),displays=banks.get(root);
- const cap=keyforms.get(root)[1].shape;
- const keys=cap.attributes.position.count/25;
+ const {shape,far,worn,keyCount:keys}=keyforms.get(root)[1];
  assert.equal(keys,101);
+ assert(shape.attributes.position.count+worn.attributes.position.count>keys*25);
+ assert(worn.attributes.position.count>0);
+ assert.equal(far.index.array.length,keys*30);
+ assert(far.index.array.length<shape.index.array.length);
+ assert(keyforms.get(root).profiles.size<keys);
  root.traverse(o=>{
   if(!o.isMesh)return;
   const g=o.geometry;

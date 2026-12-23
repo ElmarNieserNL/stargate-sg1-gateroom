@@ -138,6 +138,9 @@ function makeRenderer(canvas,root){
  }
  stats.targetBytes=bytes+(resolved?w*h*4:0)
  }
+ // Combine consecutive visible ranges. Only split at a gap big enough
+ // to offset the cost of a new WebGL call. No extra vertex buffers.
+ let crop=null;
  function draw(x,shader,front=false,depth=false,lane=null){
   const cut=x.range, small=x.compact;
   const fast=lane&&cut?.[lane];
@@ -145,8 +148,27 @@ function makeRenderer(canvas,root){
   const count=fast?fast.count:cut?(depth?cut.depth:front?cut.front:x.ni):x.ni;
   if(!count)return;
   shader.m('world',x.world);gl.bindVertexArray(x.vao);
-  gl.drawElements(gl.TRIANGLES,count,small?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,offset*(small?2:4));
-  stats.draws++;stats.triangles+=count/3
+  if(crop&&x.chunks&&offset===0&&count===x.ni){
+    const type=small?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,stride=small?2:4;
+    let lo=-1,hi=0;
+    for(const c of x.chunks){
+      if(outsideFrustum(c,crop))continue;
+      if(lo!==-1&&c.start-hi>=6144){
+        gl.drawElements(gl.TRIANGLES,hi-lo,type,lo*stride);
+        stats.draws++;stats.triangles+=(hi-lo)/3;lo=-1
+      }
+      if(lo===-1)lo=c.start;
+      hi=c.end
+    }
+    if(lo!==-1){
+      gl.drawElements(gl.TRIANGLES,hi-lo,type,lo*stride);
+      stats.draws++;stats.triangles+=(hi-lo)/3
+    }
+    return
+  }
+  if(x.cluster)gl.drawElementsInstanced(gl.TRIANGLES,count,small?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,offset*(small?2:4),x.instances);
+  else gl.drawElements(gl.TRIANGLES,count,small?gl.UNSIGNED_SHORT:gl.UNSIGNED_INT,offset*(small?2:4));
+  stats.draws++;stats.triangles+=count*x.instances/3
  }
  function cast(target,vp,gate){
   target.bind();gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.7,2.);shadow.use();shadow.m('vp',vp);
@@ -184,7 +206,7 @@ function makeRenderer(canvas,root){
   if(!light&&typeof sgIndirect==="object")stats.bounceBytes=sgIndirect.bind(gl,p,o.q>=3&&!mirror&&!panePass&&o.irradiance!==false);
   useCubes(p,o.q>=3&&!o.capture&&o.probes!==false&&!mirror&&!panePass);p.m('vp',cam.vp);p.m('keyVP',keyVP);p.m('gateVP',gateVP);
   p.v('camera',cam.position.x,cam.position.y,cam.position.z);
-  p.v('size',target.w,target.h);p.v('doorOpen',s.doors?.[0]||0,s.doors?.[1]||0);p.f('bus',s.bus??1);p.f('irisEnergy',s.light);p.f('time',s.t);p.f('power',s.illumination??s.light);p.f('surge',s.burst);p.f('locks',s.locked/7*s.fade);
+  p.v('size',target.w,target.h);p.v('doorOpen',s.doors?.[0]||0,s.doors?.[1]||0);p.f('bus',s.bus??1);p.f('irisEnergy',s.illumination??s.light);p.f('time',s.t);p.f('power',s.illumination??s.light);p.f('surge',s.burst);p.f('locks',s.locked/7*s.fade);
   if(!light){
    p.tex('rimDepth',rimMap?rimMap.dep:keyMap.dep,12);p.m('rimVP',rimVP);
    p.tex('officeDepth',officeMap?officeMap.dep:white,13);p.tex('upperDepth',upperMap?upperMap.dep:white,14);
@@ -199,6 +221,7 @@ function makeRenderer(canvas,root){
   p.tex('paneMap',samplePane?pane.col:white,7);p.i('hasPane',samplePane);
   p.tex('keyMap',keyMap.dep,0);p.tex('gateMap',gateMap.dep,1);p.tex('noiseMap',noise,2);p.tex('reflections',!mirror&&reflection?reflection.col:white,3);
   p.i('hasReflect',!mirror&&!!reflection);
+  crop=cam.vp;
   for(let x of geo.batches){
    let m=x.m;
    if(covered(x)||!!m.transparent!==glass||outsideFrustum(x,cam.vp)||mirror&&m.userData.kind===5)continue;
@@ -207,13 +230,39 @@ function makeRenderer(canvas,root){
    p.v('albedo',m.color.r,m.color.g,m.color.b);
    let e=m.emissiveIntensity;p.v('emission',m.emissive.r*e,m.emissive.g*e,m.emissive.b*e);
    gl.activeTexture(gl.TEXTURE0+4);p.tex('pigments',bank.get(m.map)||white,4);p.i('hasColor',!!m.map);
-   gl.activeTexture(gl.TEXTURE0+5);p.tex('normalMap',bank.get(m.normalMap)||white,5);p.i('hasNormal',!!m.normalMap);p.f('normalPower',m.normalScale?.x??1);
-   gl.activeTexture(gl.TEXTURE0+6);p.tex('roughMap',bank.get(m.roughnessMap)||white,6);p.i('hasRough',!!m.roughnessMap);
+   gl.activeTexture(gl.TEXTURE0+5);p.tex('normalMap',x.cluster&&leafDepth?leafDepth.dep:bank.get(m.normalMap)||white,5);p.i('hasNormal',!!m.normalMap);p.f('normalPower',m.normalScale?.x??1);
+   gl.activeTexture(gl.TEXTURE0+6);p.tex('roughMap',x.cluster&&leafFill?leafFill.dep:bank.get(m.roughnessMap)||white,6);p.i('hasRough',!!m.roughnessMap);
    draw(x,p,front,false,lane)
   }
+  crop=null;
   gl.depthFunc(gl.LESS);gl.disable(gl.BLEND);gl.disable(gl.CULL_FACE);gl.depthMask(true);gl.bindVertexArray(null);stats.passes++;
  }
  function screen(to){if(to)to.bind();else{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height)}gl.drawArrays(gl.TRIANGLES,0,3);stats.draws++;stats.triangles++;stats.passes++}
+ // A small light-space atlas resolves inter-leaf penumbrae. It is local to
+ // the gate, so no distant geometry consumes the depth or texel budget.
+ let leafDepth,leafFill,leafSize=0,leafStamp=-1;
+ const projectLeaf=(u,v,d=1)=>new Float32Array([1/2.65,0,0,0, 0,1/2.65,0,0, u/2.65,v/2.65,-6*d,0, -u*.085/2.65,(-3.16-v*.085)/2.65,.18*d,1]);
+ const leafVP=projectLeaf(1.48,-.83),returnVP=projectLeaf(-1.36,.71);
+ const rearVP=projectLeaf(-1.48,.83,-1),rearFillVP=projectLeaf(1.36,-.71,-1);
+ function leafLighting(s,o,rear){
+  const n=[0,512,768,1280,1792,2304][o.q];
+  if(n!==leafSize){leafDepth?.free();leafFill?.free();leafDepth=leafFill=null;leafSize=n;leafStamp=-1}
+  if(!n||!(s.iris>0))return;
+  if(!leafDepth)leafDepth=rawDepth(n);
+  if(o.q>=3&&!leafFill)leafFill=rawDepth(n);
+  stats.targetBytes+=n*n*(leafFill?8:4);
+  const item=geo.batches.find(x=>x.cluster&&x.visible);
+  if(!item)return;
+  const stamp=8*item.cluster.stamp+item.level+(rear?4:0);
+  if(leafStamp===stamp)return;
+  leafStamp=stamp;
+  shadow.use();
+  for(let i=0;i<(leafFill?2:1);i++){
+   (i?leafFill:leafDepth).bind();gl.clear(gl.DEPTH_BUFFER_BIT);shadow.m('vp',rear?(i?rearFillVP:rearVP):(i?returnVP:leafVP));
+   for(const x of geo.batches)if(x.m.userData.race||x===item)draw(x,shadow);
+   stats.shadows++;stats.passes++
+  }
+ }
  let phase=0;
  function render(cam,s,o,w,h,sample=0){
   phase=(sample*2.39996323)%6.2831853;
@@ -225,9 +274,10 @@ function makeRenderer(canvas,root){
   const deskSight=(x>-5.17||r1&&!outsideFrustum({min:[-5.06,.96,15.28],max:[-4.54,3.64,17.17]},cam.vp))&&Math.abs(z-16.2)<1.75+Math.max(0,-x-10.9)*.77;
   sealedHall=west&&x<-4.85&&!gateSight&&!deskSight;
   showSpine=west||c1||r1;
-  stats.triangles=stats.draws=stats.passes=stats.shadows=0;targets(w,h,o);loadCubes(o.q>=3&&!o.capture&&o.probes!==false);geo.pose();
+  stats.triangles=stats.draws=stats.passes=stats.shadows=0;targets(w,h,o);loadCubes(o.q>=3&&!o.capture&&o.probes!==false);geo.pose(cam.position,o.q);
   gl.disable(gl.CULL_FACE);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);gl.depthMask(true);gl.disable(gl.BLEND);
-  const phaseTick=Math.round((s.iris||0)*(o.q>=3?36:8));
+  leafLighting(s,o,z<0);
+  const phaseTick=Math.round((s.iris||0)*(o.q>=3?64:12));
   if(phaseTick!==oldPhase){shadowStamp=-999;rimStamp=-1;oldPhase=phaseTick}
   if(shadowStamp<0||o.q>=4&&s.step>=0&&Math.abs(shadowStamp-s.t)>.05||o.q>=4&&s.step<0&&shadowStamp!==0){
    cast(keyMap,keyVP,false);cast(gateMap,gateVP,true);shadowStamp=s.step>=0?s.t:0;

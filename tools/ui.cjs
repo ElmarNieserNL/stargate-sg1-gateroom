@@ -4,7 +4,7 @@ let b=await chromium.launch({channel:process.argv[2]||'chrome',headless:true}),p
 let err=[];p.on('pageerror',e=>{console.error(e.message.slice(0,800));err.push(e.message)});p.on('console',m=>{if(['warning','error'].includes(m.type()))console.log(m.text().slice(0,500))});
 try{
  p.setDefaultTimeout(35000);
- await p.goto(pathToFileURL(path.resolve(process.argv[3]||'outputs/Stargate-Command-v4.0.html')).href);
+ await p.goto(pathToFileURL(path.resolve(process.argv[3]||'outputs/Stargate-Command-v4.6.html')).href);
  await p.waitForFunction(()=>window.Gateroom);await p.waitForTimeout(300);
  let snap=async n=>p.screenshot({path:'qa/ui-'+n+'.jpg',quality:92}),state=()=>p.evaluate(()=>Gateroom.status),key=async k=>{await p.keyboard.press(k);await p.waitForTimeout(250)},click=async id=>{await p.locator('#'+id).click();await p.waitForTimeout(160)};
  // selectOption() never sends the pointerup that used to dismiss native menus.

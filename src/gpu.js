@@ -89,13 +89,42 @@ function buildRanges(data,idx,dyn,compact){
  return range
 }
 
+// Split the *index* stream, not the materials. Contiguous props are authored
+// together, so even a material shared by every desk has local bounds. Never
+// change face order, especially on labels and surfaces with a depth bias.
+function propRanges(data,idx){
+ const out=[],step=3*1024;
+ if(idx.length<step*3)return null;
+ for(let start=0;start<idx.length;start+=step){
+  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity],end=Math.min(start+step,idx.length);
+  for(let i=start;i<end;i++){
+   let base=11*idx[i];
+   for(let j=0;j<3;j++){
+    const v=data[base+j];if(v<min[j])min[j]=v;if(v>max[j])max[j]=v;
+   }
+  }
+  for(let j=0;j<3;j++){min[j]-=.0004;max[j]+=.0004}
+  out.push({min,max,start,end});
+ }
+ return out;
+}
 function compileScene(gl,root,fast=false){
  let groups=new Map(),moving=[],objects=0,bytes=0;
  function visit(o,parent,dyn){
  let w=mul(parent,model(o));dyn=dyn||!!o.userData.dynamic;
  if(o.isMesh){
   let m=o.material,key=dyn?o:m;objects++;
-  if(!groups.has(key))groups.set(key,{m,list:[],nv:0,ni:0,dyn:dyn?o:null});
+  const cluster=o.userData.cluster;
+  // Keep alternative tessellations out of one another's baked shadows.
+  const detail=o.userData.propLOD;
+  if(detail==='far'&&!fast)return;
+  if(detail)key=o;
+  if(cluster && fast){
+   if(o.userData.irisIndex)return;
+   cluster.lod.forEach((g,level)=>groups.set(g,{m,list:[[g,ident()]],nv:g.attributes.position.count,ni:g.index.array.length,dyn:o.parent,cluster,level}));
+   return
+  }
+  if(!groups.has(key))groups.set(key,{detail,m,list:[],nv:0,ni:0,dyn:dyn?o:null});
   let batch=groups.get(key),g=o.geometry;
   batch.list.push([g,dyn?ident():w]);batch.nv+=g.attributes.position.count;batch.ni+=g.index?g.index.array.length:g.attributes.position.count
  }
@@ -103,9 +132,9 @@ function compileScene(gl,root,fast=false){
  }
  visit(root,ident(),false);
  const batches=[];
- for(let {m,list,nv,ni,dyn} of groups.values()){
+ for(let {detail,m,list,nv,ni,dyn,cluster,level} of groups.values()){
   if(!nv)continue;
-  const data=new Float32Array(nv*11),idx=new Uint32Array(ni);
+  let data=new Float32Array(nv*11),idx=new Uint32Array(ni);
   let base=0,t=0,k=0,min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
   for(let [g,A] of list){
    let a=g.attributes,p=a.position.array,n=a.normal.array,u=a.uv?.array,c=a.color?.array,ii=g.index?.array;
@@ -122,6 +151,29 @@ function compileScene(gl,root,fast=false){
    base+=a.position.count
   }
   if(!dyn&&typeof applyBake==="function")applyBake(data,idx,m);
+  // Inspection and CPU intersection tools use unrolled triangles.
+  // Weld only identical complete vertex records on the shared GPU die.
+  if(cluster){
+   const bits=new Uint32Array(data.buffer),slots=new Int32Array(1<<Math.ceil(Math.log2(nv*2)));
+   let unique=0;
+   for(let j=0;j<ni;j++){
+    const offset=11*idx[j];let h=2166136261;
+    for(let i=0;i<11;i++)h=Math.imul(h^bits[offset+i],16777619);
+    let at=(h^(h>>>16))&(slots.length-1);
+    while(slots[at]){
+     const k=11*(slots[at]-1);let i=0;
+     while(i<11&&bits[offset+i]===bits[k+i])i++;
+     if(i===11)break;
+     at=(at+1)&(slots.length-1)
+    }
+    if(!slots[at]){
+     bits.copyWithin(11*unique,offset,offset+11);
+     slots[at]=++unique
+    }
+    idx[j]=slots[at]-1
+   }
+   nv=unique;data=data.subarray(0,nv*11)
+  }
   const compact=fast&&nv<=65535; // WebGL 2 reserves 0xffff for primitive restart.
   const range=fast&&!m.transparent&&m.userData.kind!==4&&m.userData.kind!==7?buildRanges(data,idx,dyn,compact):null;
   const indices=range?range.indices:compact?new Uint16Array(idx):idx;
@@ -130,12 +182,37 @@ function compileScene(gl,root,fast=false){
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
   let offs=0;[3,3,2,3].forEach((sz,j)=>{gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,sz,gl.FLOAT,false,44,offs);offs+=sz*4});
+  let instanceBuffer=null;
+  if(cluster){
+   instanceBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,instanceBuffer);
+   gl.bufferData(gl.ARRAY_BUFFER,cluster.transforms.byteLength,gl.DYNAMIC_DRAW);
+   gl.enableVertexAttribArray(4);gl.vertexAttribPointer(4,4,gl.FLOAT,false,16,0);gl.vertexAttribDivisor(4,1);
+   bytes+=cluster.transforms.byteLength;
+   min=[-3.1,-3.1,-.15];max=[3.1,3.1,.15]
+  }
   gl.bindVertexArray(null);bytes+=data.byteLength+indices.byteLength;
-  batches.push({m,dyn,vao,ni,min,max,range,compact,world:ident(),visible:true})
+  const chunks=fast&&!dyn&&!m.transparent&&Math.max(...max.map((x,j)=>x-min[j]))>1.3?propRanges(data,idx):null;
+  batches.push({chunks,detail,anchor:detail?list[0][1].slice(12,15):null,m,dyn,vao,ni,min,max,range,compact,world:ident(),visible:true,cluster,level,instanceBuffer,instances:cluster?.blades.length||1})
  }
  batches.sort((a,b)=>Number(a.m.transparent)-Number(b.m.transparent));
- function pose(){
- for(let part of batches)if(part.dyn){let m=ident(),v=true;for(let p=part.dyn;p;p=p.parent){m=mul(model(p),m);v=v&&p.visible}part.world=m;part.visible=v}
+ const levels=batches.filter(x=>x.detail);
+ function pose(eye,q){
+ for(let x of levels){
+   // All materials of a product share one origin, even across tessellation levels.
+   const a=x.anchor;
+   const d2=eye?(a[0]-eye.x)**2+(a[1]-eye.y)**2+(a[2]-eye.z)**2:0;
+   const near=d2<(q===5?16:6.25);
+   x.visible=x.detail==='near'?near:x.detail==='far'?!near:d2<(q>=4?42:16)
+ }
+ for(let part of batches)if(part.dyn){let m=ident(),v=true;for(let p=part.dyn;p;p=p.parent){m=mul(model(p),m);v=v&&p.visible}if(part.cluster){
+   const c=part.cluster;
+   v=v&&part.level===c.level;
+   m[14]+=c.blades[0].position.z;
+   if(v&&part.bufferStamp!==c.stamp){
+    gl.bindBuffer(gl.ARRAY_BUFFER,part.instanceBuffer);gl.bufferSubData(gl.ARRAY_BUFFER,0,c.transforms);part.bufferStamp=c.stamp
+   }
+  }
+  part.world=m;part.visible=v}
  }
  return {batches,objects,bytes,pose}
 }
@@ -200,6 +277,7 @@ function textureBank(gl){
  return {get,info:()=>({mem,count}),quality(n){if(n!==aniso&&ext){aniso=n;for(let t of all){gl.bindTexture(gl.TEXTURE_2D,t.gpu);gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(n,possible))}}}}
 }
 function outsideFrustum(o,A){
+ if(o.detail&&!o.visible)return true;
  // Moving batches have local bounds. Test those against the current pose too,
  // so facing the control room no longer submits the gate behind the camera.
  if(o.dyn){

@@ -5,7 +5,7 @@ let b=await chromium.launch({channel:'chrome',headless:true}),p=await b.newPage(
 let errs=[];p.on('pageerror',e=>{errs.push(e.message);console.error(e.message.slice(0,600))});
 try{
  p.setDefaultTimeout(75000);
- await p.goto(pathToFileURL(path.resolve('outputs/Stargate-Command-v4.0.html')).href+(process.env.SGC_PROFILE?'?preset='+Number(process.env.SGC_PROFILE):''));
+ await p.goto(pathToFileURL(path.resolve(process.env.SGC_VIEW||'outputs/Stargate-Command-v4.6.html')).href+(process.env.SGC_PROFILE?'?preset='+Number(process.env.SGC_PROFILE):''));
  await p.waitForFunction(()=>window.Gateroom);await p.waitForTimeout(800);
  let state=()=>p.evaluate(()=>Gateroom.status);
  fs.mkdirSync('qa',{recursive:true}); let results={browser:b.version(),hardware:await p.evaluate(()=>({cores:navigator.hardwareConcurrency,platform:navigator.platform})),runs:[]};

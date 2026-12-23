@@ -4,11 +4,19 @@ layout(location=0)in vec3 pos;
 layout(location=1)in vec3 normal;
 layout(location=2)in vec2 uv0;
 layout(location=3)in vec3 pigment;
+layout(location=4)in vec4 blade;
 uniform mat4 world,vp;
 out vec3 P,N,C;out vec2 uv;
 void main(){
- vec4 p=world*vec4(pos,1.);
- P=p.xyz;N=mat3(world)*normal;uv=uv0;C=pigment;
+ vec3 point=pos,norm=normal;uv=uv0;C=pigment;
+ if(dot(blade.xy,blade.xy)>.5){
+   mat2 rigid=mat2(blade.x,blade.y,-blade.y,blade.x);
+   point.xy=rigid*pos.xy+blade.zw; norm.xy=rigid*normal.xy;
+   uv+=fract(float(gl_InstanceID)*vec2(.381966,.21739));
+   C*=.975+.05*fract(float(gl_InstanceID)*.618034);
+ }
+ vec4 p=world*vec4(point,1.);
+ P=p.xyz;N=mat3(world)*norm;
  gl_Position=vp*p;
 }`;
 const meshFS=`
@@ -198,6 +206,28 @@ vec3 bounce(vec3 r){
 }
 // Fresnel for a polished plate in air, n=1.52. Integrate both faces for
 // incoherent light. One blended surface avoids drawing the film twice.
+// Reuse the normal-map slot on the untextured steel. A 250 mm depth
+// interval and a millimetre-scale bias keep the curl of the edge readable.
+float leafVisibility(sampler2D atlas,vec2 projection,vec3 g){
+ float face=camera.z<0.?-1.:1.;
+ vec2 loc=.5+(P.xy-vec2(0.,3.16)+projection*face*(P.z-.085))/5.30;
+ vec2 px=1./vec2(textureSize(atlas,0));
+ float depth=.50+face*(.09-3.*P.z),occluded=0.;
+ float bias=.0024+px.x*9.2*min(1.,length(g.xy));
+ for(int i=0;i<5;i++){
+  vec2 tap=i==4?vec2(0.):vec2(float(i&1)-.5,float(i>>1)-.5)*3.25;
+  float dz=depth-textureLod(atlas,loc+tap*px,0.).x;
+  occluded+=smoothstep(bias,bias+.004,dz);
+ }
+ return 1.-occluded*.125;
+}
+float leafShade(vec3 g){
+ if(quality==0||abs(g.z)<.12)return 1.;
+ float key=leafVisibility(normalMap,vec2(1.48,-.83),g);
+ if(quality<3)return key;
+ float fill=leafVisibility(roughMap,vec2(-1.36,.71),g);
+ return min(key,fill)*.72+.28*mix(key,fill,.48);
+}
 vec4 controlGlass(vec3 normal,vec2 coord){
  float ci=sat(dot(v,normal));
  float ct=sqrt(1.-(1.-ci*ci)/sq(1.52));
@@ -255,7 +285,7 @@ void main(){
  vec2 tc=a.y>max(a.x,a.z)?P.xz:(a.z>a.x?P.xy:P.zy);
  if(kind==3){outColor=controlGlass(ng,tc);return;}
  bool shutter=kind==23;
- if(shutter&&length(P.xy-vec2(0.,3.16))>2.317)discard;
+ // The opening and the return into the race are entirely geometric.
  bool castGate=kind>=9&&kind<=11;
  bool lens=kind==12;
  // Gate texture coordinates are rigidly attached to each rotating section.
@@ -269,10 +299,13 @@ void main(){
  base=albedo*C*tint;
  float amp=cement?.49:ground?.36:castGate?.075:.119;
  base*=max(.25,1.+amp*(grain.r-.5+dirt.r-.5)+.095*(fine.a-.5));
- rough=clamp(props.y+(grain.r+fine.g-1.)*.24+(dirt.b-.5)*.136,.14,.99);
+ // Painted instruments and moulded switches carry a finer stipple
+ // than structural concrete. Keep long, soft highlights on enamel.
+ float patina=cement||ground?1.:castGate?.57:kind==2?.29:.44;
+ rough=clamp(props.y+((grain.r+fine.g-1.)*.22+(dirt.b-.5)*.124)*patina,.14,.99);
  if(hasRough)rough=clamp(rough*texture(roughMap,uv).g,.135,.99);
  vec2 relief=(grain.ga-.5)*.84+(fine.ra-.5)*(castGate?.098:.24);
- n=microNormal(ng,tc,vec3(relief*(cement?.36:ground?.071:lens?.026:.074),1.));
+ n=microNormal(ng,tc,vec3(relief*(cement?.36:ground?.071:lens?.026:kind==2?.031:.053),1.));
  if(hasNormal){vec3 nr=texture(normalMap,uv).rgb*2.-1.;n=microNormal(n,uv,vec3(nr.xy*normalPower,nr.z));}
  if(cement){
   vec4 streak=texture(noiseMap,vec2(tc.x*1.55,tc.y*.093));
@@ -294,18 +327,26 @@ void main(){
   float border=1.-smoothstep(.84,.995,face);
   vec4 scuff=texture(noiseMap,tc*vec2(1.65,7.2));
   float bare=smoothstep(.66,.775,.53*scuff.r+.22*grain.b+.25*border);
-  rough+=.115*(scuff.g-.5)-.095*bare;
+  rough+=.061*(scuff.g-.5)-.060*bare;
   base=mix(base,vec3(.234,.219,.19)*C,bare*.83);
   metal=mix(metal*.4,.81,bare);
  }
- if(kind==14){metal=.0;rough=max(.62,rough);base*=.84;}
+ if(kind==14){
+   // Nonconductive rubber. Large features follow the mould, the surface
+   // breaks up highlights only at a distance where they can be sampled.
+   vec4 peen=texture(noiseMap,tc*12.);
+   metal=0.;rough=clamp(props.y+.124*(peen.r-.5)+.086*(dirt.b-.5),.64,.94);
+   base*=.88+.055*(peen.a-peen.g);
+   n=microNormal(ng,tc,vec3((peen.rb-.5)*.165,1.));
+ }
  if(castGate){
   float scale=kind==9?1.:kind==10?.89:.82;
-  float stain=smoothstep(.575,.865,dirt.b*.46+grain.r*.54);
+  float stain=smoothstep(.64,.867,dirt.b*.31+grain.r*.46+fine.a*.23);
   vec3 oxide=vec3(.48,.38,.286);
-  base*=mix(vec3(1.04,1.,.947),oxide,stain*.5);
+  base*=mix(vec3(1.04,1.,.947),oxide,stain*.31);
   metal=clamp(metal+.14-.24*stain,.27,.87);
-  rough=rough*scale+.085*stain;
+  rough=rough*scale+.062*stain+.046;
+  base*=mix(1.,.86,smoothstep(2.42,2.95,length(P.xy-vec2(0.,3.16))));
   if(kind==11)base*=1.24;
   // The lip above the dial and the lower facets of the glyphs face away
   // from the key. Preserve a clear dark return below their bright bevel.
@@ -390,12 +431,56 @@ void main(){
    vec4 brushed=texture(noiseMap,uv*vec2(.65,13.8));
    float shade=length(P.xy-vec2(0.,3.16));
    float bay=smoothstep(2.07,2.32,shade);
-   base*=1.-bay*.66;
-   rough=clamp(rough+.12*(brushed.a-.5),.265,.63);
-   vec3 radial=vec3(P.y-3.16,-P.x,0.);
-   tangent=normalize(radial-n*dot(radial,n)+vec3(.0001));
-   stretch=.86;
-   n=microNormal(ng,uv,vec3((brushed.rg-.5)*vec2(.024,.158),1.));
+   base=albedo*C*(1.-bay*.42)*(1.+.138*(grain.g-.5)+.113*(dirt.r-.5));
+   vec3 dpdx=dFdx(P),dpdy=dFdy(P);
+   vec2 tx=dFdx(uv),ty=dFdy(uv);
+   vec3 strand=dpdx*ty.y-dpdy*tx.y;
+   tangent=normalize(strand-ng*dot(ng,strand)+vec3(1.e-12));
+   float roll=max(0.,1.-abs(ng.z));
+   float variance=min(.143,.35*length(fwidth(ng)));
+   float shelf=smoothstep(.866,1.31,shade);
+   float footprint=smoothstep(.0008,.008,max(length(dpdx),length(dpdy)));
+   rough=clamp(props.y+.104*(dirt.g-.5)+.081*(brushed.a-.5)-.27*(C.r-1.)-.091*roll+variance+.051*footprint+.033*shelf,.325,.59);
+   stretch=.69-.26*footprint;
+   n=microNormal(ng,uv,vec3((brushed.rg-.5)*vec2(.011,.041),1.));
+ }
+ if(kind==24){
+   // Pressed faceplate, air/glass interface and black surround.
+   vec2 rim=min(uv,1.-uv);
+   float stop=smoothstep(.002,.047,min(rim.x,rim.y));
+   n=ng;
+   rough=.214+.033*(grain.b-.5);
+   metal=.014;
+   tint*=.54+.46*stop;
+   base=albedo*C*tint*.53;
+ }
+ if(kind==28){
+   vec4 fibres=texture(noiseMap,tc*vec2(.79,13.3));
+   float nearEdge=smoothstep(.15,.43,abs(uv.y-.5));
+   float rub=smoothstep(.15,.97,cos(P.x*5.42))*nearEdge;
+   rough=.255+.073*(fibres.b-.5)+.086*(dirt.r-.5)-.055*rub;
+   metal=.015;
+   n=microNormal(ng,tc,vec3((fibres.gb-.5)*vec2(.014,.055),1.));
+ }
+ if(kind==25||kind==26||kind==27){
+   // Lacquered instrument legends, cut paper stock and fired glaze. Text
+   // remains printed on the surface, and never drives the shading normal.
+   vec4 fibre=texture(noiseMap,tc*(kind==26?vec2(4.44,17.1):vec2(6.76)));
+   float tooth=fibre.r-fibre.a;
+   if(kind==26){
+     base=albedo*C*tint*(1.+.085*tooth+.034*(grain.a-.5));
+     metal=0.;rough=.836+.074*tooth;
+     n=microNormal(ng,tc,vec3((fibre.ra-.5)*.142,1.));
+   }else if(kind==27){
+     base=albedo*C*tint*(1.+.013*tooth);
+     metal=0.;rough=.204+.034*(grain.g-.5)+.026*tooth;
+     n=microNormal(ng,tc,vec3((fine.rg-.5)*.024,1.));
+   }else{
+     float ink=1.-dot(tint,vec3(.2126,.7152,.0722));
+     base=albedo*C*tint*(1.+.033*tooth);
+     rough=.424+.094*ink+.044*tooth;
+     n=microNormal(ng,tc,vec3((fibre.gb-.5)*.032,1.));
+   }
  }
  if(kind==20||kind==21||kind==22){
    vec4 stipple=texture(noiseMap,tc*(kind==22?vec2(2.23,33.6):vec2(9.8)));
@@ -405,8 +490,8 @@ void main(){
    if(kind==20){
      metal=.012;
      base*=vec3(1.+.037*smudge,1.,1.-.081*smudge)*(1.+.052*micro);
-     rough=clamp(props.y+.124*smudge+.095*micro,.36,.83);
-     n=microNormal(ng,tc,vec3(pattern*.165,1.));
+     rough=clamp(props.y+.081*smudge+.067*micro,.36,.83);
+     n=microNormal(ng,tc,vec3(pattern*.11,1.));
    }else if(kind==21){
      vec2 q=tc*vec2(5160.,4680.);
      vec2 freq=smoothstep(vec2(.0),vec2(3.14),fwidth(q));
@@ -416,7 +501,7 @@ void main(){
      base+=vec3(.028,.033,.036)*pow(1.-abs(dot(v,ng)),3.);
      n=microNormal(ng,tc,vec3(pattern*.4+weft*.094,1.));
    }else{
-     rough=clamp(props.y+.246*micro+.08*smudge,.245,.79);
+     rough=clamp(props.y+.145*micro+.052*smudge,.245,.79);
      base*=1.+.13*micro;
      n=microNormal(ng,tc,vec3(pattern*vec2(.036,.16),1.));
      stretch=.53;
@@ -664,7 +749,7 @@ void main(){
    // The platform beneath the prop is in shadow. The inclined grille
    // catches a much broader patch of light reflected from the two rails.
    float mask=window(P.x,2.76,.36)*window(P.z,.88,1.64);
-   col*=1.-mask*.59*standby;
+   col*=1.-mask*.59*standby*(1.-smoothstep(.85,1.53,P.y));
    float ramp=window(P.z-4.715,1.87,.75)*window(P.x,1.094,.12);
    if(grille){
     float fill=smoothstep(2.68,4.54,P.z);
@@ -896,12 +981,40 @@ void main(){
    float studio=setLight==1?1.-smoothstep(.0,.76,power):0.;
    col+=studio*hot*emission.r*vec3(.074,.042,.032)*min(1.7,C.r);
  }else col+=emission*tint*C;
+ if(kind==24){
+   vec3 refl=reflect(-v,ng);
+   float strip=exp(-sq((refl.y-.195)/.067))*smoothstep(-.65,-.26,refl.x)*(1.-smoothstep(.26,.65,refl.x));
+   col+=vec3(.7,.91,1.)*(.041+.26*pow(1.-abs(dot(v,ng)),4.))*(.21+strip);
+ }
  if(shutter){
    float rr=length(P.xy-vec2(0.,3.16));
    vec3 bar=vec3(clamp(P.x,-1.7,1.7),5.87,4.35)-P;
-   col+=direct(bar,vec3(1.,.98,.945)*(1.26-.26*n.y),.24);
-   col+=base*vec3(.29,.295,.316)*(.76+.31*n.z);
+   float contact=mix(leafShade(ng),1.,.35*smoothstep(.90,1.37,rr));
+   float graze=1.-abs(n.z);
+   vec3 side=vec3(-1.48,.83,1.);
+   col*=.53;
+   col+=direct(bar,vec3(1.,.98,.945)*(.59-.23*n.y),.31);
+   col+=direct(side,vec3(.69,.78,.85),.145)*contact;
+   col+=direct(vec3(1.36,-.71,1.),vec3(.56,.49,.42),.16)*contact;
+   col+=base*graze*.115;
+   col*=mix(.22,1.,contact);
+   col+=base*vec3(.143,.148,.154)*(.65+.25*n.z)*contact;
    col+=irisEnergy*vec3(.15,.43,.72)*base*(.14+.7*(1.-abs(n.z))+.29*smoothstep(2.04,2.31,rr));
+ }
+ if((castGate||shutter)&&n.z<-.01){
+   vec3 bounceLamp=vec3(-1.54,4.96,-3.85)-P;
+   col+=base*vec3(.16,.172,.18)*max(0.,-ng.z)+direct(bounceLamp,vec3(.78,.84,.93),.21);
+   col+=direct(vec3(1.,-.16,-.48),vec3(.72,.74,.85),.18);
+   if(shutter)col*=mix(.24,1.,leafShade(ng));
+ }
+ // Soft return from the light vinyl in the aisle. Preserve the contact
+ // gradient at the feet and the occlusion term from the baked assembly.
+ if(P.z>14.28&&P.z<16.75&&P.y<2.1&&P.y>1.075){
+   float side=window(P.x,2.95,.49)*window(P.z-15.56,.64,.54);
+   float lift=side*smoothstep(1.075,1.31,P.y)*(1.-smoothstep(1.765,2.09,P.y));
+   vec3 floorLight=vec3(.994,.958,.882)*lift*(.41+.36*ao);
+   col+=floorLight*base*(.16+.19*max(0.,-ng.y)+.076*max(0.,ng.z));
+   col+=direct(vec3(.24,-.58,.91),floorLight*.73,.55);
  }
  col*=bus;
  if(P.z>14.27&&P.y<4.2)col*=1.-.236*power*window(P.z-15.31,.48,1.1);

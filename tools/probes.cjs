@@ -50,11 +50,11 @@ const browser=await chromium.launch({channel:'chrome',headless:true}),data=[];
 try{
  let p=await browser.newPage();p.on('pageerror',console.error);
  await p.setContent('<canvas id="canvas" width="'+size+'" height="'+size+'"></canvas>');
- for(let f of ['clock','core','gpu','industry','operations','room','deck','ring','fluid','camera','surface','post','renderer','irradiance','baked']){
+ for(let f of ['clock','core','gpu','industry','operations','room','deck','ring','facility','passage','iris','fluid','camera','surface','post','renderer','irradiance','baked']){
    if(fs.existsSync(src+'/'+f+'.js'))await p.addScriptTag({path:src+'/'+f+'.js'});
  }
  await p.evaluate(size=>{
-  let scene=new Group(),room=makeRoom(scene),deck=makeDeck(scene),gate=makeRing(scene),r=makeRenderer(canvas,scene),gl=r.gl;
+  let scene=new Group(),room=makeRoom(scene),deck=makeDeck(scene),gate=makeRing(scene),halls=makeFacility(scene),palm=makePalm(scene),seat=irisCassette(scene,irisSpecs),r=makeRenderer(canvas,scene),gl=r.gl;
   if(!r.stats.hdr)throw Error('Linear render target not supported');
   let s=stateAt(0);gate.update(s,5);deck.update(s);room.update(s,5);
   window.captureFace=([centre,[front,u,v]])=>{

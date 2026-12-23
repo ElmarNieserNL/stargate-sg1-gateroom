@@ -1,3 +1,21 @@
+# 4.6 • 23 december 2026
+
+## Apparaten en werkplekken
+
+- Vijf werkmonitoren met beeldbuis, kantelvoet, geopende sleuven, bediening en bekabeling. Ook de hangende en ingebouwde varianten zijn aangepast.
+- De rode lijntelefoon kreeg een nieuwe romp, hoorn, losse roosters en een gekruld snoer. De toetsenborden, muizen, desktops en instrumentrekken zijn herzien.
+- De hoofdterminal, handscanner, zwanenhalsmicrofoon en vier plaatselijke bedienkasten kregen mechanische details. De kastachterzijden zijn ook in de studio gecontroleerd.
+- Bureaus, stoelen, kruk, werkblad, wagen, documenthouders, headset, mokken en kastjes zijn aangepast.
+
+## Installaties en controle
+
+- De technische kasten, verlichting, wandapparaten en leidingen hebben meer herkenbare montage- en verbindingsdelen. De twee schuifdeuren hebben vrije ruimte in de wand.
+- De eerste onafhankelijke inspectie leverde twintig ingrepen op. Zie [de beoordeling](ASSET_QUALITY_REVIEW.md) en [het register](ASSET_INVENTORY.md).
+- De nabije en verre geometrie voor toetsen, muizen en telefoonsnoer wisselt op een gedeeld referentiepunt. De renderer kan onzichtbare delen van een gedeelde indexbuffer overslaan. Statische belichting, reflecties en materiaalweergave zijn vernieuwd.
+- Aan de bron zijn aparte gereedschappen toegevoegd voor studio-opnamen, controles op korte afstand, glTF-export en interactieve beeldvergelijkingen.
+
+De vergelijking gebruikt de lokaal bewaarde 4.5-versie. De volgende historische notities zijn ongewijzigd.
+
 # 4.0 · 22 december 2026
 
 ## Architectuur en apparaten

@@ -167,6 +167,29 @@ function makeDeck(root){
   let part=B(m,0,0,0,w,h,Math.hypot(...ab),r);
   part.fixed=basis(right,cross(axis,right),axis,add(p,ab,.5))
  }
+ // Cut a convex plate from its side elevation. The broad faces have one
+ // continuous normal, with separate normals for the visible cut edges.
+ function plate(m,x,w,profile){
+  let p=[],n=[],uv=[],idx=[];
+  if(profile.reduce((sum,[y,z],i)=>{
+   let [h,t]=profile[(i+1)%profile.length];return sum+y*t-z*h
+  },0)<0)profile.reverse();
+  function vertex(s,yz,normal){
+   p.push(x+s*w/2,...yz);n.push(...normal);uv.push(...yz)
+  }
+  for(let s of both){
+   let a=p.length/3;
+   for(let yz of profile)vertex(s,yz,[s,0,0]);
+   for(let k=2;k<profile.length;k++)idx.push(a,a+k-(s>0?1:0),a+k-(s<0?1:0))
+  }
+  for(let j=0;j<profile.length;j++){
+   let a=p.length/3,b=profile[j],c=profile[(j+1)%profile.length];
+   let normal=unit([0,c[1]-b[1],b[0]-c[0]]);
+   vertex(1,b,normal);vertex(-1,b,normal);vertex(-1,c,normal);vertex(1,c,normal);
+   idx.push(a,a+1,a+2,a,a+2,a+3)
+  }
+  root.add(new Mesh(geom(p,n,uv,idx),m))
+ }
  // The curved return wraps over both ends of each cover. At grazing angles a
  // viewer sees the lit shoulder and front lip instead of an opaque metal cap.
  function lens(parent,s,h,z,l){
@@ -180,7 +203,7 @@ function makeDeck(root){
     let b=(q<0?5-k:k)*Math.PI/10,cs=Math.cos(b),sn=Math.sin(b);
     let dz=q*(.5*l-.036*(1-sn)),a=p.length/3,level=gain*(.77+.23*cs);
     p.push((x+(1.174-x)*(1-cs))*s,h+dy,z+dz);
-    n.push(...unit([-s*cs,cs*cs*bend,sn*(1.174-x)/.036]));
+    n.push(...unit([-s*cs,cs*cs*bend,q*sn*(1.174-x)/.036]));
     uv.push(.5+dz/l,.5+dy/.166);col.push(level,level,level);
     if(j&&a%12){
      if(s>0)idx.push(a-13,a-12,a-1,a-1,a-12,a);
@@ -189,6 +212,27 @@ function makeDeck(root){
    }
   }
   parent.add(new Mesh(geom(p,n,uv,idx).setAttribute('color',new Attribute(col,3)),strip))
+ }
+ // Single bent strap per retainer. Each section gives the outside and
+ // inside corners in the lamp's cross section. Both ends turn into the case.
+ function retainer(s){
+  let p=[],n=[],uv=[],idx=[],last;
+  for(let [x,y,a,b] of [[1.194,-.085,1.184,-.085],[1.194,-.102,1.184,-.092],
+      [1.13,-.102,1.133,-.092],
+      [1.106,-.087,1.114,-.08],[1.094,-.052,1.104,-.05],[1.094,.052,1.104,.05],
+      [1.106,.087,1.114,.08],[1.13,.103,1.133,.093],[1.251,.103,1.247,.093],
+      [1.26,.094,1.25,.09],[1.26,.034,1.25,.034]]){
+   let next=[[x*s,y,-.011],[x*s,y,.011],[a*s,b,.011],[a*s,b,-.011]];
+   if(last)for(let k=0;k<4;k++){
+    let m=(k+1)%4,v=[last[k],last[m],next[m],next[k]],i=p.length/3;
+    if(s<0)v.reverse();
+    let normal=unit(cross(sub3(v[1],v[0]),sub3(v[3],v[0])));
+    for(let pt of v){p.push(...pt);n.push(...normal)}
+    uv.push(0,0,1,0,1,1,0,1);idx.push(i,i+1,i+2,i,i+2,i+3)
+   }
+   last=next
+  }
+  return geom(p,n,uv,idx)
  }
  for(let s of both){
   for(let zone of [-3.02,5.73]){
@@ -333,6 +377,22 @@ function makeDeck(root){
  B(paint,.456,.421,1.029,.12,.171,.193,.009);
  B(zinc,.392,.421,1.029,.012,.184,.205,.003);
  tube(root,rubber,[[.438,.418,.963],[.432,.415,.858],[.397,.308,.783],[.367,.138,.755],[.259,.019,.7],[.007,.019,.672],[-.44,.02,.658]],.013,8);
+ // Side stairs. The web and flanges terminate on the sole plate and on
+ // the landing beam. A rectangular beam here used to come through the slab.
+ function stringer(xx){
+  const toe=3.955,run=1.50,slope=1.33/run;
+  for(let [m,w,top,base] of [[deck,.087,1.327,1.307],[paint,.036,1.307,1.108],[deck,.087,1.108,1.088]]){
+   let cut=y=>2.50+(y-.034)/slope;
+   plate(m,xx,w,[[top,2.50],[.034,cut(top)],[.034,cut(base)],[base,2.50]])
+  }
+  B(dark,xx,.017,3.825,.232,.034,.328,.006);
+  for(let dx of both)for(let z of [3.706,3.94])P(zinc,[xx+.083*dx,.033,z],[xx+.083*dx,.052,z],.017,6);
+  // Level seat for the rail shoe, supported at the taller end by a cut web.
+  plate(paint,xx,.078,[[.137,3.848],[.137,toe],[.034,toe],[.13,3.848]]);
+  B(deck,xx,.139,3.891,.15,.014,.157,.003);
+  B(paint,xx,1.202,2.492,.128,.241,.022,.003);
+  pad(xx,.146,3.891)
+ }
  // Eight open stair treads between folded stringers on each side.
  for(let s of both){
   let x=2.088*s;
@@ -341,28 +401,26 @@ function makeDeck(root){
    panel(root,x,y,z-.012,1.45,.146,44,2,.03);
    B(zinc,x,y-.02,z-.09,1.455,.04,.012);
    B(deck,x,y-.032,z+.079,1.466,.063,.041,.004);
-   B(dark,x,y-.006,z+.078,1.444,.013,.028,.002);
-   B(zinc,x,y-.055,z+.101,1.444,.008,.01);
+   // The rubber insert projects above the steel. Keep a real reveal
+   // underneath the rolled nose, even on the first step at a shallow angle.
+   B(rubber,x,y-.003,z+.078,1.394,.011,.029,.002);
+   B(deck,x,y-.051,z+.104,1.444,.013,.012);
    for(let d of both){
-    B(dark,x+d*.684,y-.048,z,.073,.035,.174);
-    P(bearing,[x+d*.659,y-.031,z+.096],[x+d*.659,y-.031,z+.108],.012,6);
-    P(zinc,[x+d*.714,y-.049,z],[x+d*.776,y-.049,z],.014,6)
+    B(dark,x+d*.695,y-.048,z,.083,.035,.174);
+    B(deck,x+d*.726,y-.046,z,.012,.085,.169,.003);
+    P(bearing,[x+d*.659,y-.028,z+.098],[x+d*.659,y-.028,z+.105],.019,10);
+    P(zinc,[x+d*.659,y-.028,z+.104],[x+d*.659,y-.028,z+.116],.012,6);
+    P(zinc,[x+d*.714,y-.063,z-.045],[x+d*.781,y-.063,z-.045],.014,6)
    }
   }
   for(let xx of [1.336*s,2.84*s]){
-   let stringer=new Group();stringer.position.set(xx,.623,3.25);
-   stringer.rotation.x=Math.atan2(1.33,1.50);root.add(stringer);
-   b(stringer,paint,0,0,0,.036,.172,2.014,.003);
-   for(let d of both)b(stringer,deck,0,d*.084,0,.089,.017,2.02,.002);
-   B(dark,xx,.017,3.892,.238,.034,.271,.006);
-   for(let dx of both)P(zinc,[xx+.092*dx,.031,3.942],[xx+.092*dx,.051,3.942],.018,6);
-   pad(xx,.146,3.891);
+   stringer(xx);
    if(Math.abs(xx)>2)rail(xx,[[1.38,.78],[1.931,.78],[1.931,2.53],[.758,3.891],[.204,3.891]]);
    else{
     pad(xx,1.33,2.439);
     rail(xx,[[1.386,2.439],[2.008,2.439],[.758,3.891],[.204,3.891]],.025,.077)
    }
-   for(let z of [2.441,3.89]){
+   for(let z of [Math.abs(xx)>2?2.403:2.439,3.891]){
     let y=z<3?1.414:.222;
     P(zinc,[xx,y,z],[xx,y+.019,z],.033,16)
    }
@@ -410,6 +468,7 @@ function makeDeck(root){
   // caps, with the higher arc of the handrail still visible from the side.
   let x=1.195*s,start=z0+.032,end=z1-.044,y0=rise(start),y1=rise(end);
   P(zinc,[x,y0+.198,start],[x,y1+.198,end],.019,14);
+  const clip=retainer(s);
   // Return loop above the uphill end of each luminous handrail.
   rail(s*1.237,[[y0+.58,start+.015],[y0+.862,start+.015],[y0+.862,start+.29],[rise(start+.29)+.624,start+.29]],.0175,.107,zinc,20);
   for(const z of [start+.015,start+.29]){
@@ -421,12 +480,18 @@ function makeDeck(root){
    P(bearing,[x,y+.006,z],[x,y+.069,z],.033,14);
    P(zinc,[x,y+.022,z],[x,y+.033,z],.037,14);
    P(steel,[x,y+.065,z],[x,y+.074,z],.036,14);
-   P(zinc,[x,y+.062,z],[x,y+.58,z],joint?.0245:.021,14);
+   P(zinc,[x,y+.062,z],[x,y+.46,z],joint?.0245:.021,14);
    for(let dz of both)P(bearing,[x+s*.048,y-.04,z+dz*(joint?.043:.029)],[x+s*.062,y-.04,z+dz*(joint?.043:.029)],.012,6);
-   P(deck,[x,y+.173,z],[x,y+.221,z],.026,12);
+   P(deck,[x,y+.168,z],[x,y+.228,z],.029,12);
+   P(bearing,[x,y+.198,z],[x+s*.035,y+.198,z],.008,6);
+   // A saddle normal to the lamp case supports the two adjacent ends at
+   // the central post. The inlet collar stays plumb with the post.
+   let seat=(z-z0)/Math.cos(pitch)-.435*Math.tan(pitch);
+   R(deck,1.207*s,.433,seat,.105,.023,j===3?.194:.086,.004);
+   P(bearing,[x,y+.405,z],[x,y+.451,z],.032,12);
    if(joint){
-    P(zinc,[x,y+.43,z],[x,y+.49,z],.03,14);
-    P(bearing,[x,y+.46,z],[x+s*.037,y+.46,z],.009,6)
+    P(zinc,[x,y+.407,z],[x,y+.417,z],.034,12);
+    P(zinc,[x,y+.428,z],[x+s*.041,y+.428,z],.009,6)
    }
   }
   for(let j=0;j<2;j++){
@@ -441,11 +506,9 @@ function makeDeck(root){
     R(deck,s*1.214,h,t+q*.012,.082,.152,.014,.003);
     T(black,[s*1.249,h,t],[s*1.268,h,t],.014,6);
     for(let u of [z+q*.017,t-q*.036]){
-     R(band,s*1.185,h+.098,u,.137,.01,.025,.002);
-     R(band,s*1.255,h+.067,u,.01,.067,.025,.002);
-     R(zinc,s*1.129,h+.082,u,.032,.018,.024,.004);
+     let clamp=new Mesh(clip,band);clamp.position.set(0,h,u);g.add(clamp);
      T(bearing,[s*1.255,h+.061,u],[s*1.266,h+.061,u],.008,6);
-     for(let v of both)T(enamel,[s*1.127,h+v*.035,u],[s*1.097,h+v*.035,u],.011,8)
+     for(let v of both)T(zinc,[s*1.11,h+v*.035,u],[s*1.089,h+v*.035,u],.009,6)
     }
    }
    let za=z0+j*run/2+.052,zb=z0+(j+1)*run/2-.053;
@@ -459,28 +522,45 @@ function makeDeck(root){
    let z=z0+run*j/2,y=rise(z),path=[];
    for(let k=0;k<=18;k++){
     let u=k/18;
-    path.push([s*(1.242+.037*Math.sin(Math.PI*u)),y+.538-.609*u+.024*Math.sin(2*Math.PI*u),
+    path.push([s*(1.246-.034*u+.06*Math.sin(Math.PI*u)),y+.538-.609*u+.024*Math.sin(2*Math.PI*u),
        z+.108*Math.sin(Math.PI*u)+.154*u*(j===2?-1:1)])
    }
    tube(root,rubber,path,.0125,8);
-   for(let t of [0,16])P(zinc,path[t],path[t+2],.0185,10)
+   for(let t of [0,16])P(zinc,path[t],path[t+2],.0185,10);
+   let [,h,t]=path[18];
+   P(bearing,[s*1.198,h,t],[s*1.233,h,t],.035,6);
+   P(zinc,[s*1.217,h,t],[s*1.235,h,t],.024,10)
   }
   T(rubber,[s*1.233,-.076,.023],[s*1.233,-.076,L-.048],.011,10);
-  // Box steel side diagonals and transverse stiffening under the high bays.
+  // The two side diagonals of each bay meet at a common gusset below
+  // the flange. Paired cross braces run on opposite faces of the uprights.
   for(let j=0;j<4;j++){
    let z=z0+run*j/4+.018,y=rise(z)-.176,x=s*1.125;
    B(dark,x,.028,z,.254,.05,.22,.006);
    B(paint,x,y/2,z,.088,y,.103,.005);
    B(deck,x,y-.047,z,.116,.107,.166,.003);
+   B(bearing,x,y-.008,z,.138,.016,.189,.002).rotation.x=pitch;
    for(let t of both)P(zinc,[x+t*.088,.052,z],[x+t*.088,.074,z],.019,6);
    if(j<3){
-    let next=z+run/4,h=rise((z+next)*.5)-.167;
-    boxLink(paint,[x,y-.068,z],[x,.088,next],.058,.064,.004);
-    boxLink(deck,[x,.088,z],[x,h,(z+next)*.5],.051,.059,.003)
+    let mid=z+run/8,h=rise(mid)-.199;
+    for(let d of both){
+     boxLink(deck,[x,.114,mid+d*(run/8-.042)],[x,h-.022,mid+d*.019],.072,.061,.004);
+     P(zinc,[x+s*.042,h-.064,mid+d*.055],[x+s*.064,h-.064,mid+d*.055],.014,6)
+    }
+    plate(paint,x+s*.04,.013,[[h+.05,mid-.158],[h-.095,mid-.076],
+        [h-.095,mid+.076],[h-.024,mid+.158]]);
+    boxLink(paint,[x,.11,z+s*.037],[-x,y-.068,z+s*.037],.047,.042,.003)
+   }else{
+    boxLink(deck,[x,.116,z+.039],[x,rise(z1-.08)-.189,z1-.08],.072,.061,.004)
    }
-   if(j<3)boxLink(paint,[x,.111,z],[-x,y-.068,z+s*.068],.047,.042,.003);
-   B(dark,x,.098,z,.11,.09,.123);
-   for(let h of [y-.046,.095])P(zinc,[x+s*.049,h,z],[x+s*.072,h,z],.016,6);
+   B(deck,x,.121,z,.11,.136,.123,.004);
+   plate(paint,x+s*.058,.012,[[.057,z-.1],[.057,z+.1],[.142,z+.1],
+         [.233,z+.039],[.233,z-.039],[.142,z-.1]]);
+   for(let h of [y-.048,.104,.167]){
+    let a=h>.25?.058:.064;
+    P(bearing,[x+s*(a-.002),h,z],[x+s*(a+.005),h,z],.025,10);
+    P(zinc,[x+s*(a+.004),h,z],[x+s*(a+.022),h,z],.016,6)
+   }
    if(s>0)B(paint,0,.098,z,2.300,.081,.072)
   }
  }
@@ -573,10 +653,10 @@ function makeDeck(root){
      const side=unit(cross(direction,h%2?[1,0,0]:[0,.43,-1]));
      let points=[];
      for(let m=0;m<=8;m++){
-      let a=m*Math.PI/4,v=add(add(loop[h],direction,.023*Math.cos(a)),side,.011*Math.sin(a));
+      let a=m*Math.PI/4,v=add(add(loop[h],direction,.023*Math.cos(a)),side,.0135*Math.sin(a));
       points.push([s*v[0],v[1],v[2]])
      }
-     tube(jaw,h%2?bearing:steel,points,.0067,5)
+     tube(jaw,h%2?bearing:steel,points,.006,5)
     }
     let [ex,ey]=loop[loop.length-1];
     D(bearing,[ex*s,ey,.134],[ex*s,ey,.191],.013,8)
@@ -709,8 +789,8 @@ function makeDeck(root){
     if(high){
      let y=5.528-j*.088;
      P(steel,Q(3.018,y,.352),Q(3.018,y,.399),.027,8);
-     hose(j?enamel:band,j===0?.011:.0135,17,[p0,add(p0,[s*cs,sn,.39],.453-j*.142),
-       Q(3.268-.176*j,y+.127+.013*s,.561-j*.044),Q(3.018,y,.392)])
+     hose(j?enamel:band,j===0?.011:.0135,17,[p0,add(p0,[s*cs,sn,.39],j===1?.13:.453-j*.142),
+       j===1?Q(3.018,y,.52):Q(3.268-.176*j,y+.127+.013*s,.561-j*.044),Q(3.018,y,.392)])
     }else{
      let last=Q(4.179,top+.128*j,.271+.067*j);
      hose(j===1?bearing:rubber,j===0?.016:.012,17,[p0,

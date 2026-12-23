@@ -1,23 +1,34 @@
-# Stargate Command 4.0
+# Stargate Command 4.6
 
-**Reference Accuracy & Photorealism Overhaul** · 22 december 2026
+**AAA Prop & Microgeometry Overhaul** · 23 december 2026
 
-De actieve bron staat in deze repository. De distributie gebruikt de 24 scripts en de shell uit src. De [instructies voor bouwen en starten](README.md) horen bij deze versie. GitHub is ongewijzigd.
+De actieve bron staat in deze lokale repository. De stabiele referentie voor de A/B-beelden is de pagina van 4.5 op basis van bronstand `297a269`. Het ongewijzigde referentiebestand staat onder outputs. De ontwikkeling vond lokaal plaats op `local/props-4.6`. De GitHub-versie bundelt de wijzigingen vanaf versie 4.0 in één update. De genoemde tussenversies zijn lokale Git-commits.
 
-## Herstelpunten
+## Wat er is opgeleverd
 
-De werkmap naast deze repository bevat een volledig archief van versie 3.0 van 1.013.606.154 bytes. In dezelfde lokale map checkpoints staan tussentijdse kopieën SGC-4.0-R1 en SGC-4.0-R2. Het distributiearchief bevat de HTML van zowel 3.0 als 4.0 voor de gecontroleerde vergelijking. De oude HTML en de cameratabel zijn de basis voor de voor-beelden.
+| Onderdeel | Inhoud |
+|---|---|
+| Speelbare demo | Eén offline HTML met eigen WebGL 2-renderer, geluid, spelbesturing en rondleiding. De x64-starter bevat dezelfde pagina. |
+| [Register](ASSET_INVENTORY.md) | 127 families. 13 vervangen, 77 verbeterd, 3 aangepast voor de passing, 34 behouden. Alle 18 prioriteit S-families zijn bewerkt. |
+| [Bronnen](ASSET_RESEARCH.md) | Producten per familie, interpretaties en technische tekeningen. Fabrikanten van de echte set zijn niet bevestigd. |
+| [Beoordeling](ASSET_QUALITY_REVIEW.md) | Eerste inspectie, lijst van twintig en tweede inspectie. |
+| Beeldverslag | 36 paren 4.5 en 4.6, 75 studiobeelden en 42 opnamen van details in de scène. |
+| Bijlage | Twintig paren van de correctieronde en zestien extra vergelijkingen in de poortzaal. Hier is de werkversie tussen de eerdere en latere opnamen veranderd. |
+| Losse modellen | Vijftien glTF 2.0-bestanden met de hoge geometrische detaillering. De volledige omgeving en de bewerkbare vormprofielen staan in de broncode. |
+| [Prestaties](PERFORMANCE.md) | Meetomstandigheden, resultaten per projectfase, aandachtspunten en ontbrekende hardwaretests. |
 
-## Technische toestand
+## Bewaarpunten
 
-- X = −12,60 m is de as van de verplaatste westelijke vleugel. De poorten van C-1 en R-1 vormen de overgangen naar de bestaande kamers. De begaanbare retourroute is 69,16 m. De afstand is gemeten met de routeproef, zonder extra stappen bij de handscanner.
-- De laatst meegeleverde contactschaduwen gebruiken 28 monsters per hoekpunt. Na wijzigingen aan de statische geometrie moeten deze opnieuw worden berekend. Controleer eerst de passages en de foto’s van de werkstations.
-- De poortklok, de Iris en vier dampuitlaten delen hun timing met de film. De 91 fotostanden, inclusief 26 nieuwe, gebruiken dezelfde scène. De afzonderlijke inspectievariant wordt uitsluitend door het hulpprogramma aangemaakt.
-- De actuele meetbestanden staan in [validation4](docs/validation4/). De map validatie en de bestanden met het achtervoegsel -3 zijn oudere achtergrondinformatie. De 3.0-plattegrond is ongeschikt voor de verplaatste trap.
-- De laatst geconstateerde visuele afwijkingen en prestatiegrenzen staan in [bekende beperkingen](KNOWN_ISSUES.md). Begin bij [vervolgwerk](NEXT_STEPS.md).
+- `297a269` is de basis van de bewaarde bronkopie.
+- `2074414` bevat het register, de eerste herbouw van hero-objecten en de inspectieomgeving.
+- `b73fe12` bevat de systeemeenheden, invoerapparatuur en installaties in de gang.
+- `a862a52` bevat de meubels, kleine objecten, nieuwe deursparingen, modeluitwisseling en eerste lichtberekening.
+- De werkversie na de twintig correcties bevat ook de definitieve contactschaduwen, herberekende indirecte verlichting en drie reflectievelden van 128 pixels per zijde.
 
-## Werkverdeling
+De oude rapporten in de bronmap beschrijven historische tussenversies. [Lees mij](README.md) bevat de actuele bouwwijze. Gebruik voor verdere ontwikkeling de JS-bron en sla de gegenereerde HTML opnieuw op via het bouwscript. De letterlijke modelgegevens in het spel zijn gegenereerd. Het afzonderlijke glTF-pakket is een momentopname voor inspectie en uitwisseling.
 
-Dertien afzonderlijke specialistische agents hebben in opeenvolgende groepen bijgedragen. Er waren hoogstens drie specialisten tegelijk naast de integrator. Elke specialist is eenmaal geteld, ook wanneer dezelfde agent een tweede beoordeling heeft gedaan. De werkzaamheden waren verdeeld over tunnelonderzoek en geometrie, controlekamer en computers, industriële onderdelen, geluid, gelijkenis met het voorbeeld, fotorealisme, geometrische optimalisatie, bronregister, bediening, documentatie van de mechaniek, reproduceerbaarheid van de uitgave, onafhankelijke codecontrole en eindbeeldcontrole. De integrator verzorgde onder meer de projectkopie, verbinding tussen modules, materiaal- en lichtrevisies, Iris en damp, opeenvolgende testrondes, uitvoer en presentatie.
+## Afbakening
 
-Het beoogde budget van acht tot twaalf actieve uren is niet als verstreken tijd bereikt. De ontwikkelrondes liepen parallel en enkele studies maakten gebruik van eerder verzamelde beelden. Het bronnenregister specificeert de herkomst.
+De adressen, spelersroute, bediening, irisbeweging, horizon en uitbarsting hebben dezelfde functie als in de basisversie. De schakelbeweging van de twee toegankelijke deuren heeft nu vrije ruimte achter de dagkanten. Nieuwe schroeven, serviceluiken, druktoetsen en kabels zijn onderdelen van bestaande objecten. Er zijn geen nieuwe speelbare ruimten of extra menu's toegevoegd.
+
+Het onderzoek en de ontwikkeling verliepen in opeenvolgende parallelle werkverdelingen. De gevraagde acht tot twaalf uur waren een ambitie. Deze sessie was korter. Er is geen tijd toegevoegd aan de registratie om die ambitie te halen.

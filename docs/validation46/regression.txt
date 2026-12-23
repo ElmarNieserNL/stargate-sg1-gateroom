@@ -1,0 +1,72 @@
+{
+  status: 'pass',
+  node: 'v24.24.0',
+  scope: 'Isolated CPU logic. Simulated DOM, inputs and time. No graphics, models, audio or physical gamepad.',
+  passed: [
+    '64 home aborts, 64 immediate restarts, 64 full dials and shutdowns',
+    'Spin, lock instants, surge, shutdown, cinematic and benchmark cut boundaries',
+    'Wall, ramp, rear exit, active aperture, blur, pointer movement and drag',
+    'Constant right-stick yaw over full rotations at 60/120/144/240 Hz and capped output',
+    'Still detail and full-size post restored after controller, keyboard and mouse motion',
+    'Dynamic resolution responds to intermittent missed refreshes and respects the fixed-scale setting',
+    'Simulated standard pad, drift, sticks, deduplication, modal actions, frame step and disconnect'
+  ],
+  aborted: 64,
+  completed: 64,
+  restarts: 64,
+  locks: 448
+}
+Checked 40 poses, mesh bounds 0.24164 m
+pass 11 routes 6496 samples 28 room exclusions
+{"vertices":524402,"triangles":330579,"bytes":27040636,"draws":15,"materials":[{"part":"SGC | Laminated chevron housings","triangles":52598,"vertices":105290,"collapsed":0,"inverted":0,"kind":10},{"part":"SGC | Guide rails and outer ledges","triangles":2970,"vertices":5940,"collapsed":0,"inverted":0,"kind":11},{"part":"SGC | Housing and support rings","triangles":162627,"vertices":281777,"collapsed":0,"inverted":0,"kind":9},{"part":"SGC | Engraved lip","triangles":63936,"vertices":61280,"collapsed":0,"inverted":0,"kind":9},{"part":"SGC | Address carriage","triangles":26458,"vertices":42960,"collapsed":0,"inverted":0,"kind":10},{"part":"SGC | Register | clamp","triangles":1114,"vertices":2226,"collapsed":0,"inverted":0,"kind":10},{"part":"SGC | Register | lens carriage","triangles":520,"vertices":1052,"collapsed":0,"inverted":0,"kind":10},{"part":"SGC | Clasp light 1","triangles":2908,"vertices":3411,"collapsed":0,"inverted":0,"kind":12},{"part":"SGC | Clasp light 2","triangles":2908,"vertices":3411,"collapsed":0,"inverted":0,"kind":12},{"part":"SGC | Clasp light 3","triangles":2908,"vertices":3411,"collapsed":0,"inverted":0,"kind":12},{"part":"SGC | Clasp light 6","triangles":2908,"vertices":3411,"collapsed":0,"inverted":0,"kind":12},{"part":"SGC | Clasp light 7","triangles":2908,"vertices":3411,"collapsed":0,"inverted":0,"kind":12},{"part":"SGC | Clasp light 8","triangles":2908,"vertices":3411,"collapsed":0,"inverted":0,"kind":12},{"part":"SGC | Clasp light 0","triangles":984,"vertices":1344,"collapsed":0,"inverted":0,"kind":12},{"part":"SGC | Register | lens","triangles":1924,"vertices":2067,"collapsed":0,"inverted":0,"kind":12}],"inverted":0,"collapsed":0,"clockChecks":504,"restBounds":{"SGC | Register | clamp":[[-0.2849999964237213,2.6610000133514404,0.23649999499320984],[0.2849999964237213,3.0420000553131104,0.28181999921798706]],"SGC | Register | lens carriage":[[-0.15700000524520874,2.759000062942505,0.09916000068187714],[0.15700000524520874,3.1410000324249268,0.3125999867916107]],"SGC | Clasp light 0":[[-0.274055540561676,2.8242299556732178,0.23149999976158142],[0.274055540561676,3.0238499641418457,0.27674999833106995]],"SGC | Register | lens":[[-0.11999999731779099,2.875999927520752,0.07199999690055847],[0.11999999731779099,3.1315999031066895,0.2948935925960541]]},"symbols":[{"number":1,"widthMm":183.8,"heightMm":181.5,"depthMm":20.7,"xMm":3,"rMm":2574.7,"vertices":258},{"number":2,"widthMm":156.1,"heightMm":192.2,"depthMm":21.5,"xMm":-21.4,"rMm":2596.3,"vertices":252},{"number":3,"widthMm":211.6,"heightMm":145.2,"depthMm":21.6,"xMm":-0.5,"rMm":2576,"vertices":273},{"number":4,"widthMm":173.5,"heightMm":178.5,"depthMm":20.8,"xMm":2,"rMm":2589.1,"vertices":201},{"number":5,"widthMm":171.7,"heightMm":184.7,"depthMm":19.9,"xMm":-11.9,"rMm":2591.2,"vertices":337},{"number":6,"widthMm":188.9,"heightMm":178,"depthMm":19.7,"xMm":7.7,"rMm":2591.7,"vertices":257},{"number":7,"widthMm":209,"heightMm":93.8,"depthMm":20.4,"xMm":-2,"rMm":2579.2,"vertices":208},{"number":8,"widthMm":174.8,"heightMm":155.2,"depthMm":21.4,"xMm":-14.8,"rMm":2598.2,"vertices":276},{"number":9,"widthMm":197.8,"heightMm":176,"depthMm":21.7,"xMm":3.7,"rMm":2588.1,"vertices":317},{"number":10,"widthMm":172.5,"heightMm":176.2,"depthMm":21.1,"xMm":-13.1,"rMm":2584.8,"vertices":468},{"number":11,"widthMm":188.5,"heightMm":91.9,"depthMm":20.2,"xMm":-8.2,"rMm":2617.5,"vertices":188},{"number":12,"widthMm":185.6,"heightMm":178,"depthMm":19.7,"xMm":-4.5,"rMm":2588.2,"vertices":501},{"number":13,"widthMm":174.4,"heightMm":111.8,"depthMm":20.2,"xMm":-1.5,"rMm":2588.4,"vertices":177},{"number":14,"widthMm":180.1,"heightMm":162,"depthMm":21.1,"xMm":-2.3,"rMm":2600,"vertices":251},{"number":15,"widthMm":173.1,"heightMm":162.1,"depthMm":21.7,"xMm":-12.1,"rMm":2575.9,"vertices":219},{"number":16,"widthMm":111.2,"heightMm":155.3,"depthMm":21.4,"xMm":1.1,"rMm":2577.4,"vertices":220},{"number":17,"widthMm":183.4,"heightMm":117.3,"depthMm":20.4,"xMm":-4.1,"rMm":2581,"vertices":153},{"number":18,"widthMm":189.4,"heightMm":128.4,"depthMm":19.7,"xMm":-8.7,"rMm":2577.6,"vertices":323},{"number":19,"widthMm":190,"heightMm":148.4,"depthMm":19.9,"xMm":-9.3,"rMm":2592.3,"vertices":349},{"number":20,"widthMm":150.8,"heightMm":144.3,"depthMm":20.8,"xMm":-17.1,"rMm":2605.4,"vertices":119},{"number":21,"widthMm":170.8,"heightMm":164.1,"depthMm":21.6,"xMm":-16.9,"rMm":2600.5,"vertices":219},{"number":22,"widthMm":105.8,"heightMm":181.2,"depthMm":21.5,"xMm":-10.9,"rMm":2590.1,"vertices":188},{"number":23,"widthMm":142.8,"heightMm":176.8,"depthMm":20.7,"xMm":16.7,"rMm":2587.2,"vertices":120},{"number":24,"widthMm":189.2,"heightMm":149.8,"depthMm":19.9,"xMm":-8.9,"rMm":2587.9,"vertices":151},{"number":25,"widthMm":147.7,"heightMm":162.1,"depthMm":19.8,"xMm":-12.7,"rMm":2579.3,"vertices":292},{"number":26,"widthMm":119.4,"heightMm":179.5,"depthMm":20.6,"xMm":-10.1,"rMm":2594.4,"vertices":203},{"number":27,"widthMm":207.7,"heightMm":72,"depthMm":21.5,"xMm":3.1,"rMm":2567.6,"vertices":205},{"number":28,"widthMm":174.2,"heightMm":128.8,"depthMm":21.7,"xMm":16.1,"rMm":2579.5,"vertices":340},{"number":29,"widthMm":197.2,"heightMm":123.9,"depthMm":21,"xMm":-6.6,"rMm":2579.7,"vertices":323},{"number":30,"widthMm":181.9,"heightMm":111.1,"depthMm":20,"xMm":-0.2,"rMm":2569.4,"vertices":378},{"number":31,"widthMm":169.8,"heightMm":193.2,"depthMm":19.7,"xMm":-1.4,"rMm":2580.1,"vertices":208},{"number":32,"widthMm":184.2,"heightMm":164,"depthMm":20.3,"xMm":-9,"rMm":2580,"vertices":207},{"number":33,"widthMm":198.4,"heightMm":147.1,"depthMm":21.3,"xMm":-5.4,"rMm":2589.1,"vertices":253},{"number":34,"widthMm":188.1,"heightMm":130.9,"depthMm":21.7,"xMm":-7.3,"rMm":2598.9,"vertices":483},{"number":35,"widthMm":209.4,"heightMm":109,"depthMm":21.2,"xMm":1.7,"rMm":2590.8,"vertices":231},{"number":36,"widthMm":204,"heightMm":107.5,"depthMm":20.3,"xMm":-2.8,"rMm":2585.5,"vertices":309},{"number":37,"widthMm":206.3,"heightMm":155.1,"depthMm":19.7,"xMm":-2.3,"rMm":2581.5,"vertices":285},{"number":38,"widthMm":205.5,"heightMm":128.8,"depthMm":20.1,"xMm":0.6,"rMm":2580.4,"vertices":227},{"number":39,"widthMm":214.6,"heightMm":105.8,"depthMm":21,"xMm":-4.4,"rMm":2591.8,"vertices":329}]}
+{
+  grey: true,
+  distance: 69.15568415595364,
+  maxY: 0.10880546047727568,
+  age: 68.90999999999825,
+  t: 5820,
+  obstacles: 34,
+  position: [ -0.01252185293456123, 1.65, 11.186667026786635 ]
+}
+{
+  grey: false,
+  distance: 69.15568415595364,
+  maxY: 0.10880546047727568,
+  age: 68.90999999999825,
+  t: 5820,
+  obstacles: 79,
+  position: [ -0.01252185293456123, 1.65, 11.186667026786635 ]
+}
+{
+  points: 91,
+  tourFrames: 10800,
+  maxDelta: 0.030101766873962793,
+  maxAngular: 23.01595643314146,
+  verifiedLocks: 21
+}
+✔ Keyboard remapping, persisted settings and ignored input (84.5305ms)
+✔ Settings options, ranges, checkboxes and profile changes reach renderer (18.5692ms)
+✔ Dial and shutdown interlocks, menu pause, attenuation and reset (42.1191ms)
+✔ All photo presets apply the camera, activation, shutter and doors (38.3543ms)
+✔ Photo scrubbing, single frame, motion, playback speed and peak preset (19.4911ms)
+✔ L1 edge detection and photo-mode descent (31.8717ms)
+✔ Palm reader, terminal button and controller interlocks (32.1656ms)
+✔ A closed idle shutter blocks walking from either side (23.839ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.1308
+Coverage { u: 0, all: 115816, holes: 115816, fraction: 1 } { u: 0.5, all: 115816, holes: 37748, fraction: 0.3259307867652138 } { u: 1, all: 1853028, holes: 0, fraction: 0 }
+200 cycles, 10,800 samples [ 'IRIS_OPEN', 'IRIS_CLOSING', 'IRIS_CLOSED', 'IRIS_OPENING' ]
+{
+  keys: 101,
+  clearance: 0.37400000000000233,
+  locks: 21,
+  transitions: 30
+}
+C-1 { moving: 12, fixed: 24623, intersections: 0 }
+R-1 { moving: 12, fixed: 24623, intersections: 0 }

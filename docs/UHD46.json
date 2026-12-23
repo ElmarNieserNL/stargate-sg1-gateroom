@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Werkstation",
+    "position": [
+      -1.842,
+      2.399,
+      15.811
+    ],
+    "target": [
+      -1.213,
+      2.082,
+      14.971
+    ],
+    "fov": 39,
+    "age": 11,
+    "iris": 0,
+    "doors": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Poortzaal",
+    "position": [
+      3.41,
+      4.7,
+      11.31
+    ],
+    "target": [
+      -0.34,
+      2.48,
+      2.29
+    ],
+    "fov": 53,
+    "age": 20,
+    "iris": 0,
+    "doors": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Hoofdgang",
+    "position": [
+      -4.987,
+      1.417,
+      8.787
+    ],
+    "target": [
+      -8.986,
+      1.347,
+      8.85
+    ],
+    "fov": 54,
+    "age": -1,
+    "iris": 0,
+    "doors": [
+      1,
+      0
+    ]
+  },
+  {
+    "name": "CRT • signaal en voeding",
+    "position": [
+      -0.99,
+      2.256,
+      14.303
+    ],
+    "target": [
+      -1.242,
+      2.109,
+      14.62
+    ],
+    "fov": 57,
+    "age": 11,
+    "iris": 0,
+    "doors": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Hoorn en krulsnoer",
+    "position": [
+      -0.988,
+      2.056,
+      15.013
+    ],
+    "target": [
+      -0.832,
+      1.944,
+      14.854
+    ],
+    "fov": 51,
+    "age": 11,
+    "iris": 0,
+    "doors": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "Bureaustoel",
+    "position": [
+      -0.4,
+      1.619,
+      16.3
+    ],
+    "target": [
+      -1.235,
+      1.611,
+      15.65
+    ],
+    "fov": 64,
+    "age": 11,
+    "iris": 0,
+    "doors": [
+      0,
+      0
+    ]
+  }
+]
